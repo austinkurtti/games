@@ -1,22 +1,22 @@
 <h3 ngxbDialogHeader>{{ gameManager.gameInstance!.hardcore ? 'Flawless!' : 'Well Done!' }}</h3>
 
 <div ngxbDialogBody>
-    <div class="col-6 text-center">
-        <span>{{ gameManager.gameInstance!.difficulty | sudokuDifficulty }}</span>
-        @if (gameManager.gameInstance!.hardcore) {
-            <i class="fas fa-skull ms-3"></i>
-        }
-    </div>
-    <div class="col-6 text-center">
-        <time [dateTime]="(gameManager.gameInstance!.time$ | async)">{{ timeDisplay }}</time>
-    </div>
+  <div class="col-6 text-center">
+    <span>{{ gameManager.gameInstance!.difficulty | sudokuDifficulty }}</span>
+    @if (gameManager.gameInstance!.hardcore) {
+    <i class="fas fa-skull ms-3"></i>
+    }
+  </div>
+  <div class="col-6 text-center">
+    <time [dateTime]="(gameManager.gameInstance!.time$ | async)">{{ timeDisplay }}</time>
+  </div>
 </div>
 
 <div ngxbDialogActions>
-    <div class="col-12 col-lg-auto d-flex justify-content-center mb-3 mb-lg-0">
-        <button ngxbDialogCloser (click)="playDifferentGame()">Play different game</button>
-    </div>
-    <div class="col-12 col-lg-auto d-flex justify-content-center">
-        <button ngxbDialogCloser (click)="playAgain()">Play another Sudoku</button>
-    </div>
+  <div class="col-12 col-lg-auto d-flex justify-content-center mb-3 mb-lg-0">
+    <button ngxbDialogCloser (click)="playDifferentGame()">Play different game</button>
+  </div>
+  <div class="col-12 col-lg-auto d-flex justify-content-center">
+    <button ngxbDialogCloser (click)="playAgain()">Play another Sudoku</button>
+  </div>
 </div>

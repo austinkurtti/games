@@ -10,311 +10,320 @@ $sudoku-color-active: var(--theme-background-color-sudoku-active);
 $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlight);
 
 :host {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 
-    #building {
-        background-color: var(--ngxb-color-background-secondary);
-        top: 0;
-        z-index: 100; // TODO - re-variable-ize this
+  #building {
+    background-color: var(--ngxb-color-background-secondary);
+    top: 0;
+    z-index: 100; // TODO - re-variable-ize this
+  }
+
+  #sudoku-header {
+    button {
+      &:not(:first-child) {
+        margin-left: v.$unit;
+      }
     }
 
-    #sudoku-header {
-        button {
-            &:not(:first-child) {
-                margin-left: v.$unit;
-            }
-        }
+    #sudoku-state {
+      button:disabled {
+        opacity: 1;
+      }
 
-        #sudoku-state {
-            button:disabled {
-                opacity: 1;
-            }
+      #sudoku-time {
+        font-family: monospace;
+      }
 
-            #sudoku-time {
-                font-family: monospace;
-            }
-
-            .fa-skull {
-                // color: variables.$theme-icon-color-negative-on-primary;
-                color: v.$color-punch-red;
-            }
-        }
-
-        #sudoku-actions {
-            #game-data {
-                border-top: 1px solid var(--ngxb-color-on-background);
-                font-size: ngxb.$font-size * .75;
-            }
-
-            .kbd-shortcut {
-                font-size: ngxb.$font-size * .8;
-
-                kbd {
-                    font-size: calc(#{ngxb.$font-size} / 2);
-                }
-            }
-        }
+      .fa-skull {
+        // color: variables.$theme-icon-color-negative-on-primary;
+        color: v.$color-punch-red;
+      }
     }
 
-    #sudoku-content {
+    #sudoku-actions {
+      #game-data {
+        border-top: 1px solid var(--ngxb-color-on-background);
+        font-size: ngxb.$font-size * .75;
+      }
+
+      .kbd-shortcut {
+        font-size: ngxb.$font-size * .8;
+
+        kbd {
+          font-size: calc(#{ngxb.$font-size} / 2);
+        }
+      }
+    }
+  }
+
+  #sudoku-content {
+    flex: 1;
+
+    #sudoku-board-container {
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      max-width: 100%;
+
+      #sudoku-board {
+        aspect-ratio: 1/1;
+        border-style: solid;
+        border-width: $sudoku-border-width;
+        display: flex;
         flex: 1;
+        flex-direction: column;
+        max-height: 100%;
+        max-width: 100%;
+        position: relative;
 
-        #sudoku-board-container {
-            display: flex;
-            flex-direction: column;
-            max-height: 100%;
-            max-width: 100%;
+        >.row {
+          flex: 1;
+          max-height: calc(100% / 9);
 
-            #sudoku-board {
-                aspect-ratio: 1/1;
-                border-style: solid;
-                border-width: $sudoku-border-width;
-                display: flex;
-                flex: 1;
-                flex-direction: column;
-                max-height: 100%;
-                max-width: 100%;
-                position: relative;
+          &:nth-child(1),
+          &:nth-child(4),
+          &:nth-child(7) {
+            border-top: $sudoku-border-width solid;
+          }
 
-                > .row {
-                    flex: 1;
-                    max-height: calc(100% / 9);
-
-                    &:nth-child(1), &:nth-child(4), &:nth-child(7) {
-                        border-top: $sudoku-border-width solid;
-                    }
-
-                    &:nth-child(3), &:nth-child(6), &:nth-child(9) {
-                        border-bottom: $sudoku-border-width solid;
-                    }
-                }
-
-                .sudoku-cell {
-                    border-style: solid;
-                    border-width: calc(#{$sudoku-border-width} / 2);
-                    display: flex;
-                    flex-direction: column;
-                    font-family: monospace;
-                    transition: ease-in-out outline .2s;
-
-                    &:nth-child(1), &:nth-child(4), &:nth-child(7) {
-                        border-left: $sudoku-border-width solid;
-                    }
-
-                    &:nth-child(3), &:nth-child(6), &:nth-child(9) {
-                        border-right: $sudoku-border-width solid;
-                    }
-
-                    &:focus, &:focus-visible {
-                        border-radius: 0px;
-                        outline: none;
-                    }
-
-                    &:hover:not(.given):not(.active) {
-                        background-color: var(--ngxb-color-background-secondary);
-                    }
-
-                    &.given {
-                        background-color: var(--ngxb-color-background-tertiary);
-                    }
-
-                    &.active {
-                        background-color: $sudoku-color-active;
-                    }
-
-                    &.hint {
-                        border-radius: calc(#{v.$unit} / 4);
-                        outline: calc(#{v.$unit} / 2) solid v.$color-honey-bronze;
-                        z-index: 1;
-                    }
-
-                    &:not(.active).extra-highlight {
-                        background-color: $sudoku-color-extra-highlight;
-                    }
-
-                    &.conflicted::after {
-                        border-radius: v.$unit;
-                        // color: variables.$theme-font-color-negative-on-primary;
-                        color: v.$color-punch-red;
-                        content: '\f06a'; // exclamation-circle
-                        font-family: 'Font Awesome 5 Free'; // TODO - re-variable-ize this
-                        font-size: v.$unit;
-                        font-style: normal;
-                        font-variant: normal;
-                        font-weight: 900;
-                        margin-left: auto;
-                        padding: calc(#{v.$unit} / 4);
-                        text-rendering: auto;
-                    }
-
-                    .normal {
-                        font-weight: bold;
-
-                        &.revealed {
-                            // color: variables.$theme-font-color-neutral-on-primary;
-                            color: v.$color-baby-blue-ice;
-                        }
-
-                        &.valid {
-                            // color: variables.$theme-font-color-positive-on-primary;
-                            color: v.$color-moss-green;
-                        }
-        
-                        &.invalid {
-                            // color: variables.$theme-font-color-negative-on-primary;
-                            color: v.$color-punch-red;
-                        }
-                    }
-
-                    .candidate-row {
-                        flex: 1 1;
-                    }
-                }
-
-                #sudoku-pause-overlay {
-                    backdrop-filter: blur(calc(#{v.$unit} / 2));
-                    background-color: rgba($color: v.$color-gray-500, $alpha: .5);
-                    position: absolute;
-
-                    > div {
-                        // background-color: variables.$color-sudoku;
-                        background-color: v.$color-dusty-grape;
-                        border-radius: calc(#{v.$unit} / 4);
-                        color: v.$color-white;
-                        font-weight: bold;
-                    }
-                }
-            }
+          &:nth-child(3),
+          &:nth-child(6),
+          &:nth-child(9) {
+            border-bottom: $sudoku-border-width solid;
+          }
         }
 
-        #sudoku-input-container {
-            max-height: 50%;
+        .sudoku-cell {
+          border-style: solid;
+          border-width: calc(#{$sudoku-border-width} / 2);
+          display: flex;
+          flex-direction: column;
+          font-family: monospace;
+          transition: ease-in-out outline .2s;
 
-            .sudoku-input {
-                border: calc(#{$sudoku-border-width} / 2) solid;
-                border-radius: calc(#{v.$unit} / 4);
-                font-family: monospace;
-                font-weight: bold;
-                height: 100%;
-                width: 100%;
+          &:nth-child(1),
+          &:nth-child(4),
+          &:nth-child(7) {
+            border-left: $sudoku-border-width solid;
+          }
 
-                &:disabled {
-                    opacity: .5;
-                    pointer-events: none;
-                }
-    
-                &:not(:disabled):hover {
-                    background-color: var(--ngxb-color-background-secondary);
-                    cursor: pointer;
-                }
+          &:nth-child(3),
+          &:nth-child(6),
+          &:nth-child(9) {
+            border-right: $sudoku-border-width solid;
+          }
 
-                i {
-                    // Helps prevent tooltip wonkiness
-                    pointer-events: none;
-                }
+          &:focus,
+          &:focus-visible {
+            border-radius: 0px;
+            outline: none;
+          }
+
+          &:hover:not(.given):not(.active) {
+            background-color: var(--ngxb-color-background-secondary);
+          }
+
+          &.given {
+            background-color: var(--ngxb-color-background-tertiary);
+          }
+
+          &.active {
+            background-color: $sudoku-color-active;
+          }
+
+          &.hint {
+            border-radius: calc(#{v.$unit} / 4);
+            outline: calc(#{v.$unit} / 2) solid v.$color-honey-bronze;
+            z-index: 1;
+          }
+
+          &:not(.active).extra-highlight {
+            background-color: $sudoku-color-extra-highlight;
+          }
+
+          &.conflicted::after {
+            border-radius: v.$unit;
+            // color: variables.$theme-font-color-negative-on-primary;
+            color: v.$color-punch-red;
+            content: '\f06a'; // exclamation-circle
+            font-family: 'Font Awesome 5 Free'; // TODO - re-variable-ize this
+            font-size: v.$unit;
+            font-style: normal;
+            font-variant: normal;
+            font-weight: 900;
+            margin-left: auto;
+            padding: calc(#{v.$unit} / 4);
+            text-rendering: auto;
+          }
+
+          .normal {
+            font-weight: bold;
+
+            &.revealed {
+              // color: variables.$theme-font-color-neutral-on-primary;
+              color: v.$color-baby-blue-ice;
             }
 
-            @include ngxb.for-xs-screens {
-                .sudoku-input-col {
-                    flex: 0 0 auto;
-                    width: 20%;
-                }
+            &.valid {
+              // color: variables.$theme-font-color-positive-on-primary;
+              color: v.$color-moss-green;
             }
 
-            @include ngxb.for-lg-screens {
-                .sudoku-input-col-4 {
-                    flex: 0 0 auto;
-                    width: 33.33333333%;
-                }
-
-                .sudoku-input-col-12 {
-                    flex: 0 0 auto;
-                    width: 100%;
-                }
+            &.invalid {
+              // color: variables.$theme-font-color-negative-on-primary;
+              color: v.$color-punch-red;
             }
+          }
+
+          .candidate-row {
+            flex: 1 1;
+          }
         }
+
+        #sudoku-pause-overlay {
+          backdrop-filter: blur(calc(#{v.$unit} / 2));
+          background-color: rgba($color: v.$color-gray-500, $alpha: .5);
+          position: absolute;
+
+          >div {
+            // background-color: variables.$color-sudoku;
+            background-color: v.$color-dusty-grape;
+            border-radius: calc(#{v.$unit} / 4);
+            color: v.$color-white;
+            font-weight: bold;
+          }
+        }
+      }
     }
+
+    #sudoku-input-container {
+      max-height: 50%;
+
+      .sudoku-input {
+        border: calc(#{$sudoku-border-width} / 2) solid;
+        border-radius: calc(#{v.$unit} / 4);
+        font-family: monospace;
+        font-weight: bold;
+        height: 100%;
+        width: 100%;
+
+        &:disabled {
+          opacity: .5;
+          pointer-events: none;
+        }
+
+        &:not(:disabled):hover {
+          background-color: var(--ngxb-color-background-secondary);
+          cursor: pointer;
+        }
+
+        i {
+          // Helps prevent tooltip wonkiness
+          pointer-events: none;
+        }
+      }
+
+      @include ngxb.for-xs-screens {
+        .sudoku-input-col {
+          flex: 0 0 auto;
+          width: 20%;
+        }
+      }
+
+      @include ngxb.for-lg-screens {
+        .sudoku-input-col-4 {
+          flex: 0 0 auto;
+          width: 33.33333333%;
+        }
+
+        .sudoku-input-col-12 {
+          flex: 0 0 auto;
+          width: 100%;
+        }
+      }
+    }
+  }
 }
 
 @include ngxb.for-xs-screens {
-    #sudoku-header {
-        height: calc(#{$sudoku-header-height} * .5);
+  #sudoku-header {
+    height: calc(#{$sudoku-header-height} * .5);
+  }
+
+  #sudoku-content {
+    max-height: calc(100% - #{$sudoku-header-height} * .5);
+  }
+
+  .sudoku-cell {
+    .normal {
+      font-size: 8vmin;
+      line-height: 8vmin;
     }
 
-    #sudoku-content {
-        max-height: calc(100% - #{$sudoku-header-height} * .5);
+    .candidate {
+      font-size: 2.5vmin;
+      line-height: 2.5vmin;
     }
+  }
 
-    .sudoku-cell {
-        .normal {
-            font-size: 8vmin;
-            line-height: 8vmin;
-        }
-
-        .candidate {
-            font-size: 2.5vmin;
-            line-height: 2.5vmin;
-        }
-    }
-
-    .sudoku-input {
-        font-size: 6vmin;
-        line-height: 6vmin;
-    }
+  .sudoku-input {
+    font-size: 6vmin;
+    line-height: 6vmin;
+  }
 }
 
 @include ngxb.for-md-screens {
-    #sudoku-header {
-        height: calc(#{$sudoku-header-height} * .75);
+  #sudoku-header {
+    height: calc(#{$sudoku-header-height} * .75);
+  }
+
+  #sudoku-content {
+    max-height: calc(100% - #{$sudoku-header-height} * .75);
+  }
+
+  .sudoku-cell {
+    .normal {
+      font-size: 7vmin;
+      line-height: 7vmin;
     }
 
-    #sudoku-content {
-        max-height: calc(100% - #{$sudoku-header-height} * .75);
+    .candidate {
+      font-size: 2vmin;
+      line-height: 2vmin;
     }
+  }
 
-    .sudoku-cell {
-        .normal {
-            font-size: 7vmin;
-            line-height: 7vmin;
-        }
-
-        .candidate {
-            font-size: 2vmin;
-            line-height: 2vmin;
-        }
-    }
-
-    .sudoku-input {
-        font-size: 5vmin;
-        line-height: 5vmin;
-    }
+  .sudoku-input {
+    font-size: 5vmin;
+    line-height: 5vmin;
+  }
 }
 
 @include ngxb.for-lg-screens {
-    #sudoku-header {
-        height: $sudoku-header-height;
+  #sudoku-header {
+    height: $sudoku-header-height;
+  }
+
+  #sudoku-content {
+    max-height: calc(100% - #{$sudoku-header-height});
+  }
+
+  .sudoku-cell {
+    .normal {
+      font-size: 6vmin;
+      line-height: 6vmin;
     }
 
-    #sudoku-content {
-        max-height: calc(100% - #{$sudoku-header-height});
+    .candidate {
+      font-size: 2vmin;
+      line-height: 2vmin;
     }
+  }
 
-    .sudoku-cell {
-        .normal {
-            font-size: 6vmin;
-            line-height: 6vmin;
-        }
-
-        .candidate {
-            font-size: 2vmin;
-            line-height: 2vmin;
-        }
-    }
-
-    .sudoku-input {
-        font-size: 4vmin;
-        line-height: 4vmin;
-    }
+  .sudoku-input {
+    font-size: 4vmin;
+    line-height: 4vmin;
+  }
 }

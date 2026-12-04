@@ -3,81 +3,82 @@
 @use 'variables' as v;
 
 :host {
-    display: block;
-    height: 100%;
+  display: block;
+  height: 100%;
 
-    button {
-        &:hover {
-            .fa-skull {
-                // color: variables.$theme-icon-color-negative-on-secondary;
-                color: v.$color-punch-red;
-            }
-        }
-
-        .fa-skull {
-            // color: variables.$theme-icon-color-negative-on-primary;
-            color: v.$color-punch-red;
-        }
+  button {
+    &:hover {
+      .fa-skull {
+        // color: variables.$theme-icon-color-negative-on-secondary;
+        color: v.$color-punch-red;
+      }
     }
 
-    .difficulty {
-        &:hover {
-            .difficulty-card, .difficulty-radio-label {
-                // border-color: variables.$theme-accent-color-primary;
-                border-color: v.$color-dusty-grape;
-            }
+    .fa-skull {
+      // color: variables.$theme-icon-color-negative-on-primary;
+      color: v.$color-punch-red;
+    }
+  }
 
-            .fas {
-                // color: variables.$theme-accent-color-primary;
-                color: v.$color-dusty-grape;
-            }
-        }
+  .difficulty {
+    &:hover {
+      .difficulty-card,
+      .difficulty-radio-label {
+        // border-color: variables.$theme-accent-color-primary;
+        border-color: v.$color-dusty-grape;
+      }
 
-        [for^=difficulty-] {
-            cursor: pointer;
-        }
+      .fas {
+        // color: variables.$theme-accent-color-primary;
+        color: v.$color-dusty-grape;
+      }
+    }
 
-        .difficulty-radio {
-            bottom: calc(#{v.$unit} / 1.6);
-            pointer-events: none;
+    [for^=difficulty-] {
+      cursor: pointer;
+    }
 
-            &:checked + label {
-                .difficulty-card {
-                    // background-color: variables.$theme-accent-color-primary;
-                    background-color: v.$color-dusty-grape;
-                    // border-color: variables.$theme-accent-color-primary;
-                    border-color: v.$color-dusty-grape;
-                }
+    .difficulty-radio {
+      bottom: calc(#{v.$unit} / 1.6);
+      pointer-events: none;
 
-                .difficulty-radio-label {
-                    // border-color: variables.$theme-accent-color-primary;
-                    border-color: v.$color-dusty-grape;
-                }
-
-                .fas {
-                    color: v.$color-white;
-                }
-            }
-        }
-
-        .difficulty-text {
-            bottom: calc(#{v.$unit} / 2);
-            left: calc(#{v.$unit} * 2.5);
-        }
-
+      &:checked+label {
         .difficulty-card {
-            border: 1px solid v.$color-gray;
-            border-top-left-radius: calc(#{v.$unit} / 4);
-            border-top-right-radius: calc(#{v.$unit} / 4);
+          // background-color: variables.$theme-accent-color-primary;
+          background-color: v.$color-dusty-grape;
+          // border-color: variables.$theme-accent-color-primary;
+          border-color: v.$color-dusty-grape;
         }
 
         .difficulty-radio-label {
-            border-bottom: 1px solid v.$color-gray;
-            border-left: 1px solid v.$color-gray;
-            border-right: 1px solid v.$color-gray;
-            border-bottom-left-radius: calc(#{v.$unit} / 4);
-            border-bottom-right-radius: calc(#{v.$unit} / 4);
-            height: calc(#{v.$unit} * 2);
+          // border-color: variables.$theme-accent-color-primary;
+          border-color: v.$color-dusty-grape;
         }
+
+        .fas {
+          color: v.$color-white;
+        }
+      }
     }
+
+    .difficulty-text {
+      bottom: calc(#{v.$unit} / 2);
+      left: calc(#{v.$unit} * 2.5);
+    }
+
+    .difficulty-card {
+      border: 1px solid v.$color-gray;
+      border-top-left-radius: calc(#{v.$unit} / 4);
+      border-top-right-radius: calc(#{v.$unit} / 4);
+    }
+
+    .difficulty-radio-label {
+      border-bottom: 1px solid v.$color-gray;
+      border-left: 1px solid v.$color-gray;
+      border-right: 1px solid v.$color-gray;
+      border-bottom-left-radius: calc(#{v.$unit} / 4);
+      border-bottom-right-radius: calc(#{v.$unit} / 4);
+      height: calc(#{v.$unit} * 2);
+    }
+  }
 }

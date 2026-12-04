@@ -10,21 +10,21 @@
 @use 'effects';
 
 @include ngxb.theme((
-    'light': (
-        'color-primary': v.$color-space-indigo,
-        'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-        'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-        'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo)
-    )
+	'light': (
+		'color-primary': v.$color-space-indigo,
+		'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
+		'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
+		'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo)
+	)
 ));
 @include ngxb.reset();
 
 body {
-    font-family: JetBrains Mono, monospace, system-ui, sans-serif;
+	font-family: JetBrains Mono, monospace, system-ui, sans-serif;
 
-    .full-page {
-        display: block;
-        height: 100vh;
-        width: 100vw;
-    }
+	.full-page {
+		display: block;
+		height: 100vh;
+		width: 100vw;
+	}
 }

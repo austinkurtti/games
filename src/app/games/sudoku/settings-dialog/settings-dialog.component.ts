@@ -5,21 +5,21 @@ import { LocalStorageService } from '@services/local-storage.service';
 import { SudokuManager } from '../sudoku-manager';
 
 @Component({
-    selector: 'pbg-settings-dialog',
-    styleUrls: ['./settings-dialog.component.scss'],
-    templateUrl: './settings-dialog.component.html',
-    imports: [
-        NgxbDialogBodyDirective,
-        NgxbDialogCloserDirective,
-        NgxbDialogHeaderDirective,
-        NgxbToggleComponent,
-        // ThemeComponent
-    ],
+  selector: 'pbg-settings-dialog',
+  styleUrls: ['./settings-dialog.component.scss'],
+  templateUrl: './settings-dialog.component.html',
+  imports: [
+    NgxbDialogBodyDirective,
+    NgxbDialogCloserDirective,
+    NgxbDialogHeaderDirective,
+    NgxbToggleComponent,
+    // ThemeComponent
+  ],
 })
 export class SettingsDialogComponent extends NgxbDialogDirective {
-    public gameManager = inject(SudokuManager);
+  public gameManager = inject(SudokuManager);
 
-    public toggleChange(setting: string, value: boolean): void {
-        LocalStorageService.setItem(`${this.gameManager.localStoragePrefix}_${setting}`, value);
-    }
+  public toggleChange(setting: string, value: boolean): void {
+    LocalStorageService.setItem(`${this.gameManager.localStoragePrefix}_${setting}`, value);
+  }
 }

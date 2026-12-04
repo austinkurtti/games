@@ -13,71 +13,71 @@ import { SudokuDifficulty, SudokuGameInstance, SudokuScreenState } from '../sudo
 import { SudokuMenuState } from './menu-screen.models';
 
 @Component({
-    selector: 'pbg-sudoku-menu-screen',
-    styleUrls: ['./menu-screen.component.scss'],
-    templateUrl: './menu-screen.component.html',
-    imports: [
-        CommonModule,
-        FormsModule,
-        NgxbTextComponent,
-        NgxbToggleComponent,
-        NgxbTooltipDirective,
-        SudokuDifficultyPipe
-    ]
+  selector: 'pbg-sudoku-menu-screen',
+  styleUrls: ['./menu-screen.component.scss'],
+  templateUrl: './menu-screen.component.html',
+  imports: [
+    CommonModule,
+    FormsModule,
+    NgxbTextComponent,
+    NgxbToggleComponent,
+    NgxbTooltipDirective,
+    SudokuDifficultyPipe
+  ]
 })
 export class SudokuMenuScreenComponent {
-    public gameManager = inject(SudokuManager);
-    public gamesService = inject(GamesService);
+  public gameManager = inject(SudokuManager);
+  public gamesService = inject(GamesService);
 
-    public difficulty = signal(SudokuDifficulty.easy);
-    public hardcore = false;
-    public seed = '';
-    public time = '';
+  public difficulty = signal(SudokuDifficulty.easy);
+  public hardcore = false;
+  public seed = '';
+  public time = '';
 
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    public Difficulty = SudokuDifficulty;
-    // eslint-disable-next-line @typescript-eslint/naming-convention
-    public MenuState = SudokuMenuState;
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  public Difficulty = SudokuDifficulty;
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  public MenuState = SudokuMenuState;
 
-    private _dialogService = inject(NgxbDialogService);
-    // private _injector = inject(Injector);
+  private _dialogService = inject(NgxbDialogService);
+  // private _injector = inject(Injector);
 
-    public resume(): void {
-        this.gameManager.gameInstance = this.gameManager.savedGame;
-        this.gameManager.screen.set(SudokuScreenState.game);
+  public resume(): void {
+    this.gameManager.gameInstance = this.gameManager.savedGame;
+    this.gameManager.screen.set(SudokuScreenState.game);
+  }
+
+  public showSettingsDialog(): void {
+    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true);
+  }
+
+  public randomizeSeed(): void {
+    this.seed = Math.random().toString().slice(2).slice(0, 16);
+  }
+
+  public startNew(): void {
+    if (!this.seed) {
+      this.randomizeSeed();
     }
 
-    public showSettingsDialog(): void {
-        this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true);
-    }
+    const newInstance = new SudokuGameInstance({
+      difficulty: this.difficulty(),
+      hardcore: this.hardcore,
+      seed: this.seed
+    });
+    this.gameManager.gameInstance = newInstance;
+    this.gameManager.screen.set(SudokuScreenState.game);
+  }
 
-    public randomizeSeed(): void {
-        this.seed = Math.random().toString().slice(2).slice(0, 16);
-    }
+  public cancel(): void {
+    this._resetValues();
+    this.gameManager.menu.set(SudokuMenuState.main);
+  }
 
-    public startNew(): void {
-        if (!this.seed) {
-            this.randomizeSeed();
-        }
-
-        const newInstance = new SudokuGameInstance({
-            difficulty: this.difficulty(),
-            hardcore: this.hardcore,
-            seed: this.seed
-        });
-        this.gameManager.gameInstance = newInstance;
-        this.gameManager.screen.set(SudokuScreenState.game);
-    }
-
-    public cancel(): void {
-        this._resetValues();
-        this.gameManager.menu.set(SudokuMenuState.main);
-    }
-
-    private _resetValues(): void {
-        this.difficulty.set(SudokuDifficulty.easy);
-        this.hardcore = false;
-        this.seed = '';
-        this.time = '';
-    }
+  private _resetValues(): void {
+    this.difficulty.set(SudokuDifficulty.easy);
+    this.hardcore = false;
+    this.seed = '';
+    this.time = '';
+  }
 }

@@ -1,4 +1,4 @@
 export enum SudokuMenuState {
-    main = 1,
-    new = 2
+  main = 1,
+  new = 2
 }

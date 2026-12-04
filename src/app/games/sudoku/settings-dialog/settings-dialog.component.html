@@ -1,73 +1,73 @@
 <div ngxbDialogHeader>
-    <div class="col">
-        <h3 class="text-center">Settings</h3>
-    </div>
-    <div class="col-auto">
-        <button ngxbDialogCloser class="icon-button">
-            <i class="fas fa-times fa-2x"></i>
-        </button>
-    </div>
+  <div class="col">
+    <h3 class="text-center">Settings</h3>
+  </div>
+  <div class="col-auto">
+    <button ngxbDialogCloser class="icon-button">
+      <i class="fas fa-times fa-2x"></i>
+    </button>
+  </div>
 </div>
 
 <div ngxbDialogBody>
-    <div class="setting-group p-3">
-        <h5 class="text-uppercase">General</h5>
-        <ngxb-toggle
-            [label]="'Show timer'"
-            [(value)]="gameManager.gameSettings.showTimer"
-            (valueChange)="toggleChange('showTimer', $event)"
-        ></ngxb-toggle>
-    </div>
+  <div class="setting-group p-3">
+    <h5 class="text-uppercase">General</h5>
+    <ngxb-toggle
+      [label]="'Show timer'"
+      [(value)]="gameManager.gameSettings.showTimer"
+      (valueChange)="toggleChange('showTimer', $event)"
+    ></ngxb-toggle>
+  </div>
 
-    <div class="setting-group p-3">
-        <h5>
-            <span class="text-uppercase">Assistive</span>
-            @if (gameManager.gameInstance?.hardcore) {
-                <i class="fas fa-skull ms-4 me-2"></i>
-                <span class="text-transform-none">Disabled in hardcore mode!</span>
-            }
-        </h5>
-        <ngxb-toggle
-            [label]="'Show conflicts'"
-            [disabled]="gameManager.gameInstance?.hardcore ?? false"
-            [(value)]="gameManager.gameSettings.showConflicts"
-            (valueChange)="toggleChange('showConflicts', $event)"
-        ></ngxb-toggle>
-        <ngxb-toggle
-            [label]="'Erase pencil'"
-            [description]="'After entering a number, any conflicting penciled in values in the same row, column, and 3x3 square will be erased'"
-            [disabled]="gameManager.gameInstance?.hardcore ?? false"
-            [(value)]="gameManager.gameSettings.erasePencil"
-            (valueChange)="toggleChange('erasePencil', $event)"
-        ></ngxb-toggle>
-        <ngxb-toggle
-            [label]="'Disable inputs'"
-            [description]="'Number inputs will be disabled when the count for their values reaches nine'"
-            [disabled]="gameManager.gameInstance?.hardcore ?? false"
-            [(value)]="gameManager.gameSettings.disableInputs"
-            (valueChange)="toggleChange('disableInputs', $event)"
-        ></ngxb-toggle>
-        <ngxb-toggle
-            [label]="'Extra highlights'"
-            [description]="'Cells in the same row and column as the active cell will be highlighted'"
-            [disabled]="gameManager.gameInstance?.hardcore ?? false"
-            [(value)]="gameManager.gameSettings.extraHighlights"
-            (valueChange)="toggleChange('extraHighlights', $event)"
-        ></ngxb-toggle>
-    </div>
+  <div class="setting-group p-3">
+    <h5>
+      <span class="text-uppercase">Assistive</span>
+      @if (gameManager.gameInstance?.hardcore) {
+      <i class="fas fa-skull ms-4 me-2"></i>
+      <span class="text-transform-none">Disabled in hardcore mode!</span>
+      }
+    </h5>
+    <ngxb-toggle
+      [label]="'Show conflicts'"
+      [disabled]="gameManager.gameInstance?.hardcore ?? false"
+      [(value)]="gameManager.gameSettings.showConflicts"
+      (valueChange)="toggleChange('showConflicts', $event)"
+    ></ngxb-toggle>
+    <ngxb-toggle
+      [label]="'Erase pencil'"
+      [description]="'After entering a number, any conflicting penciled in values in the same row, column, and 3x3 square will be erased'"
+      [disabled]="gameManager.gameInstance?.hardcore ?? false"
+      [(value)]="gameManager.gameSettings.erasePencil"
+      (valueChange)="toggleChange('erasePencil', $event)"
+    ></ngxb-toggle>
+    <ngxb-toggle
+      [label]="'Disable inputs'"
+      [description]="'Number inputs will be disabled when the count for their values reaches nine'"
+      [disabled]="gameManager.gameInstance?.hardcore ?? false"
+      [(value)]="gameManager.gameSettings.disableInputs"
+      (valueChange)="toggleChange('disableInputs', $event)"
+    ></ngxb-toggle>
+    <ngxb-toggle
+      [label]="'Extra highlights'"
+      [description]="'Cells in the same row and column as the active cell will be highlighted'"
+      [disabled]="gameManager.gameInstance?.hardcore ?? false"
+      [(value)]="gameManager.gameSettings.extraHighlights"
+      (valueChange)="toggleChange('extraHighlights', $event)"
+    ></ngxb-toggle>
+  </div>
 
-    <div class="setting-group p-3">
-        <h5 class="text-uppercase">Game Saves</h5>
-        <ngxb-toggle
-            [label]="'Exit save'"
-            [description]="'Sudoku progress will be automatically saved when exiting the game'"
-            [(value)]="gameManager.gameSettings.exitSave"
-            (valueChange)="toggleChange('exitSave', $event)"
-        ></ngxb-toggle>
-    </div>
+  <div class="setting-group p-3">
+    <h5 class="text-uppercase">Game Saves</h5>
+    <ngxb-toggle
+      [label]="'Exit save'"
+      [description]="'Sudoku progress will be automatically saved when exiting the game'"
+      [(value)]="gameManager.gameSettings.exitSave"
+      (valueChange)="toggleChange('exitSave', $event)"
+    ></ngxb-toggle>
+  </div>
 
-    <!-- <div class="setting-group p-3">
-        <h5 class="text-uppercase">Theme</h5>
-        <ak-theme></ak-theme>
-    </div> -->
+  <!-- <div class="setting-group p-3">
+    <h5 class="text-uppercase">Theme</h5>
+    <ak-theme></ak-theme>
+  </div> -->
 </div>

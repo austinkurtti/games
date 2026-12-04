@@ -5,9 +5,9 @@ import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
-    providers: [
-        provideBrowserGlobalErrorListeners(),
-        provideRouter(routes),
-        provideNgxBurst()
-    ]
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideNgxBurst()
+  ]
 };

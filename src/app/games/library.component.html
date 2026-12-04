@@ -1,26 +1,26 @@
 <header class="fixed w-full flex justify-center">
-    <div class="header-content flex justify-between w-7xl max-w-full">
-        <div class="flex items-center">
-            <img src="logo-no-text.svg"/>
-            <h1 class="ms-8">Game Library</h1>
-        </div>
-        <div>
-            <button ngxbButton [type]="themeButtonType">
-                <fa-icon [icon]="['fas', 'palette']" [size]="'2x'"></fa-icon>
-            </button>
-        </div>
+  <div class="header-content flex justify-between w-7xl max-w-full">
+    <div class="flex items-center">
+      <img src="logo-no-text.svg" />
+      <h1 class="ms-8">Game Library</h1>
     </div>
+    <div>
+      <button ngxbButton [type]="themeButtonType">
+        <fa-icon [icon]="['fas', 'palette']" [size]="'2x'"></fa-icon>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main class="w-full flex justify-center">
-    <div class="grid w-7xl max-w-full">
-        @for (game of games; track game.route) {
-            <a class="game" [routerLink]="'/' + game.route">
-                <h3>{{ game.title }}</h3>
-                <div class="game-content">
-                    <img [alt]="game.title" [src]="'library-images/' + game.img">
-                </div>
-            </a>
-        }
-    </div>
+  <div class="grid w-7xl max-w-full">
+    @for (game of games; track game.route) {
+    <a class="game" [routerLink]="'/' + game.route">
+      <h3>{{ game.title }}</h3>
+      <div class="game-content">
+        <img [alt]="game.title" [src]="'library-images/' + game.img">
+      </div>
+    </a>
+    }
+  </div>
 </main>

@@ -7,33 +7,33 @@ import { SudokuDifficultyPipe } from '../sudoku-difficulty.pipe';
 import { SudokuManager } from '../sudoku-manager';
 
 @Component({
-    selector: 'pbg-solved-dialog',
-    templateUrl: './solved-dialog.component.html',
-    imports: [
-        CommonModule,
-        NgxbDialogActionsDirective,
-        NgxbDialogBodyDirective,
-        NgxbDialogCloserDirective,
-        NgxbDialogHeaderDirective,
-        SudokuDifficultyPipe
-    ],
+  selector: 'pbg-solved-dialog',
+  templateUrl: './solved-dialog.component.html',
+  imports: [
+    CommonModule,
+    NgxbDialogActionsDirective,
+    NgxbDialogBodyDirective,
+    NgxbDialogCloserDirective,
+    NgxbDialogHeaderDirective,
+    SudokuDifficultyPipe
+  ],
 })
 export class SolvedDialogComponent extends NgxbDialogDirective implements OnInit, AfterViewInit {
-    public gameManager = inject(SudokuManager);
+  public gameManager = inject(SudokuManager);
 
-    public playDifferentGame = input.required<() => void>();
-    public playAgain = input.required<() => void>();
+  public playDifferentGame = input.required<() => void>();
+  public playAgain = input.required<() => void>();
 
-    public timeDisplay = '';
+  public timeDisplay = '';
 
-    private _effectsService = inject(EffectsService);
+  private _effectsService = inject(EffectsService);
 
-    public ngOnInit(): void {
-        this.timeDisplay = trimLeftChars(this.gameManager.gameInstance!.time$.value, ['0', ':']);
-    }
+  public ngOnInit(): void {
+    this.timeDisplay = trimLeftChars(this.gameManager.gameInstance!.time$.value, ['0', ':']);
+  }
 
-    public override ngAfterViewInit(): void {
-        super.ngAfterViewInit();
-        this._effectsService.fireworks();
-    }
+  public override ngAfterViewInit(): void {
+    super.ngAfterViewInit();
+    this._effectsService.fireworks();
+  }
 }
