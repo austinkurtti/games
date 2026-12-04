@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { PbgNotFoundComponent } from './features/not-found/not-found.component';
 import { PbgLibraryComponent } from './games/library.component';
+import { SudokuComponent } from './games/sudoku/sudoku.component';
 
 export const routes: Routes = [
     {
@@ -9,11 +10,11 @@ export const routes: Routes = [
         title: 'Pale Blue Games',
         component: PbgLibraryComponent
     },
-    // {
-    //     path: 'sudoku',
-    //     title: 'Sudoku',
-    //     // component: SudokuComponent
-    // },
+    {
+        path: 'sudoku',
+        title: 'Sudoku',
+        component: SudokuComponent
+    },
     // {
     //     path: 'warships',
     //     title: 'Warships',

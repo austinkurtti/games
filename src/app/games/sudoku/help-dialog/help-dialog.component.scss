@@ -1,0 +1,35 @@
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
+
+.help-group {
+    background-color: var(--ngxb-color-background-secondary);
+    border-radius: calc(#{v.$unit} / 4);
+    padding: calc(#{v.$unit} / 2);
+
+    &:not(:first-child) {
+        margin-top: v.$unit;
+    }
+
+    h5 {
+        font-weight: normal;
+    }
+
+    table {
+        text-align: left;
+        border-spacing: v.$unit calc(#{v.$unit} / 2);
+
+        th, td {
+            vertical-align: top;
+        }
+
+        .action-subtext {
+            // color: variables.$theme-font-color-negative-on-secondary;
+            color: v.$color-punch-red;
+            font-size: calc(ngxb.$font-size * .8);
+
+            kbd {
+                font-size: calc(ngxb.$font-size * .6);
+            }
+        }
+    }
+}

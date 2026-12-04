@@ -1,0 +1,8 @@
+<h3 ngxbDialogHeader>{{title()}}</h3>
+
+<div ngxbDialogBody>{{message()}}</div>
+
+<div ngxbDialogActions>
+    <button ngxbButton ngxbDialogCloser [type]="cancelButtonType()">{{cancelText()}}</button>
+    <button ngxbButton ngxbDialogCloser [type]="confirmButtonType()">{{confirmText()}}</button>
+</div>

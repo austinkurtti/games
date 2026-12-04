@@ -1,19 +1,21 @@
 @use 'sass:color';
 
+@use '@austinkurtti/ngx-burst' as ngxb;
+
 @use 'fonts';
 @use 'variables' as v;
 
-@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'effects';
 
 @include ngxb.theme((
-    'color-primary': v.$color-space-indigo,
-    'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-    'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-    'color-on-primary': v.$color-white
+    'light': (
+        'color-primary': v.$color-space-indigo,
+        'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
+        'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
+        'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo)
+    )
 ));
 @include ngxb.reset();
-
-@include ngxb.button-theme();
 
 body {
     font-family: JetBrains Mono, monospace, system-ui, sans-serif;
