@@ -3,8 +3,6 @@
 :host {
     background: linear-gradient(135deg, v.$color-space-indigo, v.$color-dusty-grape);
     color: v.$color-white;
-    display: block;
-    min-height: 100vh;
 
     $gutter: v.$unit-2x;
 
@@ -20,16 +18,15 @@
             box-shadow: 0 v.$unit-half v.$unit-half 0 rgba($color: v.$color-dusty-grape, $alpha: .75);
         }
 
-        .container {
+        .header-content {
             padding: $gutter;
 
             img {
                 height: v.$unit-4x;
             }
 
-            span {
-                display: inline-block;
-                font-size: v.$unit-2x;
+            h1 {
+                margin-bottom: 0;
             }
 
             button {
@@ -40,12 +37,12 @@
 
                 border: none;
                 border-radius: v.$unit-half;
+                height: 100%;
             }
         }
     }
 
-    main {
-        display: grid;
+    main > .grid {
         gap: $gutter;
         // For own knowledge:
         // - repeat - iterates a track pattern across the grid container, creating as many tracks as will fit

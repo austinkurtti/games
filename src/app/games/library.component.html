@@ -1,23 +1,26 @@
-<header class="position-fixed w-100">
-    <div class="container g-0 d-flex justify-content-between">
-        <div class="d-flex align-items-center">
-            <img src="logo-no-text.svg"/><h1 class="ms-3 mb-0">Game Library</h1>
+<header class="fixed w-full flex justify-center">
+    <div class="header-content flex justify-between w-7xl max-w-full">
+        <div class="flex items-center">
+            <img src="logo-no-text.svg"/>
+            <h1 class="ms-8">Game Library</h1>
         </div>
         <div>
-            <button ngxbButton class="h-100 px-2" [type]="themeButtonType">
+            <button ngxbButton [type]="themeButtonType">
                 <fa-icon [icon]="['fas', 'palette']" [size]="'3x'"></fa-icon>
             </button>
         </div>
     </div>
 </header>
 
-<main class="container g-0">
-    @for (game of games; track game.route) {
-        <a class="game" [routerLink]="'/' + game.route">
-            <h3>{{ game.title }}</h3>
-            <div class="game-content">
-                <img [alt]="game.title" [src]="'library-images/' + game.img">
-            </div>
-        </a>
-    }
+<main class="w-full flex justify-center">
+    <div class="grid w-7xl max-w-full">
+        @for (game of games; track game.route) {
+            <a class="game" [routerLink]="'/' + game.route">
+                <h3>{{ game.title }}</h3>
+                <div class="game-content">
+                    <img [alt]="game.title" [src]="'library-images/' + game.img">
+                </div>
+            </a>
+        }
+    </div>
 </main>

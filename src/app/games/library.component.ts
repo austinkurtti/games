@@ -13,6 +13,9 @@ class Game {
     selector: 'pbg-library',
     styleUrl: './library.component.scss',
     templateUrl: './library.component.html',
+    host: {
+        'class': 'block w-full min-h-screen'
+    },
     imports: [
         FaIconComponent,
         NgxbButtonDirective,
