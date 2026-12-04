@@ -35,6 +35,7 @@
                 --ngxb-button-color-subtle-active: #{rgba(v.$color-white, $alpha: .2)};
                 --ngxb-button-color-on-subtle: v.$color-white;
 
+                aspect-ratio: 1/1;
                 border: none;
                 border-radius: v.$unit-half;
                 height: 100%;
