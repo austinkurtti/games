@@ -5,7 +5,9 @@ import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialo
 import { NgxbTextComponent } from '@austinkurtti/ngx-burst/text';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { NgxbTooltipDirective } from '@austinkurtti/ngx-burst/tooltip';
-import { GamesService } from '../../games.service';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faCog, faPlus } from '@fortawesome/free-solid-svg-icons';
+import { GamesService } from '../../../services/games.service';
 import { SettingsDialogComponent } from '../settings-dialog/settings-dialog.component';
 import { SudokuDifficultyPipe } from '../sudoku-difficulty.pipe';
 import { SudokuManager } from '../sudoku-manager';
@@ -16,14 +18,18 @@ import { SudokuMenuState } from './menu-screen.models';
   selector: 'pbg-sudoku-menu-screen',
   styleUrls: ['./menu-screen.component.scss'],
   templateUrl: './menu-screen.component.html',
+  host: {
+    'class': 'w-full h-full flex flex-col justify-center'
+  },
   imports: [
     CommonModule,
+    FaIconComponent,
     FormsModule,
     NgxbTextComponent,
     NgxbToggleComponent,
     NgxbTooltipDirective,
     SudokuDifficultyPipe
-  ]
+]
 })
 export class SudokuMenuScreenComponent {
   public gameManager = inject(SudokuManager);
@@ -38,6 +44,9 @@ export class SudokuMenuScreenComponent {
   public Difficulty = SudokuDifficulty;
   // eslint-disable-next-line @typescript-eslint/naming-convention
   public MenuState = SudokuMenuState;
+
+  public faCog = faCog;
+  public faPlus = faPlus;
 
   private _dialogService = inject(NgxbDialogService);
   // private _injector = inject(Injector);

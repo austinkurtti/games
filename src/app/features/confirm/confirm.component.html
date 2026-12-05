@@ -3,6 +3,6 @@
 <div ngxbDialogBody>{{message()}}</div>
 
 <div ngxbDialogActions>
-  <button ngxbButton ngxbDialogCloser [type]="cancelButtonType()">{{cancelText()}}</button>
-  <button ngxbButton ngxbDialogCloser [type]="confirmButtonType()">{{confirmText()}}</button>
+  <button ngxbButton ngxbDialogCloser [type]="cancelButtonType()" (click)="cancel()?.()">{{cancelText()}}</button>
+  <button ngxbButton ngxbDialogCloser [type]="confirmButtonType()" (click)="confirm()?.()">{{confirmText()}}</button>
 </div>

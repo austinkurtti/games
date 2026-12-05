@@ -7,7 +7,7 @@ import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/but
   styleUrl: './not-found.component.scss',
   templateUrl: './not-found.component.html',
   host: {
-    'class': 'full-page'
+    'class': 'full-page flex-col items-center'
   },
   imports: [
     NgxbButtonDirective,

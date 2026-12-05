@@ -15,6 +15,9 @@ import { SudokuManager } from '../sudoku-manager';
     NgxbToggleComponent,
     // ThemeComponent
   ],
+  providers: [
+    SudokuManager
+  ]
 })
 export class SettingsDialogComponent extends NgxbDialogDirective {
   public gameManager = inject(SudokuManager);

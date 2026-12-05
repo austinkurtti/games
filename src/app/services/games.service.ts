@@ -2,13 +2,13 @@ import { effect, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
-import { SudokuComponent } from './sudoku/sudoku.component';
+import { SudokuComponent } from '../games/sudoku/sudoku.component';
 
 class Game {
   public title = '';
   public route = '';
   public img = '';
-  public class: unknown;
+  public class: any;
 }
 
 @Injectable({

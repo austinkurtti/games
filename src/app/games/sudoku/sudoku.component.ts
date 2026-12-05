@@ -9,7 +9,7 @@ import { SudokuDifficulty, SudokuGameInstance, SudokuScreenState } from './sudok
   selector: 'pbg-sudoku',
   templateUrl: './sudoku.component.html',
   host: {
-    'class': 'w-100 overflow-hidden flex-grow-1'
+    'class': 'full-page overflow-hidden'
   },
   imports: [
     SudokuGameScreenComponent,
