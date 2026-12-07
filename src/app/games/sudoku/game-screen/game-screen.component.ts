@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, inject, Injector, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition } from '@austinkurtti/ngx-burst/menu';
@@ -26,6 +27,7 @@ import { SudokuCandidate, SudokuCell, SudokuGameState, SudokuScreenState } from 
   templateUrl: './game-screen.component.html',
   imports: [
     CommonModule,
+    FormsModule,
     NgxbMenuDirective,
     NgxbMenuContentDirective,
     NgxbMenuItemDirective,

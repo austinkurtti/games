@@ -14,8 +14,8 @@
     <h5 class="text-uppercase">General</h5>
     <ngxb-toggle
       [label]="'Show timer'"
-      [(value)]="gameManager.gameSettings.showTimer"
-      (valueChange)="toggleChange('showTimer', $event)"
+      [(ngModel)]="gameManager.gameSettings.showTimer"
+      (ngModelChange)="toggleChange('showTimer', $event)"
     ></ngxb-toggle>
   </div>
 
@@ -30,29 +30,29 @@
     <ngxb-toggle
       [label]="'Show conflicts'"
       [disabled]="gameManager.gameInstance?.hardcore ?? false"
-      [(value)]="gameManager.gameSettings.showConflicts"
-      (valueChange)="toggleChange('showConflicts', $event)"
+      [(ngModel)]="gameManager.gameSettings.showConflicts"
+      (ngModelChange)="toggleChange('showConflicts', $event)"
     ></ngxb-toggle>
     <ngxb-toggle
       [label]="'Erase pencil'"
       [description]="'After entering a number, any conflicting penciled in values in the same row, column, and 3x3 square will be erased'"
       [disabled]="gameManager.gameInstance?.hardcore ?? false"
-      [(value)]="gameManager.gameSettings.erasePencil"
-      (valueChange)="toggleChange('erasePencil', $event)"
+      [(ngModel)]="gameManager.gameSettings.erasePencil"
+      (ngModelChange)="toggleChange('erasePencil', $event)"
     ></ngxb-toggle>
     <ngxb-toggle
       [label]="'Disable inputs'"
       [description]="'Number inputs will be disabled when the count for their values reaches nine'"
       [disabled]="gameManager.gameInstance?.hardcore ?? false"
-      [(value)]="gameManager.gameSettings.disableInputs"
-      (valueChange)="toggleChange('disableInputs', $event)"
+      [(ngModel)]="gameManager.gameSettings.disableInputs"
+      (ngModelChange)="toggleChange('disableInputs', $event)"
     ></ngxb-toggle>
     <ngxb-toggle
       [label]="'Extra highlights'"
       [description]="'Cells in the same row and column as the active cell will be highlighted'"
       [disabled]="gameManager.gameInstance?.hardcore ?? false"
-      [(value)]="gameManager.gameSettings.extraHighlights"
-      (valueChange)="toggleChange('extraHighlights', $event)"
+      [(ngModel)]="gameManager.gameSettings.extraHighlights"
+      (ngModelChange)="toggleChange('extraHighlights', $event)"
     ></ngxb-toggle>
   </div>
 
@@ -61,8 +61,8 @@
     <ngxb-toggle
       [label]="'Exit save'"
       [description]="'Sudoku progress will be automatically saved when exiting the game'"
-      [(value)]="gameManager.gameSettings.exitSave"
-      (valueChange)="toggleChange('exitSave', $event)"
+      [(ngModel)]="gameManager.gameSettings.exitSave"
+      (ngModelChange)="toggleChange('exitSave', $event)"
     ></ngxb-toggle>
   </div>
 

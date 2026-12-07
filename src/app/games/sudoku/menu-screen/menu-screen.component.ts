@@ -1,7 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
+import { NgxbRadioGroupComponent, NgxbRadioOption } from '@austinkurtti/ngx-burst/radio';
 import { NgxbTextComponent } from '@austinkurtti/ngx-burst/text';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { NgxbTooltipDirective } from '@austinkurtti/ngx-burst/tooltip';
@@ -25,6 +27,8 @@ import { SudokuMenuState } from './menu-screen.models';
     CommonModule,
     FaIconComponent,
     FormsModule,
+    NgxbButtonDirective,
+    NgxbRadioGroupComponent,
     NgxbTextComponent,
     NgxbToggleComponent,
     NgxbTooltipDirective,
@@ -36,13 +40,20 @@ export class SudokuMenuScreenComponent {
   public gamesService = inject(GamesService);
 
   public difficulty = signal(SudokuDifficulty.easy);
+  public difficultyOptions: NgxbRadioOption<SudokuDifficulty>[] = [
+    { label: 'Easy', value: SudokuDifficulty.easy },
+    { label: 'Medium', value: SudokuDifficulty.medium },
+    { label: 'Hard', value: SudokuDifficulty.hard }
+  ];
   public hardcore = false;
   public seed = '';
   public time = '';
 
+  public ButtonType = NgxbButtonType;
   public Difficulty = SudokuDifficulty;
   public MenuState = SudokuMenuState;
 
+  // TODO - import at app level
   public faCog = faCog;
   public faRightFromBracket = faRightFromBracket;
   public faSquareCaretRight = faSquareCaretRight;

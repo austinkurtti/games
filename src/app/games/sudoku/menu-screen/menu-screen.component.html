@@ -1,10 +1,10 @@
 @switch (gameManager.menu()) {
 @case (MenuState.main) {
-<h1 class="text-center">Sudoku</h1>
+<h1 class="text-center mb-4">Sudoku</h1>
 @if (gameManager.savedGame) {
 <div class="flex justify-center mb-4">
   <div class="flex w-4xl">
-    <button class="sudoku-resume" (click)="resume()">
+    <button class="main-btn sudoku-resume" (click)="resume()">
       <span>Resume</span>
       <fa-icon [icon]="faSquareCaretRight" size="5x"></fa-icon>
     </button>
@@ -13,7 +13,7 @@
 }
 <div class="flex justify-center mb-4">
   <div class="flex w-4xl">
-    <button class="sudoku-new" (click)="gameManager.menu.set(MenuState.new)">
+    <button class="main-btn sudoku-new" (click)="gameManager.menu.set(MenuState.new)">
       <span>New</span>
       <fa-icon [icon]="faSquarePlus" size="5x"></fa-icon>
     </button>
@@ -21,11 +21,11 @@
 </div>
 <div class="flex justify-center">
   <div class="flex gap-4 w-4xl">
-    <button class="sudoku-settings" (click)="showSettingsDialog()">
+    <button class="main-btn sudoku-settings" (click)="showSettingsDialog()">
       <span>Settings</span>
       <fa-icon [icon]="faCog" size="5x"></fa-icon>
     </button>
-    <button class="sudoku-exit" (click)="gamesService.confirmExit()">
+    <button class="main-btn sudoku-exit" (click)="gamesService.confirmExit()">
       <span>Exit</span>
       <fa-icon [icon]="faRightFromBracket" size="5x"></fa-icon>
     </button>
@@ -75,7 +75,17 @@
 }
 
 @case (MenuState.new) {
-<ng-template #difficultyCard let-icon="icon">
+<h1 class="text-center mb-4">New Game</h1>
+<div class="flex flex-col items-center mb-4">
+  <div class="flex w-4xl">
+    <!-- <h2>Difficulty</h2> -->
+  </div>
+  <div class="flex gap-4 w-4xl">
+    <button ngxbButton class="grow" (click)="cancel()">Cancel</button>
+    <button ngxbButton class="grow" [type]="ButtonType.positive">Start</button>
+  </div>
+</div>
+<!-- <ng-template #difficultyCard let-icon="icon">
   <div class="difficulty-card p-3 text-center">
     <i class="fas fa-3x" [class]="icon"></i>
   </div>
@@ -170,6 +180,6 @@
   <div class="col ms-2">
     <button class="cancel-button w-100" (click)="cancel()">Cancel</button>
   </div>
-</div>
+</div> -->
 }
 }

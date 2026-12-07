@@ -10,28 +10,132 @@
 @use 'effects';
 
 @include ngxb.theme((
-	'light': (
-		'color-primary': v.$color-space-indigo,
-		'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-		'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-		'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
+  'light': (
+    'color-primary': v.$color-space-indigo,
+    'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
+    'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
+    'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
 
-		'button': (
-			'color-primary': v.$color-space-indigo,
-			'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-			'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-			'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
-		)
-	)
+    'button': (
+      'color-primary': v.$color-space-indigo,
+      'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
+      'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
+      'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
+    )
+  )
 ));
 @include ngxb.reset();
 
 body {
-	font-family: JetBrains Mono, monospace, system-ui, sans-serif;
+  font-family: JetBrains Mono, monospace, system-ui, sans-serif;
 
-	.full-page {
-		display: flex;
-		height: 100vh;
-		width: 100vw;
-	}
+  .full-page {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  @include ngxb.for-xs-screens {
+    h1 {
+      font-size: calc(var(--ngxb-unit) * 1.75);
+    }
+
+    h2 {
+      font-size: calc(var(--ngxb-unit) * 1.5);
+    }
+
+    h3 {
+      font-size: calc(var(--ngxb-unit) * 1.25);
+    }
+
+    h4 {
+      font-size: calc(var(--ngxb-unit) * 1.15);
+    }
+
+    h5 {
+      font-size: calc(var(--ngxb-unit) * 1.05);
+    }
+
+    h6 {
+      font-size: var(--ngxb-unit);
+    }
+  }
+
+  @include ngxb.for-sm-screens {
+    h1 {
+      font-size: calc(var(--ngxb-unit) * 2);
+    }
+
+    h2 {
+      font-size: calc(var(--ngxb-unit) * 1.6);
+    }
+
+    h3 {
+      font-size: calc(var(--ngxb-unit) * 1.4);
+    }
+
+    h4 {
+      font-size: calc(var(--ngxb-unit) * 1.2);
+    }
+
+    h5 {
+      font-size: calc(var(--ngxb-unit) * 1.1);
+    }
+
+    h6 {
+      font-size: var(--ngxb-unit);
+    }
+  }
+
+  @include ngxb.for-md-screens {
+    h1 {
+      font-size: calc(var(--ngxb-unit) * 2.25);
+    }
+
+    h2 {
+      font-size: calc(var(--ngxb-unit) * 1.75);
+    }
+
+    h3 {
+      font-size: calc(var(--ngxb-unit) * 1.5);
+    }
+
+    h4 {
+      font-size: calc(var(--ngxb-unit) * 1.25);
+    }
+
+    h5 {
+      font-size: calc(var(--ngxb-unit) * 1.15);
+    }
+
+    h6 {
+      font-size: var(--ngxb-unit);
+    }
+  }
+
+  @include ngxb.for-lg-screens {
+    h1 {
+      font-size: calc(var(--ngxb-unit) * 2.5);
+    }
+
+    h2 {
+      font-size: calc(var(--ngxb-unit) * 2);
+    }
+
+    h3 {
+      font-size: calc(var(--ngxb-unit) * 1.75);
+    }
+
+    h4 {
+      font-size: calc(var(--ngxb-unit) * 1.5);
+    }
+
+    h5 {
+      font-size: calc(var(--ngxb-unit) * 1.25);
+    }
+
+    h6 {
+      font-size: var(--ngxb-unit);
+    }
+  }
 }

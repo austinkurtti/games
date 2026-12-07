@@ -188,7 +188,8 @@
       </button>
     </div>
     <ngxb-toggle class="p-2" [label]="'Pencil in'"
-      [disabled]="board.state === GameState.solved || board.state === GameState.failed" [(value)]="pencilIn"
-      (valueChange)="pencilIn = $event"></ngxb-toggle>
+      [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+      [(ngModel)]="pencilIn"
+      (ngModelChange)="pencilIn = $event"></ngxb-toggle>
   </div>
 </div>
