@@ -4,155 +4,189 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 @use 'variables' as v;
 
-:host {
-  // display: flex;
-  // flex-direction: column;
-  // height: 100%;
-  // justify-content: center;
-  // width: 100%;
+@property --grad-start {
+  syntax: '<color>';
+  initial-value: v.$color-white;
+  inherits: false;
+}
 
-  button {
-    // &:hover {
-    //   .fa-skull {
-    //     // color: variables.$theme-icon-color-negative-on-secondary;
-    //     color: v.$color-punch-red;
-    //   }
-    // }
+@property --grad-middle {
+  syntax: '<color>';
+  initial-value: v.$color-white;
+  inherits: false;
+}
 
-    // .fa-skull {
-    //   // color: variables.$theme-icon-color-negative-on-primary;
-    //   color: v.$color-punch-red;
-    // }
-    align-items: center;
-    // aspect-ratio: 1/1;
-    border: 1px solid black;
-    border-radius: calc(#{v.$unit} / 2);
-    display: flex;
-    flex: 1;
-    height: calc(#{v.$unit} * 6);
-    // justify-content: center;
-    overflow: hidden;
-    position: relative;
-    transition:
-        background ease-in-out .15s,
-        border-color ease-in-out .15s;
-    // width: calc(#{v.$unit} * 8);
+@property --grad-end {
+  syntax: '<color>';
+  initial-value: v.$color-white;
+  inherits: false;
+}
 
-    &:hover {
-      cursor: pointer;
-    }
+@mixin button-hover-focus($class, $grad-start, $grad-middle, $grad-end, $text-color) {
+  &.#{$class}:hover,
+  &.#{$class}:focus {
+    --grad-start: #{$grad-start};
+    --grad-middle: #{$grad-middle};
+    --grad-end: #{$grad-end};
 
-    &:hover,
-    &:focus {
-      // span {
-      //   left: v.$unit;
-      // }
-
-      fa-icon {
-        right: 0%;
-      }
-    }
-
-    &.sudoku-new:hover {
-      $lighter-moss-green: color.scale(v.$color-moss-green, $lightness: 25%);
-      $darker-moss-green: color.scale(v.$color-moss-green, $lightness: -25%);
-      $icon-color: ngxb.adjust-to-contrast(v.$color-moss-green, v.$color-moss-green, 3);
-      $text-color: ngxb.adjust-to-contrast(v.$color-moss-green, v.$color-moss-green, 7);
-
-      background: linear-gradient(190deg, $darker-moss-green, v.$color-moss-green, $lighter-moss-green);
-      border-color: v.$color-moss-green;
-
-      span {
-        color: $text-color;
-      }
-
-      fa-icon {
-        color: $icon-color;
-      }
-    }
+    border-color: $grad-middle;
 
     span {
-      font-size: calc(#{v.$unit} * 1.5);
-      left: calc(#{v.$unit} / 2);
-      position: absolute;
-      top: calc(#{v.$unit} / 2);
-      // transition-duration: .1s;
-      // transition-property: left;
-      // transition-timing-function: ease-in-out;
-      transition: color ease-in-out .15s;
+      color: $text-color;
     }
 
     fa-icon {
-      color: var(--ngxb-color-background-tertiary);
-      position: absolute;
-      // right: -10%;
-      right: calc(#{v.$unit} * -2.5);
-      // transition-duration: .15s;
-      // transition-property: right;
-      // transition-timing-function: ease-in-out;
-      transition: right ease-in-out .15s;
+      color: $grad-end;
+    }
+  }
+}
+
+button {
+  // &:hover {
+  //   .fa-skull {
+  //     // color: variables.$theme-icon-color-negative-on-secondary;
+  //     color: v.$color-punch-red;
+  //   }
+  // }
+
+  // .fa-skull {
+  //   // color: variables.$theme-icon-color-negative-on-primary;
+  //   color: v.$color-punch-red;
+  // }
+  align-items: center;
+  background: linear-gradient(190deg, var(--grad-start), var(--grad-middle), var(--grad-end));
+  border: 1px solid black;
+  border-radius: calc(#{v.$unit} / 2);
+  display: flex;
+  flex: 1;
+  height: calc(#{v.$unit} * 6);
+  overflow: hidden;
+  position: relative;
+  transition:
+      --grad-start ease-in-out .15s,
+      --grad-middle ease-in-out .15s,
+      --grad-end ease-in-out .15s,
+      border-color ease-in-out .15s;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &:hover,
+  &:focus {
+    fa-icon {
+      right: 0%;
     }
   }
 
-  .difficulty {
-    &:hover {
-      .difficulty-card,
+  span {
+    font-size: calc(#{v.$unit} * 1.5);
+    left: calc(#{v.$unit} / 2);
+    position: absolute;
+    top: calc(#{v.$unit} / 2);
+    transition: color ease-in-out .15s;
+  }
+
+  fa-icon {
+    color: var(--ngxb-color-background-tertiary);
+    position: absolute;
+    right: calc(#{v.$unit} * -2.5);
+    transition:
+      color ease-in-out .15s,
+      right ease-in-out .15s;
+  }
+
+  @include button-hover-focus(
+    'sudoku-resume',
+    v.$color-baby-blue-ice-dark,
+    v.$color-baby-blue-ice,
+    v.$color-baby-blue-ice-light,
+    v.$color-text-on-baby-blue-ice
+  );
+
+  @include button-hover-focus(
+    'sudoku-new',
+    v.$color-moss-green-dark,
+    v.$color-moss-green,
+    v.$color-moss-green-light,
+    v.$color-text-on-moss-green
+  );
+
+  @include button-hover-focus(
+    'sudoku-settings',
+    v.$color-dusty-grape-dark,
+    v.$color-dusty-grape,
+    v.$color-dusty-grape-light,
+    v.$color-text-on-dusty-grape
+  );
+
+  @include button-hover-focus(
+    'sudoku-exit',
+    v.$color-punch-red-dark,
+    v.$color-punch-red,
+    v.$color-punch-red-light,
+    v.$color-text-on-punch-red
+  );
+}
+
+.difficulty {
+  &:hover {
+    .difficulty-card,
+    .difficulty-radio-label {
+      // border-color: variables.$theme-accent-color-primary;
+      border-color: v.$color-dusty-grape;
+    }
+
+    .fas {
+      // color: variables.$theme-accent-color-primary;
+      color: v.$color-dusty-grape;
+    }
+  }
+
+  [for^=difficulty-] {
+    cursor: pointer;
+  }
+
+  .difficulty-radio {
+    bottom: calc(#{v.$unit} / 1.6);
+    pointer-events: none;
+
+    &:checked+label {
+      .difficulty-card {
+        // background-color: variables.$theme-accent-color-primary;
+        background-color: v.$color-dusty-grape;
+        // border-color: variables.$theme-accent-color-primary;
+        border-color: v.$color-dusty-grape;
+      }
+
       .difficulty-radio-label {
         // border-color: variables.$theme-accent-color-primary;
         border-color: v.$color-dusty-grape;
       }
 
       .fas {
-        // color: variables.$theme-accent-color-primary;
-        color: v.$color-dusty-grape;
+        color: v.$color-white;
       }
     }
+  }
 
-    [for^=difficulty-] {
-      cursor: pointer;
-    }
+  .difficulty-text {
+    bottom: calc(#{v.$unit} / 2);
+    left: calc(#{v.$unit} * 2.5);
+  }
 
-    .difficulty-radio {
-      bottom: calc(#{v.$unit} / 1.6);
-      pointer-events: none;
+  .difficulty-card {
+    border: 1px solid v.$color-gray;
+    border-top-left-radius: calc(#{v.$unit} / 4);
+    border-top-right-radius: calc(#{v.$unit} / 4);
+  }
 
-      &:checked+label {
-        .difficulty-card {
-          // background-color: variables.$theme-accent-color-primary;
-          background-color: v.$color-dusty-grape;
-          // border-color: variables.$theme-accent-color-primary;
-          border-color: v.$color-dusty-grape;
-        }
-
-        .difficulty-radio-label {
-          // border-color: variables.$theme-accent-color-primary;
-          border-color: v.$color-dusty-grape;
-        }
-
-        .fas {
-          color: v.$color-white;
-        }
-      }
-    }
-
-    .difficulty-text {
-      bottom: calc(#{v.$unit} / 2);
-      left: calc(#{v.$unit} * 2.5);
-    }
-
-    .difficulty-card {
-      border: 1px solid v.$color-gray;
-      border-top-left-radius: calc(#{v.$unit} / 4);
-      border-top-right-radius: calc(#{v.$unit} / 4);
-    }
-
-    .difficulty-radio-label {
-      border-bottom: 1px solid v.$color-gray;
-      border-left: 1px solid v.$color-gray;
-      border-right: 1px solid v.$color-gray;
-      border-bottom-left-radius: calc(#{v.$unit} / 4);
-      border-bottom-right-radius: calc(#{v.$unit} / 4);
-      height: calc(#{v.$unit} * 2);
-    }
+  .difficulty-radio-label {
+    border-bottom: 1px solid v.$color-gray;
+    border-left: 1px solid v.$color-gray;
+    border-right: 1px solid v.$color-gray;
+    border-bottom-left-radius: calc(#{v.$unit} / 4);
+    border-bottom-right-radius: calc(#{v.$unit} / 4);
+    height: calc(#{v.$unit} * 2);
   }
 }
