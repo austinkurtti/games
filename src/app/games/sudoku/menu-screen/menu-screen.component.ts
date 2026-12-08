@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
+import { NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbTextComponent } from '@austinkurtti/ngx-burst/text';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
@@ -24,7 +24,6 @@ import { SudokuMenuState } from './menu-screen.models';
     CommonModule,
     FaIconComponent,
     FormsModule,
-    NgxbButtonDirective,
     NgxbTextComponent,
     NgxbToggleComponent,
     SudokuDifficultyPipe

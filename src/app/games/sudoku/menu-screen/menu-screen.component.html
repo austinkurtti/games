@@ -1,90 +1,100 @@
-@switch (gameManager.menu()) {
-@case (MenuState.main) {
+<ng-template #difficultyTemplate let-value="value" let-text="text" let-icon="icon">
+  <label
+    tabindex="0"
+    class="difficulty"
+    [for]="`difficulty-${value}`"
+    [class.checked]="difficulty() === value"
+    (keydown.enter)="setDifficulty(value)"
+  >
+    <input
+      type="radio"
+      tabindex="-1"
+      name="difficulty"
+      [id]="`difficulty-${value}`"
+      [value]="value"
+      [(ngModel)]="difficulty"
+    />
+    <fa-icon class="difficulty-radio" size="lg" [class.checked]="difficulty() === value" [icon]="difficulty() === value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
+    <span>{{text}}</span>
+    <fa-icon class="difficulty-icon" size="4x" [icon]="icon"></fa-icon>
+  </label>
+</ng-template>
+
 <h1 class="text-center mb-4">Sudoku</h1>
-@if (gameManager.savedGame) {
-<div class="flex justify-center mb-4">
-  <div class="flex w-4xl">
-    <button class="main-btn sudoku-resume" (click)="resume()">
-      <span class="main-btn-text">Resume</span>
-      <div class="sudoku-summary flex gap-4 p-2">
-        <span>{{gameManager.savedGame.time$ | async}}</span>
-        <span>{{gameManager.savedGame.difficulty | sudokuDifficulty}}</span>
-        @if (gameManager.savedGame.hardcore) {
-        <fa-icon [icon]="['fas', 'skull-crossbones']"></fa-icon>
-        }
-      </div>
-      <fa-icon class="main-btn-icon" [icon]="['fas', 'square-caret-right']" size="5x"></fa-icon>
-    </button>
-  </div>
-</div>
-}
-<div class="flex justify-center mb-4">
-  <div class="flex w-4xl">
-    <button class="main-btn sudoku-new" (click)="gameManager.menu.set(MenuState.new)">
-      <span class="main-btn-text">New</span>
-      <fa-icon class="main-btn-icon" [icon]="['fas', 'square-plus']" size="5x"></fa-icon>
-    </button>
-  </div>
-</div>
 <div class="flex justify-center">
-  <div class="flex gap-4 w-4xl">
-    <button class="main-btn sudoku-settings" (click)="showSettingsDialog()">
-      <span class="main-btn-text">Settings</span>
-      <fa-icon class="main-btn-icon" [icon]="['fas', 'cog']" size="5x"></fa-icon>
-    </button>
-    <button class="main-btn sudoku-exit" (click)="gamesService.confirmExit()">
-      <span class="main-btn-text">Exit</span>
-      <fa-icon class="main-btn-icon" [icon]="['fas', 'right-from-bracket']" size="5x"></fa-icon>
-    </button>
-  </div>
-</div>
-}
-
-@case (MenuState.new) {
-<h1 class="text-center mb-4">New Game</h1>
-<div class="flex flex-col items-center gap-4">
-  <div class="flex flex-col gap-1 w-4xl">
-    <span>Difficulty</span>
-    <div class="flex gap-4">
-      <ng-template #difficultyTemplate let-value="value" let-text="text" let-icon="icon">
-        <label
-          tabindex="0"
-          class="difficulty"
-          [for]="`difficulty-${value}`"
-          [class.checked]="difficulty() === value"
-          (keydown.enter)="setDifficulty(value)"
-        >
-          <!-- Hidden radio -->
-          <input
-            type="radio"
-            tabindex="-1"
-            name="difficulty"
-            [id]="`difficulty-${value}`"
-            [value]="value"
-            [(ngModel)]="difficulty"
-          />
-          <!-- Visible radio -->
-          <fa-icon class="difficulty-radio" size="lg" [class.checked]="difficulty() === value" [icon]="difficulty() === value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
-          <span>{{text}}</span>
-          <fa-icon class="difficulty-icon" size="4x" [icon]="icon"></fa-icon>
-        </label>
-      </ng-template>
-
+  <div class="menu-sudoku-board w-4xl">
+    <div class="menu-sudoku-cell">
+      @if (gameManager.menu() === MenuState.main) {
+      <button (click)="gameManager.menu.set(MenuState.new)">
+        <span class="menu-button-main-text">New</span>
+      </button>
+      } @else {
       <ng-container [ngTemplateOutlet]="difficultyTemplate" [ngTemplateOutletContext]="{ value: Difficulty.easy, text: 'Easy', icon: ['fas', 'face-grin-beam'] }"></ng-container>
+      }
+    </div>
+    <div class="menu-sudoku-cell">
+      @if (gameManager.menu() === MenuState.new) {
       <ng-container [ngTemplateOutlet]="difficultyTemplate" [ngTemplateOutletContext]="{ value: Difficulty.medium, text: 'Medium', icon: ['fas', 'face-meh'] }"></ng-container>
+      }
+    </div>
+    <div class="menu-sudoku-cell" [class.given]="gameManager.menu() === MenuState.main">
+      @if (gameManager.menu() === MenuState.main) {
+      <span>5</span>
+      } @else {
       <ng-container [ngTemplateOutlet]="difficultyTemplate" [ngTemplateOutletContext]="{ value: Difficulty.hard, text: 'Hard', icon: ['fas', 'face-dizzy'] }"></ng-container>
+      }
+    </div>
+    <div class="menu-sudoku-cell given">
+      <span>8</span>
+    </div>
+    @if (gameManager.menu() === MenuState.main && gameManager.savedGame) {
+    <div class="menu-sudoku-cell span-2">
+      <button class="flex flex-col items-center justify-center" (click)="resume()">
+        <span class="menu-button-main-text">Resume</span>
+        <div class="menu-button-sub-text flex gap-2 p-2">
+          <span>{{gameManager.savedGame.time$ | async}}</span>
+          <span>&middot;</span>
+          <span>{{gameManager.savedGame.difficulty | sudokuDifficulty}}</span>
+          @if (gameManager.savedGame.hardcore) {
+          <span>&middot;</span>
+          <fa-icon [icon]="['fas', 'skull-crossbones']"></fa-icon>
+          }
+        </div>
+      </button>
+    </div>
+    } @else if (gameManager.menu() === MenuState.new) {
+    <div class="menu-sudoku-cell span-2 flex">
+      <div class="flex flex-col gap-2">
+        <ngxb-toggle label="Hardcore" description="Assistive settings will be disabled and any incorrect entry immediately ends the game! Can you complete Sudoku without any mistakes?" [descriptionAsTooltip]="true" [(ngModel)]="hardcore"></ngxb-toggle>
+        <ngxb-text inputId="seed" label="Seed" placeholder="Optional" buttonTooltip="Randomize" [buttonIcon]="['fas', 'shuffle']" (buttonClick)="randomizeSeed()" [(ngModel)]="seed"></ngxb-text>
+      </div>
+    </div>
+    } @else {
+    <div class="menu-sudoku-cell"></div>
+    <div class="menu-sudoku-cell"></div>
+    }
+    <div class="menu-sudoku-cell">
+      @if (gameManager.menu() === MenuState.main) {
+      <button (click)="showSettingsDialog()">
+        <span class="menu-button-main-text">Settings</span>
+      </button>
+      } @else {
+      <button (click)="cancel()">
+        <span class="menu-button-main-text">Cancel</span>
+      </button>
+      }
+    </div>
+    <div class="menu-sudoku-cell given">1</div>
+    <div class="menu-sudoku-cell">
+      @if (gameManager.menu() === MenuState.main) {
+      <button (click)="gamesService.confirmExit()">
+        <span class="menu-button-main-text">Exit</span>
+      </button>
+      } @else {
+      <button (click)="startNew()">
+        <span class="menu-button-main-text">Start</span>
+      </button>
+      }
     </div>
   </div>
-  <div class="flex w-4xl">
-    <ngxb-toggle label="Hardcore" description="Assistive settings will be disabled and any incorrect entry immediately ends the game! Can you complete Sudoku without any mistakes?" [descriptionAsTooltip]="true" [(ngModel)]="hardcore"></ngxb-toggle>
-  </div>
-  <div class="flex w-4xl">
-    <ngxb-text inputId="seed" label="Seed" placeholder="Optional" buttonTooltip="Randomize" [buttonIcon]="['fas', 'shuffle']" (buttonClick)="randomizeSeed()" [(ngModel)]="seed"></ngxb-text>
-  </div>
-  <div class="flex gap-4 w-4xl">
-    <button ngxbButton class="grow" (click)="cancel()">Cancel</button>
-    <button ngxbButton class="grow" [type]="ButtonType.positive" (click)="startNew()">Start</button>
-  </div>
 </div>
-}
-}

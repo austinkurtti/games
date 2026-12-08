@@ -22,121 +22,54 @@
   inherits: false;
 }
 
-@mixin button-hover-focus($class, $grad-start, $grad-middle, $grad-end, $text-color) {
-  &.#{$class}:hover,
-  &.#{$class}:focus {
-    --grad-start: #{$grad-start};
-    --grad-middle: #{$grad-middle};
-    --grad-end: #{$grad-end};
+.menu-sudoku-board {
+  aspect-ratio: 1/1;
+  border: 4px solid black;
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 50vmin;
 
-    border-color: $grad-middle;
+  .menu-sudoku-cell {
+    align-items: center;
+    border: 2px solid black;
+    display: flex;
+    justify-content: center;
 
-    .main-btn-text {
-      color: $text-color;
+    &.span-2 {
+      grid-column: span 2;
     }
 
-    .main-btn-icon {
-      color: $grad-end;
+    &.given {
+      background-color: var(--ngxb-color-background-tertiary);
+      font-size: calc(v.$unit * 8);
     }
 
-    .sudoku-summary {
-      background-color: $grad-start;
+    button {
+      cursor: pointer;
+      height: 100%;
+      outline-offset: 8px;
+      width: 100%;
+
+      &:hover,
+      &:focus-visible {
+        background-color: v.$color-dusty-grape;
+        color: v.$color-text-on-dusty-grape;
+
+        fa-icon {
+          color: v.$color-text-on-dusty-grape;
+        }
+      }
+
+      .menu-button-main-text {
+        font-size: calc(v.$unit * 1.5);
+      }
 
       fa-icon {
         color: v.$color-punch-red;
       }
     }
   }
-}
-
-button.main-btn {
-  align-items: center;
-  background: linear-gradient(190deg, var(--grad-start), var(--grad-middle), var(--grad-end));
-  border: 1px solid black;
-  border-radius: calc(#{v.$unit} / 4);
-  display: flex;
-  flex: 1;
-  height: calc(#{v.$unit} * 6);
-  overflow: hidden;
-  position: relative;
-  transition:
-    --grad-start ease-in-out .1s,
-    --grad-middle ease-in-out .1s,
-    --grad-end ease-in-out .1s,
-    border-color ease-in-out .1s;
-
-  &:hover {
-    cursor: pointer;
-  }
-
-  &:hover,
-  &:focus {
-    .main-btn-icon {
-      right: 0%;
-    }
-  }
-
-  .main-btn-text {
-    font-size: calc(#{v.$unit} * 1.5);
-    left: calc(#{v.$unit} / 2);
-    position: absolute;
-    top: calc(#{v.$unit} / 2);
-    transition: color ease-in-out .1s;
-  }
-
-  .main-btn-icon {
-    color: var(--ngxb-color-background-tertiary);
-    position: absolute;
-    right: calc(#{v.$unit} * -2.5);
-    transition:
-      color ease-in-out .1s,
-      right ease-in-out .1s;
-  }
-
-  .sudoku-summary {
-    background-color: var(--ngxb-color-background-tertiary);
-    border-radius: calc(#{v.$unit} / 4);
-    bottom: calc(#{v.$unit} / 2);
-    left: calc(#{v.$unit} / 2);
-    position: absolute;
-    transition: background-color ease-in-out .1s;
-
-    fa-icon {
-      transition: color ease-in-out .1s;
-    }
-  }
-
-  @include button-hover-focus(
-    'sudoku-resume',
-    v.$color-baby-blue-ice-dark,
-    v.$color-baby-blue-ice,
-    v.$color-baby-blue-ice-light,
-    v.$color-text-on-baby-blue-ice
-  );
-
-  @include button-hover-focus(
-    'sudoku-new',
-    v.$color-moss-green-dark,
-    v.$color-moss-green,
-    v.$color-moss-green-light,
-    v.$color-text-on-moss-green
-  );
-
-  @include button-hover-focus(
-    'sudoku-settings',
-    v.$color-dusty-grape-dark,
-    v.$color-dusty-grape,
-    v.$color-dusty-grape-light,
-    v.$color-text-on-dusty-grape
-  );
-
-  @include button-hover-focus(
-    'sudoku-exit',
-    v.$color-punch-red-dark,
-    v.$color-punch-red,
-    v.$color-punch-red-light,
-    v.$color-text-on-punch-red
-  );
 }
 
 @mixin difficulty-selected($for, $grad-start, $grad-middle, $grad-end, $text-color, $icon-color) {
@@ -170,17 +103,10 @@ button.main-btn {
 
 .difficulty {
   background: linear-gradient(10deg, var(--grad-start), var(--grad-middle), var(--grad-end));
-  border: 1px solid black;
-  border-radius: calc(#{v.$unit} / 4);
   cursor: pointer;
-  flex-grow: 1;
-  height: calc(#{v.$unit} * 6);
+  height: 100%;
   position: relative;
-  transition:
-    --grad-start ease-in-out .1s,
-    --grad-middle ease-in-out .1s,
-    --grad-end ease-in-out .1s,
-    border-color ease-in-out .1s;
+  width: 100%;
   
   &.checked {
     span {
@@ -228,16 +154,12 @@ button.main-btn {
     color: var(--ngxb-radio-color-unchecked);
     left: calc(#{v.$unit} / 2);
     position: absolute;
-    transition: color ease-in-out .1s;
   }
 
   span {
     bottom: calc(#{v.$unit} / 1.75);
     left: calc(v.$unit * 2.25);
     position: absolute;
-    transition:
-      color ease-in-out .1s,
-      font-weight ease-in-out .1s;
   }
 
   .difficulty-icon {
@@ -245,6 +167,5 @@ button.main-btn {
     position: absolute;
     right: calc(#{v.$unit} / 2);
     top: v.$unit;
-    transition: color ease-in-out .1s;
   }
 }
