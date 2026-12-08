@@ -62,16 +62,25 @@ $color-black                            : ngxb.$color-black;
 // Adjusted colors
 $color-dusty-grape-light                : color.scale($color-dusty-grape, $lightness: 25%);
 $color-dusty-grape-dark                 : color.scale($color-dusty-grape, $lightness: -25%);
+$color-icon-on-dusty-grape              : ngxb.adjust-to-contrast($color-dusty-grape, $color-dusty-grape, 3);
 $color-text-on-dusty-grape              : ngxb.adjust-to-contrast($color-dusty-grape, $color-dusty-grape, 7);
 
 $color-baby-blue-ice-light              : color.scale($color-baby-blue-ice, $lightness: 25%);
 $color-baby-blue-ice-dark               : color.scale($color-baby-blue-ice, $lightness: -25%);
+$color-icon-on-baby-blue-ice            : ngxb.adjust-to-contrast($color-baby-blue-ice, $color-baby-blue-ice, 3);
 $color-text-on-baby-blue-ice            : ngxb.adjust-to-contrast($color-baby-blue-ice, $color-baby-blue-ice, 7);
 
 $color-moss-green-light                 : color.scale($color-moss-green, $lightness: 25%);
 $color-moss-green-dark                  : color.scale($color-moss-green, $lightness: -25%);
+$color-icon-on-moss-green               : ngxb.adjust-to-contrast($color-moss-green, $color-moss-green, 3);
 $color-text-on-moss-green               : ngxb.adjust-to-contrast($color-moss-green, $color-moss-green, 7);
+
+$color-honey-bronze-light               : color.scale($color-honey-bronze, $lightness: 25%);
+$color-honey-bronze-dark                : color.scale($color-honey-bronze, $lightness: -25%);
+$color-icon-on-honey-bronze             : ngxb.adjust-to-contrast($color-honey-bronze, $color-honey-bronze, 3);
+$color-text-on-honey-bronze             : ngxb.adjust-to-contrast($color-honey-bronze, $color-honey-bronze, 7);
 
 $color-punch-red-light                  : color.scale($color-punch-red, $lightness: 25%);
 $color-punch-red-dark                   : color.scale($color-punch-red, $lightness: -25%);
+$color-icon-on-punch-red                : ngxb.adjust-to-contrast($color-punch-red, $color-punch-red, 3);
 $color-text-on-punch-red                : ngxb.adjust-to-contrast($color-punch-red, $color-punch-red, 7);

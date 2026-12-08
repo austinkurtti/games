@@ -31,42 +31,39 @@
 
     border-color: $grad-middle;
 
-    span {
+    .main-btn-text {
       color: $text-color;
     }
 
-    fa-icon {
+    .main-btn-icon {
       color: $grad-end;
+    }
+
+    .sudoku-summary {
+      background-color: $grad-start;
+
+      fa-icon {
+        color: v.$color-punch-red;
+      }
     }
   }
 }
 
 button.main-btn {
-  // &:hover {
-  //   .fa-skull {
-  //     // color: variables.$theme-icon-color-negative-on-secondary;
-  //     color: v.$color-punch-red;
-  //   }
-  // }
-
-  // .fa-skull {
-  //   // color: variables.$theme-icon-color-negative-on-primary;
-  //   color: v.$color-punch-red;
-  // }
   align-items: center;
   background: linear-gradient(190deg, var(--grad-start), var(--grad-middle), var(--grad-end));
   border: 1px solid black;
-  border-radius: calc(#{v.$unit} / 2);
+  border-radius: calc(#{v.$unit} / 4);
   display: flex;
   flex: 1;
   height: calc(#{v.$unit} * 6);
   overflow: hidden;
   position: relative;
   transition:
-      --grad-start ease-in-out .15s,
-      --grad-middle ease-in-out .15s,
-      --grad-end ease-in-out .15s,
-      border-color ease-in-out .15s;
+    --grad-start ease-in-out .1s,
+    --grad-middle ease-in-out .1s,
+    --grad-end ease-in-out .1s,
+    border-color ease-in-out .1s;
 
   &:hover {
     cursor: pointer;
@@ -74,26 +71,39 @@ button.main-btn {
 
   &:hover,
   &:focus {
-    fa-icon {
+    .main-btn-icon {
       right: 0%;
     }
   }
 
-  span {
+  .main-btn-text {
     font-size: calc(#{v.$unit} * 1.5);
     left: calc(#{v.$unit} / 2);
     position: absolute;
     top: calc(#{v.$unit} / 2);
-    transition: color ease-in-out .15s;
+    transition: color ease-in-out .1s;
   }
 
-  fa-icon {
+  .main-btn-icon {
     color: var(--ngxb-color-background-tertiary);
     position: absolute;
     right: calc(#{v.$unit} * -2.5);
     transition:
-      color ease-in-out .15s,
-      right ease-in-out .15s;
+      color ease-in-out .1s,
+      right ease-in-out .1s;
+  }
+
+  .sudoku-summary {
+    background-color: var(--ngxb-color-background-tertiary);
+    border-radius: calc(#{v.$unit} / 4);
+    bottom: calc(#{v.$unit} / 2);
+    left: calc(#{v.$unit} / 2);
+    position: absolute;
+    transition: background-color ease-in-out .1s;
+
+    fa-icon {
+      transition: color ease-in-out .1s;
+    }
   }
 
   @include button-hover-focus(
@@ -129,64 +139,112 @@ button.main-btn {
   );
 }
 
-.difficulty {
-  &:hover {
-    .difficulty-card,
-    .difficulty-radio-label {
-      // border-color: variables.$theme-accent-color-primary;
-      border-color: v.$color-dusty-grape;
-    }
-
-    .fas {
-      // color: variables.$theme-accent-color-primary;
-      color: v.$color-dusty-grape;
+@mixin difficulty-selected($for, $grad-start, $grad-middle, $grad-end, $text-color, $icon-color) {
+  &[for=#{$for}]:hover {
+    .difficulty-icon {
+      color: $grad-middle;
     }
   }
 
-  [for^=difficulty-] {
-    cursor: pointer;
+  &[for=#{$for}].checked {
+    --grad-start: #{$grad-start};
+    --grad-middle: #{$grad-middle};
+    --grad-end: #{$grad-end};
+
+    border-color: $grad-middle;
+
+    .difficulty-radio {
+      color: $text-color;
+    }
+
+    span {
+      color: $text-color;
+      font-weight: bold;
+    }
+
+    .difficulty-icon {
+      color: $icon-color;
+    }
+  }
+}
+
+.difficulty {
+  background: linear-gradient(10deg, var(--grad-start), var(--grad-middle), var(--grad-end));
+  border: 1px solid black;
+  border-radius: calc(#{v.$unit} / 4);
+  cursor: pointer;
+  flex-grow: 1;
+  height: calc(#{v.$unit} * 6);
+  position: relative;
+  transition:
+    --grad-start ease-in-out .1s,
+    --grad-middle ease-in-out .1s,
+    --grad-end ease-in-out .1s,
+    border-color ease-in-out .1s;
+  
+  &.checked {
+    span {
+      font-weight: bold;
+    }
+  }
+
+  @include difficulty-selected(
+    'difficulty-1',
+    v.$color-moss-green-light,
+    v.$color-moss-green,
+    v.$color-moss-green-dark,
+    v.$color-text-on-moss-green,
+    v.$color-icon-on-moss-green
+  );
+
+  @include difficulty-selected(
+    'difficulty-5',
+    v.$color-honey-bronze-light,
+    v.$color-honey-bronze,
+    v.$color-honey-bronze-dark,
+    v.$color-text-on-honey-bronze,
+    v.$color-icon-on-honey-bronze
+  );
+
+  @include difficulty-selected(
+    'difficulty-20',
+    v.$color-punch-red-light,
+    v.$color-punch-red,
+    v.$color-punch-red-dark,
+    v.$color-text-on-punch-red,
+    v.$color-icon-on-punch-red
+  );
+
+  input[type=radio] {
+    height: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+    width: 0;
   }
 
   .difficulty-radio {
-    bottom: calc(#{v.$unit} / 1.6);
-    pointer-events: none;
-
-    &:checked+label {
-      .difficulty-card {
-        // background-color: variables.$theme-accent-color-primary;
-        background-color: v.$color-dusty-grape;
-        // border-color: variables.$theme-accent-color-primary;
-        border-color: v.$color-dusty-grape;
-      }
-
-      .difficulty-radio-label {
-        // border-color: variables.$theme-accent-color-primary;
-        border-color: v.$color-dusty-grape;
-      }
-
-      .fas {
-        color: v.$color-white;
-      }
-    }
-  }
-
-  .difficulty-text {
     bottom: calc(#{v.$unit} / 2);
-    left: calc(#{v.$unit} * 2.5);
+    color: var(--ngxb-radio-color-unchecked);
+    left: calc(#{v.$unit} / 2);
+    position: absolute;
+    transition: color ease-in-out .1s;
   }
 
-  .difficulty-card {
-    border: 1px solid v.$color-gray;
-    border-top-left-radius: calc(#{v.$unit} / 4);
-    border-top-right-radius: calc(#{v.$unit} / 4);
+  span {
+    bottom: calc(#{v.$unit} / 1.75);
+    left: calc(v.$unit * 2.25);
+    position: absolute;
+    transition:
+      color ease-in-out .1s,
+      font-weight ease-in-out .1s;
   }
 
-  .difficulty-radio-label {
-    border-bottom: 1px solid v.$color-gray;
-    border-left: 1px solid v.$color-gray;
-    border-right: 1px solid v.$color-gray;
-    border-bottom-left-radius: calc(#{v.$unit} / 4);
-    border-bottom-right-radius: calc(#{v.$unit} / 4);
-    height: calc(#{v.$unit} * 2);
+  .difficulty-icon {
+    color: var(--ngxb-color-background-tertiary);
+    position: absolute;
+    right: calc(#{v.$unit} / 2);
+    top: v.$unit;
+    transition: color ease-in-out .1s;
   }
 }
