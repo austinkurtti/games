@@ -48,13 +48,16 @@
     <div class="flex gap-4">
       <ng-template #difficultyTemplate let-value="value" let-text="text" let-icon="icon">
         <label
+          tabindex="0"
           class="difficulty"
           [for]="`difficulty-${value}`"
           [class.checked]="difficulty() === value"
+          (keydown.enter)="setDifficulty(value)"
         >
           <!-- Hidden radio -->
           <input
             type="radio"
+            tabindex="-1"
             name="difficulty"
             [id]="`difficulty-${value}`"
             [value]="value"

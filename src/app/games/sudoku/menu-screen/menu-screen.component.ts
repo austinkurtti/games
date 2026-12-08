@@ -42,17 +42,6 @@ export class SudokuMenuScreenComponent {
   public Difficulty = SudokuDifficulty;
   public MenuState = SudokuMenuState;
 
-  // TODO - import at app level
-  // public faCog = faCog;
-  // public faRightFromBracket = faRightFromBracket;
-  // public faSquareCaretRight = faSquareCaretRight;
-  // public faSquarePlus = faSquarePlus;
-  // public faFaceGrinBeam = faFaceGrinBeam;
-  // public faFaceMeh = faFaceMeh;
-  // public faFaceDizzy = faFaceDizzy;
-  // public faShuffle = faShuffle;
-  // public faSkullCrossbones = faSkullCrossbones;
-
   private _dialogService = inject(NgxbDialogService);
 
   public resume(): void {
@@ -62,6 +51,11 @@ export class SudokuMenuScreenComponent {
 
   public showSettingsDialog(): void {
     this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.medium, true);
+  }
+
+  // Specifically for keyboard compat on the difficulty radios
+  public setDifficulty(difficulty: SudokuDifficulty) {
+    this.difficulty.set(difficulty);
   }
 
   public randomizeSeed(): void {
