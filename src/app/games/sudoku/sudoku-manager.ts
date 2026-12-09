@@ -19,7 +19,7 @@ export class SudokuManager {
 
     // Assisstive
     this.gameSettings.showConflicts = LocalStorageService.getItem(`${this.localStoragePrefix}_showConflicts`) ?? false;
-    this.gameSettings.erasePencil = LocalStorageService.getItem(`${this.localStoragePrefix}_erasePencil`) ?? false;
+    this.gameSettings.eraseCandidates = LocalStorageService.getItem(`${this.localStoragePrefix}_eraseCandidates`) ?? false;
     this.gameSettings.disableInputs = LocalStorageService.getItem(`${this.localStoragePrefix}_disableInputs`) ?? true;
     this.gameSettings.extraHighlights = LocalStorageService.getItem(`${this.localStoragePrefix}_extraHighlights`) ?? false;
 

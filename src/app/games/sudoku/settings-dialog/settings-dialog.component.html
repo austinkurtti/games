@@ -9,6 +9,7 @@
   </div>
 </div>
 
+<!-- TODO - the toggles aren't actually changing the values in SudokuManager -->
 <div ngxbDialogBody>
   <div class="setting-group p-3">
     <h5 class="text-uppercase">General</h5>
@@ -34,11 +35,11 @@
       (ngModelChange)="toggleChange('showConflicts', $event)"
     ></ngxb-toggle>
     <ngxb-toggle
-      [label]="'Erase pencil'"
-      [description]="'After entering a number, any conflicting penciled in values in the same row, column, and 3x3 square will be erased'"
+      [label]="'Erase candidates'"
+      [description]="'After entering a number, any conflicting candidates values in the same row, column, and 3x3 square will be erased'"
       [disabled]="gameManager.gameInstance?.hardcore ?? false"
-      [(ngModel)]="gameManager.gameSettings.erasePencil"
-      (ngModelChange)="toggleChange('erasePencil', $event)"
+      [(ngModel)]="gameManager.gameSettings.eraseCandidates"
+      (ngModelChange)="toggleChange('eraseCandidates', $event)"
     ></ngxb-toggle>
     <ngxb-toggle
       [label]="'Disable inputs'"

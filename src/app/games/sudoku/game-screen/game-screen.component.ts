@@ -51,7 +51,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   public possibleValues = [1, 2, 3, 4, 5, 6, 7, 8, 9];
   public board = new SudokuBoard();
   public shifting = false;
-  public pencilIn = false;
+  public editCandidates = false;
   public activeCellRow: number | null = null;
   public activeCellCol: number | null = null;
 
@@ -92,7 +92,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   }
 
   private get _setCandidates(): boolean {
-    return this.shifting || this.pencilIn;
+    return this.shifting || this.editCandidates;
   }
   // #endregion
 
@@ -604,7 +604,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
         this.board.checkSolved();
       }
 
-      if (this.gameManager.gameSettings.erasePencil && !this.gameManager.gameInstance!.hardcore) {
+      if (this.gameManager.gameSettings.eraseCandidates && !this.gameManager.gameInstance!.hardcore) {
         this.board.clearCandidates(this.activeCellRow!, this.activeCellCol!, value);
       }
     }

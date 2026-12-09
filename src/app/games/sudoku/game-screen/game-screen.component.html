@@ -112,107 +112,88 @@
   </div>
 </div>
 
-<div #sudokuContent id="sudoku-content" class="row g-0 flex-column flex-lg-row">
-  <div #sudokuBoardContainer id="sudoku-board-container"
-    class="col col-lg-9 col-xl-8 align-items-center align-items-lg-end p-2 p-lg-3">
+<ng-template #candidateTemplate let-candidates="candidates" let-value="value" let-text="text">
+  <div class="candidate-cell">
+    @if (candidates | sudokuHasFlag: value) {
+    <span [class]="`candidate candidate-${text}`">{{text}}</span>
+    }
+  </div>
+</ng-template>
+
+<div #sudokuContent id="sudoku-content" class="flex-1 flex flex-col lg:flex-row">
+  <div #sudokuBoardContainer id="sudoku-board-container" class="p-8">
     <div #sudokuBoard id="sudoku-board">
       @for (row of board.cells; track row; let rowIndex = $index) {
-      <div class="row g-0">
-        @for (cell of row; track cell; let colIndex = $index) {
-        <div #sudokuCell tabindex="0" class="sudoku-cell col align-items-center justify-content-center"
-          [id]="'cell-' + rowIndex + '-' + colIndex" [class.given]="cell.given" [class.active]="cell.active"
-          [class.extra-highlight]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.extraHighlights && (rowIndex === activeCellRow || colIndex === activeCellCol)"
-          [class.conflicted]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts && cell.numConflicts > 0"
-          (click)="focusCell(rowIndex, colIndex)" (keydown)="cellKeydown(rowIndex, colIndex, $event)">
-          <span class="normal position-absolute" [class.revealed]="cell.revealed === true"
-            [class.valid]="cell.valid === true" [class.invalid]="cell.valid === false">
-            {{ cell.value }}
-          </span>
-          <div class="candidate-row row g-0 align-items-center text-center w-100">
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.one) {
-              <span class="candidate candidate-1">1</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.two) {
-              <span class="candidate candidate-2">2</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.three) {
-              <span class="candidate candidate-3">3</span>
-              }
-            </div>
-          </div>
-          <div class="candidate-row row g-0 align-items-center text-center w-100">
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.four) {
-              <span class="candidate candidate-4">4</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.five) {
-              <span class="candidate candidate-5">5</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.six) {
-              <span class="candidate candidate-6">6</span>
-              }
-            </div>
-          </div>
-          <div class="candidate-row row g-0 align-items-center text-center w-100">
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.seven) {
-              <span class="candidate candidate-7">7</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.eight) {
-              <span class="candidate candidate-8">8</span>
-              }
-            </div>
-            <div class="col-4 d-flex h-100 align-items-center justify-content-center">
-              @if (cell.candidates | sudokuHasFlag: SudokuCandidate.nine) {
-              <span class="candidate candidate-9">9</span>
-              }
-            </div>
-          </div>
+      @for (cell of row; track cell; let colIndex = $index) {
+      <div #sudokuCell
+        tabindex="0"
+        class="sudoku-cell"
+        [id]="'cell-' + rowIndex + '-' + colIndex" [class.given]="cell.given" [class.active]="cell.active"
+        [class.extra-highlight]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.extraHighlights && (rowIndex === activeCellRow || colIndex === activeCellCol)"
+        [class.conflicted]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts && cell.numConflicts > 0"
+        (click)="focusCell(rowIndex, colIndex)" (keydown)="cellKeydown(rowIndex, colIndex, $event)"
+      >
+        @if (cell.value) {
+        <span class="normal"
+          [class.revealed]="cell.revealed === true"
+          [class.valid]="cell.valid === true"
+          [class.invalid]="cell.valid === false"
+        >
+          {{cell.value}}
+        </span>
+        } @else {
+        <div class="candidates">
+          @for (c of [
+            [SudokuCandidate.one, '1'], [SudokuCandidate.two, '2'], [SudokuCandidate.three, '3'],
+            [SudokuCandidate.four, '4'], [SudokuCandidate.five, '5'], [SudokuCandidate.six, '6'],
+            [SudokuCandidate.seven, '7'], [SudokuCandidate.eight, '8'], [SudokuCandidate.nine, '9']]
+            ; track $index
+          ) {
+          <ng-container [ngTemplateOutlet]="candidateTemplate" [ngTemplateOutletContext]="{ candidates: cell.candidates, value: c[0], text: c[1] }"></ng-container>
+          }
         </div>
         }
       </div>
       }
-
-      @if (board.state === GameState.paused) {
-      <div id="sudoku-pause-overlay" class="d-flex h-100 w-100 align-items-center justify-content-center">
-        <div class="p-3">
-          <span>Game paused</span>
-        </div>
-      </div>
       }
     </div>
-  </div>
 
-  <div #sudokuInputContainer id="sudoku-input-container" class="col-auto col-lg-3 col-xl-2 row g-0 p-2 p-lg-3">
-    @for (value of possibleValues; track value) {
-    <div class="sudoku-input-col sudoku-input-col-4 p-2">
-      <button #sudokuInput class="sudoku-input"
-        [disabled]="board.state === GameState.solved || board.state === GameState.failed" (click)="inputClick(value)">
-        {{ value }}
-      </button>
+    @if (board.state === GameState.paused) {
+    <!-- TODO - clean this up -->
+    <div id="sudoku-pause-overlay" class="flex h-full w-full items-center justify-center absolute inset-0">
+      <div class="p-4">
+        <span>Game paused</span>
+      </div>
     </div>
     }
-    <div class="sudoku-input-col sudoku-input-col-12 p-2">
-      <button #sudokuInput ngxbTooltip class="sudoku-input"
-        [disabled]="board.state === GameState.solved || board.state === GameState.failed" [tooltipContent]="'Delete'"
-        [tooltipPosition]="TooltipPosition.bottom" (click)="inputClick(0)">
-        <i class="fas fa-backspace"></i>
+  </div>
+
+  <div #sudokuInputContainer id="sudoku-input-container" class="p-8">
+    <div id="sudoku-inputs">
+      @for (value of possibleValues; track $index) {
+        <button
+          ngxbButton
+          class="sudoku-input"
+          [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+          (click)="inputClick(value)"
+        >
+          <span>{{value}}</span>
+        </button>
+      }
+      <button
+        ngxbButton
+        ngxbTooltip
+        class="sudoku-input span-3"
+        tooltipContent="Delete"
+        [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+        (click)="inputClick(0)"
+      >
+        <fa-icon [icon]="['fas', 'delete-left']"></fa-icon>
       </button>
+      <ngxb-toggle class="span-3" label="Candidate"
+        [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+        [(ngModel)]="editCandidates"
+      ></ngxb-toggle>
     </div>
-    <ngxb-toggle class="p-2" [label]="'Pencil in'"
-      [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-      [(ngModel)]="pencilIn"
-      (ngModelChange)="pencilIn = $event"></ngxb-toggle>
   </div>
 </div>

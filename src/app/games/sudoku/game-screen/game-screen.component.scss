@@ -4,10 +4,10 @@
 // @use 'mixins';
 
 $sudoku-header-height: calc(v.$unit * 6);
-$sudoku-border-width: calc(#{v.$unit} / 5);
+// $sudoku-border-width: calc(#{v.$unit} / 5);
 
-$sudoku-color-active: var(--theme-background-color-sudoku-active);
-$sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlight);
+// $sudoku-color-active: var(--theme-background-color-sudoku-active);
+// $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlight);
 
 :host {
   display: flex;
@@ -48,60 +48,78 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
   }
 
   #sudoku-content {
-    flex: 1;
+    // flex: 1;
+    // position: relative;
 
     #sudoku-board-container {
+      align-items: center;
+      container-type: size;
       display: flex;
-      flex-direction: column;
-      max-height: 100%;
-      max-width: 100%;
+      // flex: 1;
+      flex: 2;
+      justify-content: end;
+      // flex-direction: column;
+      // max-height: 100%;
+      // max-width: 100%;
+      // display: block;
+      min-width: 0;
+      position: relative;
+      // width: 100%;
 
       #sudoku-board {
         aspect-ratio: 1/1;
-        border-style: solid;
-        border-width: $sudoku-border-width;
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        max-height: 100%;
-        max-width: 100%;
-        position: relative;
-
-        >.row {
-          flex: 1;
-          max-height: calc(100% / 9);
-
-          &:nth-child(1),
-          &:nth-child(4),
-          &:nth-child(7) {
-            border-top: $sudoku-border-width solid;
-          }
-
-          &:nth-child(3),
-          &:nth-child(6),
-          &:nth-child(9) {
-            border-bottom: $sudoku-border-width solid;
-          }
-        }
+        border: 4px solid black;
+        display: grid;
+        grid-auto-rows: 1fr;
+        // grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-columns: repeat(9, 1fr);
+        // grid-template-rows: repeat(9, 1fr);
+        // max-width: 50vmin;
+        // margin: auto;
+        // max-height: 80vmin;
+        // max-width: 80vmin;
+        height: min(100cqw, 100cqh);
+        width: min(100cqw, 100cqh);
+        // border-style: solid;
+        // border-width: $sudoku-border-width;
+        // display: flex;
+        // flex: 1;
+        // flex-direction: column;
+        // max-height: 100%;
+        // max-width: 100%;
+        // position: relative;
 
         .sudoku-cell {
+          align-items: center;
+          aspect-ratio: 1 / 1;
           border-style: solid;
-          border-width: calc(#{$sudoku-border-width} / 2);
+          // border-width: calc(#{$sudoku-border-width} / 2);
+          border-width: 1px;
+          container-type: size;
           display: flex;
-          flex-direction: column;
-          font-family: monospace;
+          justify-content: center;
+          // flex-direction: column;
+          // font-family: monospace;
           transition: ease-in-out outline .2s;
 
-          &:nth-child(1),
-          &:nth-child(4),
-          &:nth-child(7) {
-            border-left: $sudoku-border-width solid;
+          &:nth-child(3n) {
+            border-right: 4px solid black;
           }
 
-          &:nth-child(3),
-          &:nth-child(6),
-          &:nth-child(9) {
-            border-right: $sudoku-border-width solid;
+          &:nth-child(3n + 1) {
+            border-left: 4px solid black;
+          }
+
+          @for $i from 1 through 9 {
+            &:nth-child(27n + #{$i}) {
+              border-top: 4px solid black;
+            }
+          }
+
+          @for $i from 19 through 27 {
+            &:nth-child(27n + #{$i}) {
+              border-bottom: 4px solid black;
+            }
           }
 
           &:focus,
@@ -119,17 +137,17 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
           }
 
           &.active {
-            background-color: $sudoku-color-active;
+            background-color: v.$color-honey-bronze;
           }
 
           &.hint {
             border-radius: calc(#{v.$unit} / 4);
-            outline: calc(#{v.$unit} / 2) solid v.$color-honey-bronze;
+            outline: v.$unit-half solid var(--ngxb-color-primary);
             z-index: 1;
           }
 
           &:not(.active).extra-highlight {
-            background-color: $sudoku-color-extra-highlight;
+            background-color: var(--ngxb-color-primary-hover);
           }
 
           &.conflicted::after {
@@ -166,71 +184,108 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
             }
           }
 
-          .candidate-row {
-            flex: 1 1;
+          .candidates {
+            display: grid;
+            grid-auto-rows: 1fr;
+            grid-template-columns: repeat(3, 1fr);
+            height: min(100cqw, 100cqh);
+            width: min(100cqw, 100cqh);
+
+            .candidate-cell {
+              align-items: center;
+              display: flex;
+              justify-content: center;
+            }
           }
         }
+      }
 
-        #sudoku-pause-overlay {
-          backdrop-filter: blur(calc(#{v.$unit} / 2));
-          background-color: rgba($color: v.$color-gray-500, $alpha: .5);
-          position: absolute;
+      #sudoku-pause-overlay {
+        backdrop-filter: blur(calc(#{v.$unit} / 2));
+        background-color: rgba($color: v.$color-gray-500, $alpha: .5);
 
-          >div {
-            // background-color: variables.$color-sudoku;
-            background-color: v.$color-dusty-grape;
-            border-radius: calc(#{v.$unit} / 4);
-            color: v.$color-white;
-            font-weight: bold;
-          }
+        > div {
+          // background-color: variables.$color-sudoku;
+          background-color: var(--ngxb-color-primary);
+          border-radius: v.$unit-quarter;
+          color: var(--ngxb-color-on-primary);
+          font-weight: bold;
         }
       }
     }
 
     #sudoku-input-container {
-      max-height: 50%;
+      // max-height: 50%;
+      align-items: center;
+      // container-type: size;
+      display: flex;
+      // flex: 0 0 auto;
+      flex: 1;
+      justify-content: start;
 
-      .sudoku-input {
-        border: calc(#{$sudoku-border-width} / 2) solid;
-        border-radius: calc(#{v.$unit} / 4);
-        font-family: monospace;
-        font-weight: bold;
-        height: 100%;
-        width: 100%;
+      #sudoku-inputs {
+        display: grid;
+        gap: v.$unit;
+        // Use max-content here because 1fr resolves to 0px in flex parents with no definite width
+        grid-auto-rows: max-content;
+        // grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, max-content);
+        // height: min(100cqw, 100cqh);
+        // width: min(100cqw, 100cqh);
 
-        &:disabled {
-          opacity: .5;
-          pointer-events: none;
+        .sudoku-input {
+          aspect-ratio: 1 / 1;
+          // border: calc(#{$sudoku-border-width} / 2) solid;
+          // border-radius: calc(#{v.$unit} / 4);
+          // font-family: monospace;
+          // font-weight: bold;
+          // height: 100%;
+          height: auto;
+          // width: 100%;
+          padding: v.$unit;
+
+          &.span-3 {
+            aspect-ratio: 3 / 1;
+          }
+
+          // &:disabled {
+            // opacity: .5;
+            // pointer-events: none;
+          // }
+
+          // &:not(:disabled):hover {
+            // background-color: var(--ngxb-color-background-secondary);
+            // cursor: pointer;
+          // }
+
+          // i {
+            // // Helps prevent tooltip wonkiness
+            // pointer-events: none;
+          // }
         }
 
-        &:not(:disabled):hover {
-          background-color: var(--ngxb-color-background-secondary);
-          cursor: pointer;
+        .span-3 {
+          grid-column: span 3;
         }
 
-        i {
-          // Helps prevent tooltip wonkiness
-          pointer-events: none;
-        }
-      }
+        // @include ngxb.for-xs-screens {
+        //   .sudoku-input-col {
+        //     flex: 0 0 auto;
+        //     width: 20%;
+        //   }
+        // }
 
-      @include ngxb.for-xs-screens {
-        .sudoku-input-col {
-          flex: 0 0 auto;
-          width: 20%;
-        }
-      }
+        // @include ngxb.for-lg-screens {
+        //   .sudoku-input-col-4 {
+        //     flex: 0 0 auto;
+        //     width: 33.33333333%;
+        //   }
 
-      @include ngxb.for-lg-screens {
-        .sudoku-input-col-4 {
-          flex: 0 0 auto;
-          width: 33.33333333%;
-        }
-
-        .sudoku-input-col-12 {
-          flex: 0 0 auto;
-          width: 100%;
-        }
+        //   .sudoku-input-col-12 {
+        //     flex: 0 0 auto;
+        //     width: 100%;
+        //   }
+        // }
       }
     }
   }
@@ -241,9 +296,9 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
     height: calc(#{$sudoku-header-height} * .5);
   }
 
-  #sudoku-content {
-    max-height: calc(100% - #{$sudoku-header-height} * .5);
-  }
+  // #sudoku-content {
+  //   max-height: calc(100% - #{$sudoku-header-height} * .5);
+  // }
 
   .sudoku-cell {
     .normal {
@@ -268,9 +323,9 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
     height: calc(#{$sudoku-header-height} * .75);
   }
 
-  #sudoku-content {
-    max-height: calc(100% - #{$sudoku-header-height} * .75);
-  }
+  // #sudoku-content {
+  //   max-height: calc(100% - #{$sudoku-header-height} * .75);
+  // }
 
   .sudoku-cell {
     .normal {
@@ -295,9 +350,9 @@ $sudoku-color-extra-highlight: var(--theme-background-color-sudoku-extra-highlig
     height: $sudoku-header-height;
   }
 
-  #sudoku-content {
-    max-height: calc(100% - #{$sudoku-header-height});
-  }
+  // #sudoku-content {
+  //   max-height: calc(100% - #{$sudoku-header-height});
+  // }
 
   .sudoku-cell {
     .normal {

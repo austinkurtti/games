@@ -48,7 +48,7 @@ export class SudokuGameSettings {
 
   // Assistive
   public showConflicts = false;
-  public erasePencil = false;
+  public eraseCandidates = false;
   public disableInputs = true;
   public extraHighlights = false;
 
@@ -94,6 +94,6 @@ export class SudokuCell {
   // Number value of the cell; null = not set
   public value?: number | null = null;
 
-  // Flag-based value of any "penciled in" numbers
+  // Flag-based value of any candidate numbers
   public candidates = 0;
 }
