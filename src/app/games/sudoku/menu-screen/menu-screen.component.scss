@@ -48,7 +48,6 @@
     button {
       cursor: pointer;
       height: 100%;
-      outline-offset: 8px;
       width: 100%;
 
       &:hover,
@@ -59,6 +58,12 @@
         fa-icon {
           color: v.$color-text-on-dusty-grape;
         }
+      }
+
+      &:focus-visible {
+        border-radius: 0;
+        outline-offset: v.$unit-quarter;
+        outline-width: v.$unit-quarter;
       }
 
       .menu-button-main-text {
@@ -73,7 +78,8 @@
 }
 
 @mixin difficulty-selected($for, $grad-start, $grad-middle, $grad-end, $text-color, $icon-color) {
-  &[for=#{$for}]:hover {
+  &[for=#{$for}]:hover,
+  &[for=#{$for}]:focus-visible {
     .difficulty-icon {
       color: $grad-middle;
     }
@@ -114,6 +120,12 @@
     }
   }
 
+  &:focus-visible {
+    border-radius: 0;
+    outline-offset: v.$unit-quarter;
+    outline-width: v.$unit-quarter;
+  }
+
   @include difficulty-selected(
     'difficulty-1',
     v.$color-moss-green-light,
@@ -150,9 +162,9 @@
   }
 
   .difficulty-radio {
-    bottom: calc(#{v.$unit} / 2);
+    bottom: v.$unit-half;
     color: var(--ngxb-radio-color-unchecked);
-    left: calc(#{v.$unit} / 2);
+    left: v.$unit-half;
     position: absolute;
   }
 
@@ -165,7 +177,7 @@
   .difficulty-icon {
     color: var(--ngxb-color-background-tertiary);
     position: absolute;
-    right: calc(#{v.$unit} / 2);
+    right: v.$unit-half;
     top: v.$unit;
   }
 }

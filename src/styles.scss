@@ -11,17 +11,18 @@
 
 @include ngxb.theme((
   'light': (
-    'color-primary': v.$color-space-indigo,
-    'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-    'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-    'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
-
-    'button': (
-      'color-primary': v.$color-space-indigo,
-      'color-primary-hover': color.adjust(v.$color-space-indigo, $lightness: 10%),
-      'color-primary-active': color.adjust(v.$color-space-indigo, $lightness: 20%),
-      'color-on-primary': ngxb.best-foreground-contrast(v.$color-space-indigo),
-    )
+    'color-primary': v.$color-dusty-grape,
+    'color-primary-hover': color.scale(v.$color-dusty-grape, $lightness: 20%),
+    'color-primary-active': color.scale(v.$color-dusty-grape, $lightness: -10%),
+    'color-on-primary': ngxb.adjust-to-contrast(v.$color-dusty-grape, v.$color-dusty-grape, 7),
+    'color-positive': v.$color-moss-green,
+    'color-positive-hover': color.scale(v.$color-moss-green, $lightness: 20%),
+    'color-positive-active': color.scale(v.$color-moss-green, $lightness: -10%),
+    'color-on-positive': ngxb.adjust-to-contrast(v.$color-moss-green, v.$color-moss-green, 7),
+    'color-negative': v.$color-punch-red,
+    'color-negative-hover': color.scale(v.$color-punch-red, $lightness: 20%),
+    'color-negative-active': color.scale(v.$color-punch-red, $lightness: -10%),
+    'color-on-negative': ngxb.adjust-to-contrast(v.$color-punch-red, v.$color-punch-red, 7),
   )
 ));
 @include ngxb.reset();
