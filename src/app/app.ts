@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faCog, faFaceDizzy, faFaceGrinBeam, faFaceMeh, faPalette, faRightFromBracket, faShuffle, faSkullCrossbones, faSquareCaretRight, faSquarePlus } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faCircleNotch, faCog, faEllipsisH, faFaceDizzy, faFaceGrinBeam, faFaceMeh, faFlagCheckered, faPalette, faPause, faPlay, faQuestionCircle, faRightFromBracket, faShuffle, faSkullCrossbones, faSquareCaretRight, faSquarePlus } from '@fortawesome/free-solid-svg-icons';
 import { GamesService } from '@services/games.service';
 
 @Component({
@@ -17,9 +17,12 @@ export class App implements OnInit {
 
   public ngOnInit(): void {
     this._iconLib.addIcons(
-      faCog,
-      faFaceDizzy, faFaceGrinBeam, faFaceMeh,
-      faPalette,
+      faArrowLeft,
+      faCircleNotch, faCog,
+      faEllipsisH,
+      faFaceDizzy, faFaceGrinBeam, faFaceMeh, faFlagCheckered,
+      faPalette, faPause, faPlay,
+      faQuestionCircle,
       faRightFromBracket,
       faShuffle, faSkullCrossbones, faSquareCaretRight, faSquarePlus
     );

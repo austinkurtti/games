@@ -1,87 +1,110 @@
-<div id="building" class="d-flex align-items-center justify-content-center h-100 w-100 position-absolute"
-  [class.d-none]="(building$ | async) === false">
-  <i class="fas fa-2x fa-circle-notch fa-spin"></i><span class="ms-2">Building puzzle...</span>
+<div
+  id="building"
+  class="flex items-center justify-center h-full w-full absolute"
+  [class.hidden]="(building$ | async) === false"
+>
+  <fa-icon size="2x" animation="spin" [icon]="['fas', 'circle-notch']"></fa-icon>
+  <span class="ms-2">Building puzzle...</span>
 </div>
 
-<div id="sudoku-header" class="row g-0 px-2 px-lg-4 align-items-center">
-  <div id="sudoku-nav" class="col-auto col-lg-4 d-flex">
-    <button ngxbTooltip class="icon-button px-3" [tooltipContent]="'Back'" (click)="back()">
-      <i class="fas fa-2x fa-angle-left"></i>
+<div id="sudoku-header" class="flex px-4">
+  <div id="sudoku-nav" class="flex-1 flex justify-normal items-center">
+    <button ngxbButton ngxbTooltip tooltipContent="Back" [type]="ButtonType.subtle" (click)="back()">
+      <fa-icon size="2x" [icon]="['fas', 'arrow-left']"></fa-icon>
     </button>
   </div>
 
-  <div id="sudoku-state" class="col col-lg-4 text-center">
+  <div id="sudoku-state" class="flex-1 flex justify-center items-center gap-4">
     @if (gameManager.gameSettings.showTimer) {
-    <button tabindex="0" class="icon-button" [disabled]="board.state === GameState.solved"
-      (click)="board.state === GameState.paused ? resumeTimer(true) : (board.state === GameState.running ? pauseTimer(true) : null)">
-      <i class="fas" [class.fa-play]="board.state === GameState.paused"
-        [class.fa-pause]="board.state === GameState.running"
-        [class.fa-flag-checkered]="board.state === GameState.solved"></i>
+    <button
+      ngxbButton
+      [type]="ButtonType.subtle"
+      [disabled]="board.state === GameState.solved"
+      (click)="board.state === GameState.paused ? resumeTimer(true) : (board.state === GameState.running ? pauseTimer(true) : null)"
+    >
+      @switch (board.state) {
+      @case (GameState.paused) {
+        <fa-icon [icon]="['fas', 'play']"></fa-icon>
+      }
+      @case (GameState.running) {
+        <fa-icon [icon]="['fas', 'pause']"></fa-icon>
+      }
+      @case (GameState.solved) {
+        <fa-icon [icon]="['fas', 'flag-checkered']"></fa-icon>
+      }
+      }
     </button>
-    <span id="sudoku-time" class="ms-3">{{ gameManager.gameInstance!.time$ | async }}</span>
+    <span id="sudoku-time">{{gameManager.gameInstance!.time$ | async}}</span>
     }
-    <span id="sudoku-difficulty" class="ms-3">{{ gameManager.gameInstance!.difficulty | sudokuDifficulty }}</span>
+    <span id="sudoku-difficulty">{{gameManager.gameInstance!.difficulty | sudokuDifficulty}}</span>
     @if (gameManager.gameInstance!.hardcore) {
-    <i ngxbTooltip class="fas fa-skull ms-3" [tooltipContent]="'Hardcore mode enabled!'">
-    </i>
+    <fa-icon ngxbTooltip tabindex="0" tooltipContent="Hardcore mode enabled!" class="hardcore-icon" [icon]="['fas', 'skull-crossbones']"></fa-icon>
     }
   </div>
 
-  <div id="sudoku-actions" class="col-auto col-lg-4 d-flex justify-content-end">
-    <button ngxbTooltip class="icon-button d-none d-md-block" [tooltipContent]="'Help'" (click)="showHelpDialog()">
-      <i class="fas fa-question-circle fa-2x"></i>
+  <div id="sudoku-actions" class="flex-1 flex justify-end items-center gap-4">
+    <button ngxbButton ngxbTooltip class="hidden! md:inline-block!" tooltipContent="Help" [type]="ButtonType.subtle" (click)="showHelpDialog()">
+      <fa-icon size="2x" [icon]="['fas', 'question-circle']"></fa-icon>
     </button>
-    <button ngxbTooltip class="icon-button d-none d-md-block" [tooltipContent]="'Settings'"
-      (click)="showSettingsDialog()">
-      <i class="fas fa-cog fa-2x"></i>
+    <button ngxbButton ngxbTooltip class="hidden! md:inline-block!" tooltipContent="Settings" [type]="ButtonType.subtle" (click)="showSettingsDialog()">
+      <fa-icon size="2x" [icon]="['fas', 'cog']"></fa-icon>
     </button>
-    <button ngxbMenu class="icon-button" [menuPosition]="MenuPosition.bottomStart">
-      <i class="fas fa-ellipsis-h fa-2x"></i>
+    <button ngxbButton ngxbMenu [type]="ButtonType.subtle" [menuPosition]="MenuPosition.bottomStart">
+      <fa-icon size="2x" [icon]="['fas', 'ellipsis-h']"></fa-icon>
       <ng-template #menuContent>
         <div ngxbMenuContent>
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-            (menuItemClick)="hint()">
-            <div>Hint</div>
-            <div class="kbd-shortcut d-touchscreen-none"><kbd>Alt</kbd> + <kbd>H</kbd></div>
+          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="hint()">
+            <div class="flex items-center justify-between gap-8">
+              <span>Hint</span>
+              <kbd class="shortcut">Alt + H</kbd>
+            </div>
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-            (menuItemClick)="checkCell()">
-            <div>Check cell</div>
-            <div class="kbd-shortcut d-touchscreen-none"><kbd>Alt</kbd> + <kbd>C</kbd></div>
+          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="checkCell()">
+            <div class="flex items-center justify-between gap-8">
+              <span>Check cell</span>
+              <kbd class="shortcut">Alt + C</kbd>
+            </div>
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-            (menuItemClick)="checkAll()">
-            <div>Check all</div>
+          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="checkAll()">
+            <span>Check all</span>
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-            (menuItemClick)="revealCell()">
-            <div>Reveal cell</div>
-            <div class="kbd-shortcut d-touchscreen-none"><kbd>Alt</kbd> + <kbd>R</kbd></div>
+          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="revealCell()">
+            <div class="flex items-center justify-between gap-8">
+              <span>Reveal cell</span>
+              <kbd class="shortcut">Alt + R</kbd>
+            </div>
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed"
-            (menuItemClick)="revealAll()">
-            <div>Reveal all</div>
+          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="revealAll()">
+            <span>Reveal all</span>
           </div>
           }
-          <div ngxbMenuItem (menuItemClick)="reset()">Reset</div>
+          <div ngxbMenuItem (menuItemClick)="reset()">
+            <span>Reset</span>
+          </div>
           <div ngxbMenuItem (menuItemClick)="share()">
-            <div>Share</div>
-            <div class="kbd-shortcut d-touchscreen-none"><kbd>Alt</kbd> + <kbd>S</kbd></div>
+            <div class="flex items-center justify-between gap-8">
+              <span>Share</span>
+              <kbd class="shortcut">Alt + S</kbd>
+            </div>
           </div>
-          <div class="d-block d-md-none" ngxbMenuItem (menuItemClick)="showSettingsDialog()">Settings</div>
-          <div class="d-block d-md-none" ngxbMenuItem (menuItemClick)="showHelpDialog()">Help</div>
-          <div id="game-data" class="p-3">
-            <label class="me-2">Seed:</label>
-            <span class="font-family-monospace">{{ gameManager.gameInstance!.seed }}</span>
+          <div class="block md:hidden" ngxbMenuItem (menuItemClick)="showSettingsDialog()">
+            <span>Settings</span>
+          </div>
+          <div class="block md:hidden" ngxbMenuItem (menuItemClick)="showHelpDialog()">
+            <span>Help</span>
+          </div>
+          <div id="game-data" class="flex gap-2 p-4">
+            <span class="font-bold">Seed:</span>
+            <span>{{gameManager.gameInstance!.seed}}</span>
           </div>
         </div>
       </ng-template>

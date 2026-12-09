@@ -139,4 +139,10 @@ body {
       font-size: var(--ngxb-unit);
     }
   }
+
+  @include ngxb.for-touchscreen {
+    kbd.shortcut {
+      display: none;
+    }
+  }
 }

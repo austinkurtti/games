@@ -16,7 +16,7 @@
   <div class="grid w-7xl max-w-full">
     @for (game of games; track game.route) {
     <a class="game" [routerLink]="'/' + game.route">
-      <h3>{{ game.title }}</h3>
+      <h3>{{game.title}}</h3>
       <div class="game-content">
         <img [alt]="game.title" [src]="'library-images/' + game.img">
       </div>

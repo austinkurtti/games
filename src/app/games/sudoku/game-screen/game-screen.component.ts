@@ -2,11 +2,13 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, inject, Injector, OnDestroy, OnInit, Renderer2 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition } from '@austinkurtti/ngx-burst/menu';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { NgxbTooltipDirective, NgxbTooltipPosition } from '@austinkurtti/ngx-burst/tooltip';
 import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { Notification, NotificationService } from '@services/notification.service';
 import { toggleFlag } from '@utils/number.utils';
 import { BehaviorSubject, skip, Subject, Subscription, take, takeUntil, timer } from 'rxjs';
@@ -25,9 +27,14 @@ import { SudokuCandidate, SudokuCell, SudokuGameState, SudokuScreenState } from 
   selector: 'pbg-sudoku-game-screen',
   styleUrls: ['./game-screen.component.scss'],
   templateUrl: './game-screen.component.html',
+  host: {
+    'class': 'w-full h-full flex flex-col justify-center'
+  },
   imports: [
     CommonModule,
+    FaIconComponent,
     FormsModule,
+    NgxbButtonDirective,
     NgxbMenuDirective,
     NgxbMenuContentDirective,
     NgxbMenuItemDirective,
@@ -50,6 +57,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   public GameState = SudokuGameState;
   public SudokuCandidate = SudokuCandidate;
+  public ButtonType = NgxbButtonType;
   public MenuPosition = NgxbMenuPosition;
   public TooltipPosition = NgxbTooltipPosition;
 
