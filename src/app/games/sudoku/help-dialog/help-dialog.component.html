@@ -1,33 +1,26 @@
 <div ngxbDialogHeader>
-  <div class="col">
-    <h3 class="text-center">Help</h3>
-  </div>
-  <div class="col-auto">
-    <button ngxbDialogCloser class="icon-button">
-      <i class="fas fa-times fa-2x"></i>
-    </button>
-  </div>
+  <h3>Help</h3>
 </div>
 
-<div ngxbDialogBody>
-  <div class="help-group">
-    <h5 class="mb-2 text-uppercase">Objective</h5>
+<div ngxbDialogBody class="flex flex-col gap-4">
+  <div class="help-group flex flex-col gap-4 p-4">
+    <h5>Objective</h5>
     <p>Fill in the grid so that each row, column, and 3x3 square contain one instance of the numbers 1-9. There is a single solution, where each number appears in the grid exactly nine times.</p>
   </div>
 
-  <div class="help-group">
-    <h5 class="mb-2 text-uppercase">Tips</h5>
+  <div class="help-group flex flex-col gap-4 p-4">
+    <h5>Tips</h5>
     <ul class="ps-4 m-0">
       <li>Use the <b>Candidate</b> toggle to keep track of possible numbers</li>
-      <li>Click <i class="fas fa-cog"></i> to change game settings, which will persist between games</li>
-      <li>Click <i class="fas fa-ellipsis-h"></i> for more actions:
+      <li>Click <fa-icon [icon]="['fas', 'cog']"></fa-icon> / <b>Settings</b> to change game settings</li>
+      <li>Click <fa-icon [icon]="['fas', 'ellipsis-h']"></fa-icon> for more actions:
         <ul>
           <li><b>Hint</b> suggests a cell that may be worth a closer look</li>
-          <li><b>Check cell</b> checks if the focused cell has correct number</li>
+          <li><b>Check cell</b> checks if the focused cell has the correct number</li>
           <li><b>Check all</b> checks if all cells have correct numbers</li>
           <li><b>Reveal cell</b> reveals the correct number for the focused cell</li>
-          <li><b>Reveal all</b> reveals entire solution (and ends game)</li>
-          <li><b>Reset</b> clears all cells and restarts timer</li>
+          <li><b>Reveal all</b> reveals the entire solution (and ends game)</li>
+          <li><b>Reset</b> clears all progress and rewinds the timer</li>
           <li><b>Share</b> creates a link to a copy of this Sudoku so you can share with friends!</li>
         </ul>
       </li>

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { NgxbDialogBodyDirective, NgxbDialogCloserDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
+import { NgxbDialogBodyDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 @Component({
   standalone: true,
@@ -7,8 +8,8 @@ import { NgxbDialogBodyDirective, NgxbDialogCloserDirective, NgxbDialogDirective
   styleUrls: ['./help-dialog.component.scss'],
   templateUrl: './help-dialog.component.html',
   imports: [
+    FaIconComponent,
     NgxbDialogBodyDirective,
-    NgxbDialogCloserDirective,
     NgxbDialogHeaderDirective
   ]
 })

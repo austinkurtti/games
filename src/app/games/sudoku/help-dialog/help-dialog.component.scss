@@ -3,20 +3,19 @@
 
 .help-group {
   background-color: var(--ngxb-color-background-secondary);
-  border-radius: calc(#{v.$unit} / 4);
-  padding: calc(#{v.$unit} / 2);
+  border-radius: v.$unit-quarter;
 
-  &:not(:first-child) {
-    margin-top: v.$unit;
-  }
+  ul {
+    list-style-type: disc;
 
-  h5 {
-    font-weight: normal;
+    ul {
+      list-style-type: circle;
+    }
   }
 
   table {
     text-align: left;
-    border-spacing: v.$unit calc(#{v.$unit} / 2);
+    border-spacing: v.$unit v.$unit-half;
 
     th,
     td {
@@ -24,13 +23,8 @@
     }
 
     .action-subtext {
-      // color: variables.$theme-font-color-negative-on-secondary;
-      color: v.$color-punch-red;
-      font-size: calc(ngxb.$font-size * .8);
-
-      kbd {
-        font-size: calc(ngxb.$font-size * .6);
-      }
+      color: var(--ngxb-color-negative);
+      font-size: calc(ngxb.$font-size * .83);
     }
   }
 }

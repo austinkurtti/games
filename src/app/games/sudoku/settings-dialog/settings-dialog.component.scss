@@ -4,16 +4,6 @@
   background-color: var(--ngxb-color-background-secondary);
   border-radius: v.$unit-quarter;
 
-  &:not(:first-child) {
-    margin-top: v.$unit;
-  }
-
-  ngxb-toggle {
-    &:not(:last-child) {
-      margin-bottom: v.$unit;
-    }
-  }
-
   #assisstive-disabled {
     font-size: calc(v.$unit * .83);
     font-weight: normal;

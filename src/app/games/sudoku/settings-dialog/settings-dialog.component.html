@@ -2,9 +2,9 @@
   <h3>Settings</h3>
 </div>
 
-<div ngxbDialogBody>
-  <div class="setting-group p-4">
-    <h5 class="mb-4">General</h5>
+<div ngxbDialogBody class="flex flex-col gap-4">
+  <div class="setting-group flex flex-col gap-4 p-4">
+    <h5>General</h5>
     <ngxb-toggle
       [label]="'Show timer'"
       [(ngModel)]="gameManager.gameSettings.showTimer"
@@ -12,8 +12,8 @@
     ></ngxb-toggle>
   </div>
 
-  <div class="setting-group p-4">
-    <h5 class="flex gap-8 mb-4">
+  <div class="setting-group flex flex-col gap-4 p-4">
+    <h5 class="flex gap-8">
       <span>Assistive</span>
       @if (gameManager.gameInstance?.hardcore) {
       <div id="assisstive-disabled" class="flex gap-2 items-center">
@@ -51,8 +51,8 @@
     ></ngxb-toggle>
   </div>
 
-  <div class="setting-group p-4">
-    <h5 class="mb-4">Game Saves</h5>
+  <div class="setting-group flex flex-col gap-4 p-4">
+    <h5>Game Saves</h5>
     <ngxb-toggle
       [label]="'Exit save'"
       [description]="'Sudoku progress will be automatically saved when exiting the game'"
@@ -61,8 +61,8 @@
     ></ngxb-toggle>
   </div>
 
-  <!-- <div class="setting-group p-4">
-    <h5 class="mb-4">Theme</h5>
+  <!-- <div class="setting-group flex flex-col gap-4 p-4">
+    <h5>Theme</h5>
     <ak-theme></ak-theme>
   </div> -->
 </div>
