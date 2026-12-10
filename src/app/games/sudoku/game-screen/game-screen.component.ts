@@ -88,7 +88,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   }
 
   private get _canSetCellValue(): boolean {
-    return !this._activeCell?.given && !this._activeCell?.revealed && this.board.state === SudokuGameState.running;
+    return !this._activeCell?.given && !this._activeCell?.revealed && this.board.state() === SudokuGameState.running;
   }
 
   private get _setCandidates(): boolean {
@@ -100,9 +100,9 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   @HostListener('window:keydown.space', ['$event'])
   public windowSpace(event: Event) {
     if (!this._spaceDisabled) {
-      if (this.board.state === SudokuGameState.paused) {
+      if (this.board.state() === SudokuGameState.paused) {
         this.resumeTimer(true);
-      } else if (this.board.state === SudokuGameState.running) {
+      } else if (this.board.state() === SudokuGameState.running) {
         this.pauseTimer(true);
       }
 
@@ -113,7 +113,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   @HostListener('window:keydown.arrowup')
   @HostListener('window:keydown.shift.arrowup')
   public windowArrowUp() {
-    if (this._activeCell && this.board.state === SudokuGameState.running) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running) {
       this._arrowFocusNextCell(this.activeCellRow! - 1, this.activeCellCol!);
     }
   }
@@ -121,7 +121,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   @HostListener('window:keydown.arrowdown')
   @HostListener('window:keydown.shift.arrowdown')
   public windowArrowDown() {
-    if (this._activeCell && this.board.state === SudokuGameState.running) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running) {
       this._arrowFocusNextCell(this.activeCellRow! + 1, this.activeCellCol!);
     }
   }
@@ -129,7 +129,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   @HostListener('window:keydown.arrowleft')
   @HostListener('window:keydown.shift.arrowleft')
   public windowArrowLeft() {
-    if (this._activeCell && this.board.state === SudokuGameState.running) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running) {
       this._arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! - 1);
     }
   }
@@ -137,28 +137,28 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   @HostListener('window:keydown.arrowright')
   @HostListener('window:keydown.shift.arrowright')
   public windowArrowRight() {
-    if (this._activeCell && this.board.state === SudokuGameState.running) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running) {
       this._arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! + 1);
     }
   }
 
   @HostListener('window:keydown.alt.h')
   public windowAltH() {
-    if (this._activeCell && this.board.state === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.hint();
     }
   }
 
   @HostListener('window:keydown.alt.c')
   public windowAltC() {
-    if (this._activeCell && this.board.state === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.checkCell();
     }
   }
 
   @HostListener('window:keydown.alt.r')
   public windowAltR() {
-    if (this._activeCell && this.board.state === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.revealCell();
     }
   }
@@ -231,7 +231,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     // Save game if in progress
-    if (this.gameManager.gameSettings.exitSave() && (this.board.state === SudokuGameState.paused || this.board.state === SudokuGameState.running)) {
+    if (this.gameManager.gameSettings.exitSave() && (this.board.state() === SudokuGameState.paused || this.board.state() === SudokuGameState.running)) {
       this.gameManager.saveGame(this.board.cells);
     }
     this.gameManager.gameInstance = null;
@@ -282,7 +282,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   }
 
   public showSolvedDialog(): void {
-    const componentRef = this._dialogService.show(SolvedDialogComponent, NgxbDialogSize.small, true);
+    const componentRef = this._dialogService.show(SolvedDialogComponent, NgxbDialogSize.small, true, this._injector);
     if (componentRef) {
       componentRef.setInput('playDifferentGame', this._navigateToGamesHome);
       componentRef.setInput('playAgain', this._playAgain);
@@ -291,13 +291,13 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   public resetTimer = (): void => {
     this._pauseSum = 0;
-    this.board.state = SudokuGameState.paused;
+    this.board.state.set(SudokuGameState.paused);
     this.gameManager.gameInstance!.time$.next('00:00:00');
     this._clearTimerInterval();
   };
 
   public startTimer = (resumeTimeFromSave = false): void => {
-    this.board.state = SudokuGameState.running;
+    this.board.state.set(SudokuGameState.running);
     if (resumeTimeFromSave) {
       const hms = this.gameManager.gameInstance!.time$.value.split(':');
       const resumeTime = (((+hms[0]) * 60 * 60) + ((+hms[1]) * 60) + (+hms[2])) * 1000;
@@ -310,23 +310,23 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   };
 
   public pauseTimer = (manual: boolean, boardStateOverride?: SudokuGameState): void => {
-    if (this.board.state === SudokuGameState.paused) {
+    if (this.board.state() === SudokuGameState.paused) {
       return;
     }
 
     this._manualPauseActive = manual;
     this._pauseTime = Date.now();
-    this.board.state = boardStateOverride ?? SudokuGameState.paused;
+    this.board.state.set(boardStateOverride ?? SudokuGameState.paused);
     this._clearTimerInterval();
   };
 
   public resumeTimer = (manual: boolean): void => {
-    if (this.board.state === SudokuGameState.running || (this._manualPauseActive && !manual)) {
+    if (this.board.state() === SudokuGameState.running || (this._manualPauseActive && !manual)) {
       return;
     }
 
     this._manualPauseActive = false;
-    this.board.state = SudokuGameState.running;
+    this.board.state.set(SudokuGameState.running);
     this._pauseSum += Date.now() - this._pauseTime;
     this._startTimerInterval();
   };
@@ -792,7 +792,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   };
 
   private _documentVisibilitychange = (event: Event): void => {
-    if (document.visibilityState === 'hidden' && this.board.state === SudokuGameState.running) {
+    if (document.visibilityState === 'hidden' && this.board.state() === SudokuGameState.running) {
       if (this._autoPauseDebounce) {
         return;
       }

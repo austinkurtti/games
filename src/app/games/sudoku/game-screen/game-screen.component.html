@@ -19,10 +19,10 @@
     <button
       ngxbButton
       [type]="ButtonType.subtle"
-      [disabled]="board.state === GameState.solved"
-      (click)="board.state === GameState.paused ? resumeTimer(true) : (board.state === GameState.running ? pauseTimer(true) : null)"
+      [disabled]="board.state() === GameState.solved"
+      (click)="board.state() === GameState.paused ? resumeTimer(true) : (board.state() === GameState.running ? pauseTimer(true) : null)"
     >
-      @switch (board.state) {
+      @switch (board.state()) {
       @case (GameState.paused) {
         <fa-icon [icon]="['fas', 'play']"></fa-icon>
       }
@@ -54,7 +54,7 @@
       <ng-template #menuContent>
         <div ngxbMenuContent>
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="hint()">
+          <div ngxbMenuItem [disabled]="board.state() === GameState.solved || board.state() === GameState.failed" (menuItemClick)="hint()">
             <div class="flex items-center justify-between gap-8">
               <span>Hint</span>
               <kbd class="shortcut">Alt + H</kbd>
@@ -62,7 +62,7 @@
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="checkCell()">
+          <div ngxbMenuItem [disabled]="board.state() === GameState.solved || board.state() === GameState.failed" (menuItemClick)="checkCell()">
             <div class="flex items-center justify-between gap-8">
               <span>Check cell</span>
               <kbd class="shortcut">Alt + C</kbd>
@@ -70,12 +70,12 @@
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="checkAll()">
+          <div ngxbMenuItem [disabled]="board.state() === GameState.solved || board.state() === GameState.failed" (menuItemClick)="checkAll()">
             <span>Check all</span>
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="revealCell()">
+          <div ngxbMenuItem [disabled]="board.state() === GameState.solved || board.state() === GameState.failed" (menuItemClick)="revealCell()">
             <div class="flex items-center justify-between gap-8">
               <span>Reveal cell</span>
               <kbd class="shortcut">Alt + R</kbd>
@@ -83,7 +83,7 @@
           </div>
           }
           @if (!gameManager.gameInstance!.hardcore) {
-          <div ngxbMenuItem [disabled]="board.state === GameState.solved || board.state === GameState.failed" (menuItemClick)="revealAll()">
+          <div ngxbMenuItem [disabled]="board.state() === GameState.solved || board.state() === GameState.failed" (menuItemClick)="revealAll()">
             <span>Reveal all</span>
           </div>
           }
@@ -160,7 +160,7 @@
       }
     </div>
 
-    @if (board.state === GameState.paused) {
+    @if (board.state() === GameState.paused) {
     <!-- TODO - clean this up -->
     <div id="sudoku-pause-overlay" class="flex h-full w-full items-center justify-center absolute inset-0">
       <div class="p-4">
@@ -176,7 +176,7 @@
         <button
           ngxbButton
           class="sudoku-input"
-          [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+          [disabled]="board.state() === GameState.solved || board.state() === GameState.failed"
           (click)="inputClick(value)"
         >
           <span>{{value}}</span>
@@ -188,13 +188,13 @@
         id="sudoku-input-delete"
         class="sudoku-input"
         tooltipContent="Delete"
-        [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+        [disabled]="board.state() === GameState.solved || board.state() === GameState.failed"
         (click)="inputClick(0)"
       >
         <fa-icon [icon]="['fas', 'delete-left']"></fa-icon>
       </button>
       <ngxb-toggle label="Candidate"
-        [disabled]="board.state === GameState.solved || board.state === GameState.failed"
+        [disabled]="board.state() === GameState.solved || board.state() === GameState.failed"
         [(ngModel)]="editCandidates"
       ></ngxb-toggle>
     </div>

@@ -1,10 +1,11 @@
+import { signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { getSquare } from './sudoku.functions';
 import { SudokuCell, SudokuGameInstance, SudokuGameState, sudokuValueCandidateMap } from './sudoku.models';
 
 // TODO - make this an injectable and implement WorkerService
 export class SudokuBoard {
-  public state = SudokuGameState.paused;
+  public state = signal(SudokuGameState.paused);
   public cells: Array<Array<SudokuCell>> = [];
 
   public solved$ = new BehaviorSubject<boolean>(false);
