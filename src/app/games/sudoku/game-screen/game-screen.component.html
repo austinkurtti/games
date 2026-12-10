@@ -130,7 +130,6 @@
         class="sudoku-cell"
         [id]="'cell-' + rowIndex + '-' + colIndex" [class.given]="cell.given" [class.active]="cell.active"
         [class.extra-highlight]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.extraHighlights() && (rowIndex === activeCellRow || colIndex === activeCellCol)"
-        [class.conflicted]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts() && cell.numConflicts > 0"
         (click)="focusCell(rowIndex, colIndex)" (keydown)="cellKeydown(rowIndex, colIndex, $event)"
       >
         @if (cell.value) {
@@ -152,6 +151,9 @@
           <ng-container [ngTemplateOutlet]="candidateTemplate" [ngTemplateOutletContext]="{ candidates: cell.candidates, value: c[0], text: c[1] }"></ng-container>
           }
         </div>
+        }
+        @if (!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts() && cell.numConflicts > 0) {
+        <fa-icon class="conflict-icon" size="2x" rotate="45deg" [icon]="['fas', 'caret-left']"></fa-icon>
         }
       </div>
       }

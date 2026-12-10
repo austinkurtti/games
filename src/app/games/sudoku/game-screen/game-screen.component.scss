@@ -62,6 +62,7 @@
         container-type: size;
         display: flex;
         justify-content: center;
+        position: relative;
         transition: ease-in-out outline .2s;
 
         &:nth-child(3n) {
@@ -112,21 +113,6 @@
           background-color: var(--ngxb-color-primary-hover);
         }
 
-        &.conflicted::after {
-          border-radius: v.$unit;
-          // color: variables.$theme-font-color-negative-on-primary;
-          color: v.$color-punch-red;
-          content: '\f06a'; // exclamation-circle
-          font-family: 'Font Awesome 5 Free'; // TODO - re-variable-ize this
-          font-size: v.$unit;
-          font-style: normal;
-          font-variant: normal;
-          font-weight: 900;
-          margin-left: auto;
-          padding: calc(#{v.$unit} / 4);
-          text-rendering: auto;
-        }
-
         .normal {
           font-weight: bold;
 
@@ -158,6 +144,13 @@
             display: flex;
             justify-content: center;
           }
+        }
+
+        .conflict-icon {
+          color: v.$color-punch-red;
+          left: 0;
+          position: absolute;
+          top: 0;
         }
       }
     }
@@ -209,7 +202,8 @@
       .sudoku-cell {
         font-size: clamp(calc(v.$unit * 1.75), 3cqi, v.$unit-4x);
 
-        .candidates {
+        .candidates,
+        .conflict-icon {
           font-size: clamp(calc(v.$unit *.65), 20cqi, v.$unit-2x);
         }
       }
@@ -256,7 +250,8 @@
       .sudoku-cell {
         font-size: clamp(v.$unit-3x, 6cqi, v.$unit-5x);
 
-        .candidates {
+        .candidates,
+        .conflict-icon {
           font-size: clamp(v.$unit, 20cqi, v.$unit-2x);
         }
       }
