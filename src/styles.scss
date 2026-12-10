@@ -32,7 +32,7 @@ body {
 
   .full-page {
     display: flex;
-    height: 100vh;
+    height: 100dvh; // dvh to support dynamic resizing with presence/absence of mobile device/browser toolbars
     width: 100vw;
   }
 

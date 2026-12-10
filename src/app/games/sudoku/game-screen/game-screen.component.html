@@ -7,7 +7,7 @@
   <span class="ms-2">Building puzzle...</span>
 </div>
 
-<div id="sudoku-header" class="flex px-4">
+<div id="sudoku-header" class="flex">
   <div id="sudoku-nav" class="flex-1 flex justify-normal items-center">
     <button ngxbButton ngxbTooltip tooltipContent="Back" [type]="ButtonType.subtle" (click)="back()">
       <fa-icon size="2x" [icon]="['fas', 'arrow-left']"></fa-icon>
@@ -120,8 +120,8 @@
   </div>
 </ng-template>
 
-<div #sudokuContent id="sudoku-content" class="flex-1 flex flex-col lg:flex-row">
-  <div #sudokuBoardContainer id="sudoku-board-container" class="p-8">
+<div #sudokuContent id="sudoku-content">
+  <div #sudokuBoardContainer id="sudoku-board-container">
     <div #sudokuBoard id="sudoku-board">
       @for (row of board.cells; track row; let rowIndex = $index) {
       @for (cell of row; track cell; let colIndex = $index) {
@@ -168,7 +168,7 @@
     }
   </div>
 
-  <div #sudokuInputContainer id="sudoku-input-container" class="p-8">
+  <div #sudokuInputContainer id="sudoku-input-container">
     <div id="sudoku-inputs">
       @for (value of possibleValues; track $index) {
         <button
@@ -183,14 +183,15 @@
       <button
         ngxbButton
         ngxbTooltip
-        class="sudoku-input span-3"
+        id="sudoku-input-delete"
+        class="sudoku-input"
         tooltipContent="Delete"
         [disabled]="board.state === GameState.solved || board.state === GameState.failed"
         (click)="inputClick(0)"
       >
         <fa-icon [icon]="['fas', 'delete-left']"></fa-icon>
       </button>
-      <ngxb-toggle class="span-3" label="Candidate"
+      <ngxb-toggle label="Candidate"
         [disabled]="board.state === GameState.solved || board.state === GameState.failed"
         [(ngModel)]="editCandidates"
       ></ngxb-toggle>
