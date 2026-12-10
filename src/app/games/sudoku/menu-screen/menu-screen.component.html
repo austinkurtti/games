@@ -16,7 +16,7 @@
     />
     <fa-icon class="difficulty-radio" size="lg" [class.checked]="difficulty() === value" [icon]="difficulty() === value ? ['far', 'circle-dot'] : ['far', 'circle']"></fa-icon>
     <span>{{text}}</span>
-    <fa-icon class="difficulty-icon" size="4x" [icon]="icon"></fa-icon>
+    <fa-icon class="difficulty-icon" [icon]="icon"></fa-icon>
   </label>
 </ng-template>
 
@@ -64,7 +64,7 @@
     </div>
     } @else if (gameManager.menu() === MenuState.new) {
     <div class="menu-sudoku-cell span-2 flex">
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-2 max-w-full px-2">
         <ngxb-toggle label="Hardcore" description="Assistive settings will be disabled and any incorrect entry immediately ends the game! Can you complete Sudoku without any mistakes?" [descriptionAsTooltip]="true" [(ngModel)]="hardcore"></ngxb-toggle>
         <ngxb-text inputId="seed" label="Seed" placeholder="Optional" buttonTooltip="Randomize" [buttonIcon]="['fas', 'shuffle']" (buttonClick)="randomizeSeed()" [(ngModel)]="seed"></ngxb-text>
       </div>

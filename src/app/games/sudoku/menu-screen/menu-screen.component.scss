@@ -28,7 +28,50 @@
   display: grid;
   grid-auto-rows: 1fr;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 50vmin;
+
+  @include ngxb.for-portrait {
+    max-width: 90vmin;
+
+    .given {
+      font-size: clamp(v.$unit-4x, 15cqi, v.$unit-12x);
+    }
+
+    button {
+      .menu-button-main-text {
+        font-size: clamp(v.$unit, 4cqi, v.$unit-2x);
+      }
+
+      .menu-button-sub-text {
+        font-size: clamp(v.$unit-half, 3cqi, v.$unit);
+      }
+    }
+
+    .difficulty {
+      .difficulty-icon {
+        font-size: clamp(v.$unit-3x, 10cqi, v.$unit-6x);
+      }
+    }
+  }
+
+  @include ngxb.for-landscape {
+    max-width: 50vmin;
+
+    .given {
+      font-size: clamp(v.$unit-3x, 10cqi, v.$unit-7x);
+    }
+
+    button {
+      .menu-button-main-text {
+        font-size: clamp(v.$unit, 2cqi, v.$unit-2x);
+      }
+    }
+
+    .difficulty {
+      .difficulty-icon {
+        font-size: v.$unit-5x;
+      }
+    }
+  }
 
   .menu-sudoku-cell {
     align-items: center;
@@ -42,7 +85,6 @@
 
     &.given {
       background-color: var(--ngxb-color-background-tertiary);
-      font-size: calc(v.$unit * 8);
     }
 
     button {
@@ -52,11 +94,11 @@
 
       &:hover,
       &:focus-visible {
-        background-color: v.$color-dusty-grape;
-        color: v.$color-text-on-dusty-grape;
+        background-color: var(--ngxb-color-primary);
+        color: var(--ngxb-color-on-primary);
 
         fa-icon {
-          color: v.$color-text-on-dusty-grape;
+          color: var(--ngxb-color-on-primary);
         }
       }
 
@@ -66,12 +108,8 @@
         outline-width: v.$unit-quarter;
       }
 
-      .menu-button-main-text {
-        font-size: calc(v.$unit * 1.5);
-      }
-
       fa-icon {
-        color: v.$color-punch-red;
+        color: var(--ngxb-color-negative);
       }
     }
   }
