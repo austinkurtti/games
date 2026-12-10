@@ -1,18 +1,10 @@
 <div ngxbDialogHeader>
-  <div class="col">
-    <h3 class="text-center">Settings</h3>
-  </div>
-  <div class="col-auto">
-    <button ngxbDialogCloser class="icon-button">
-      <i class="fas fa-times fa-2x"></i>
-    </button>
-  </div>
+  <h3>Settings</h3>
 </div>
 
-<!-- TODO - the toggles aren't actually changing the values in SudokuManager -->
 <div ngxbDialogBody>
-  <div class="setting-group p-3">
-    <h5 class="text-uppercase">General</h5>
+  <div class="setting-group p-4">
+    <h5 class="mb-4">General</h5>
     <ngxb-toggle
       [label]="'Show timer'"
       [(ngModel)]="gameManager.gameSettings.showTimer"
@@ -20,12 +12,14 @@
     ></ngxb-toggle>
   </div>
 
-  <div class="setting-group p-3">
-    <h5>
-      <span class="text-uppercase">Assistive</span>
+  <div class="setting-group p-4">
+    <h5 class="flex gap-8 mb-4">
+      <span>Assistive</span>
       @if (gameManager.gameInstance?.hardcore) {
-      <i class="fas fa-skull ms-4 me-2"></i>
-      <span class="text-transform-none">Disabled in hardcore mode!</span>
+      <div id="assisstive-disabled" class="flex gap-2 items-center">
+        <fa-icon [icon]="['fas', 'skull-crossbones']"></fa-icon>
+        <span>Disabled in hardcore mode!</span>
+      </div>
       }
     </h5>
     <ngxb-toggle
@@ -57,8 +51,8 @@
     ></ngxb-toggle>
   </div>
 
-  <div class="setting-group p-3">
-    <h5 class="text-uppercase">Game Saves</h5>
+  <div class="setting-group p-4">
+    <h5 class="mb-4">Game Saves</h5>
     <ngxb-toggle
       [label]="'Exit save'"
       [description]="'Sudoku progress will be automatically saved when exiting the game'"
@@ -67,8 +61,8 @@
     ></ngxb-toggle>
   </div>
 
-  <!-- <div class="setting-group p-3">
-    <h5 class="text-uppercase">Theme</h5>
+  <!-- <div class="setting-group p-4">
+    <h5 class="mb-4">Theme</h5>
     <ak-theme></ak-theme>
   </div> -->
 </div>

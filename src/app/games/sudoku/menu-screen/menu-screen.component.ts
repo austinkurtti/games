@@ -50,7 +50,7 @@ export class SudokuMenuScreenComponent {
   }
 
   public showSettingsDialog(): void {
-    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.medium, true, this._injector);
+    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this._injector);
   }
 
   // Specifically for keyboard compat on the difficulty radios

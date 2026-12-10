@@ -2,14 +2,10 @@
 
 .setting-group {
   background-color: var(--ngxb-color-background-secondary);
-  border-radius: calc(#{v.$unit} / 4);
+  border-radius: v.$unit-quarter;
 
   &:not(:first-child) {
     margin-top: v.$unit;
-  }
-
-  h5 {
-    font-weight: normal;
   }
 
   ngxb-toggle {
@@ -18,8 +14,12 @@
     }
   }
 
-  .fa-skull {
-    // color: variables.$theme-icon-color-negative-on-secondary;
-    color: v.$color-punch-red;
+  #assisstive-disabled {
+    font-size: calc(v.$unit * .83);
+    font-weight: normal;
+
+    fa-icon {
+      color: var(--ngxb-color-negative);
+    }
   }
 }
