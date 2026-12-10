@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 @use '@austinkurtti/ngx-burst' as ngxb;
 @use 'variables' as v;
 
@@ -16,13 +18,15 @@
   }
 
   #sudoku-state {
-    // button:disabled {
-    //   opacity: 1;
-    // }
+    button:has(.solved-icon) {
+      background-color: var(--ngxb-color-background);
+      border-color: var(--ngxb-color-background);
+      color: var(--ngxb-color-positive);
+      cursor: default;
+    }
 
     .hardcore-icon {
-      // color: variables.$theme-icon-color-negative-on-primary;
-      color: v.$color-punch-red;
+      color: var(--ngxb-color-negative);
     }
   }
 
@@ -110,25 +114,22 @@
         }
 
         &:not(.active).extra-highlight {
-          background-color: var(--ngxb-color-primary-hover);
+          background-color: color.scale(v.$color-honey-bronze, $lightness: 65%);
         }
 
         .normal {
           font-weight: bold;
 
           &.revealed {
-            // color: variables.$theme-font-color-neutral-on-primary;
-            color: v.$color-baby-blue-ice;
+            color: color.scale(v.$color-baby-blue-ice, $lightness: -40%);
           }
 
           &.valid {
-            // color: variables.$theme-font-color-positive-on-primary;
-            color: v.$color-moss-green;
+            color: var(--ngxb-color-positive);
           }
 
           &.invalid {
-            // color: variables.$theme-font-color-negative-on-primary;
-            color: v.$color-punch-red;
+            color: var(--ngxb-color-negative);
           }
         }
 
@@ -147,7 +148,7 @@
         }
 
         .conflict-icon {
-          color: v.$color-punch-red;
+          color: var(--ngxb-color-negative);
           left: 0;
           position: absolute;
           top: 0;
