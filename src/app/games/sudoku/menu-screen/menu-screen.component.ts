@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, Injector, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
@@ -42,6 +42,7 @@ export class SudokuMenuScreenComponent {
   public MenuState = SudokuMenuState;
 
   private _dialogService = inject(NgxbDialogService);
+  private _injector = inject(Injector);
 
   public resume(): void {
     this.gameManager.gameInstance = this.gameManager.savedGame;
@@ -49,7 +50,7 @@ export class SudokuMenuScreenComponent {
   }
 
   public showSettingsDialog(): void {
-    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.medium, true);
+    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.medium, true, this._injector);
   }
 
   // Specifically for keyboard compat on the difficulty radios

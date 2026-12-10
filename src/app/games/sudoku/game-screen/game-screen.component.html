@@ -15,7 +15,7 @@
   </div>
 
   <div id="sudoku-state" class="flex-1 flex justify-center items-center gap-4">
-    @if (gameManager.gameSettings.showTimer) {
+    @if (gameManager.gameSettings.showTimer()) {
     <button
       ngxbButton
       [type]="ButtonType.subtle"
@@ -129,8 +129,8 @@
         tabindex="0"
         class="sudoku-cell"
         [id]="'cell-' + rowIndex + '-' + colIndex" [class.given]="cell.given" [class.active]="cell.active"
-        [class.extra-highlight]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.extraHighlights && (rowIndex === activeCellRow || colIndex === activeCellCol)"
-        [class.conflicted]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts && cell.numConflicts > 0"
+        [class.extra-highlight]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.extraHighlights() && (rowIndex === activeCellRow || colIndex === activeCellCol)"
+        [class.conflicted]="!this.gameManager.gameInstance!.hardcore && this.gameManager.gameSettings.showConflicts() && cell.numConflicts > 0"
         (click)="focusCell(rowIndex, colIndex)" (keydown)="cellKeydown(rowIndex, colIndex, $event)"
       >
         @if (cell.value) {

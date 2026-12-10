@@ -1,3 +1,4 @@
+import { signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 export enum SudokuScreenState {
@@ -44,16 +45,16 @@ export const sudokuValueCandidateMap = new Map<number, SudokuCandidate>([
 
 export class SudokuGameSettings {
   // General
-  public showTimer = true;
+  public showTimer = signal(true);
 
   // Assistive
-  public showConflicts = false;
-  public eraseCandidates = false;
-  public disableInputs = true;
-  public extraHighlights = false;
+  public showConflicts = signal(false);
+  public eraseCandidates = signal(false);
+  public disableInputs = signal(true);
+  public extraHighlights = signal(false);
 
   // Game Saves
-  public exitSave = true;
+  public exitSave = signal(true);
 }
 
 export class SudokuGameInstance {

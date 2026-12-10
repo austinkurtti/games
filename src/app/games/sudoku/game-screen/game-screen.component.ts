@@ -231,7 +231,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     // Save game if in progress
-    if (this.gameManager.gameSettings.exitSave && (this.board.state === SudokuGameState.paused || this.board.state === SudokuGameState.running)) {
+    if (this.gameManager.gameSettings.exitSave() && (this.board.state === SudokuGameState.paused || this.board.state === SudokuGameState.running)) {
       this.gameManager.saveGame(this.board.cells);
     }
     this.gameManager.gameInstance = null;
@@ -265,16 +265,16 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   }
 
   public showSettingsDialog(): void {
-    const oldDisableInputs = this.gameManager.gameSettings.disableInputs;
+    const oldDisableInputs = this.gameManager.gameSettings.disableInputs();
 
-    const componentRef = this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true);
+    const componentRef = this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this._injector);
     if (componentRef) {
       this.pauseTimer(false);
       this._spaceDisabled = true;
       componentRef.instance.closeCallback = () => {
         this.resumeTimer(false);
         this._spaceDisabled = false;
-        if (oldDisableInputs !== this.gameManager.gameSettings.disableInputs) {
+        if (oldDisableInputs !== this.gameManager.gameSettings.disableInputs()) {
           this._checkAllCellValueCounts();
         }
       };
@@ -604,7 +604,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
         this.board.checkSolved();
       }
 
-      if (this.gameManager.gameSettings.eraseCandidates && !this.gameManager.gameInstance!.hardcore) {
+      if (this.gameManager.gameSettings.eraseCandidates() && !this.gameManager.gameInstance!.hardcore) {
         this.board.clearCandidates(this.activeCellRow!, this.activeCellCol!, value);
       }
     }
@@ -645,7 +645,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
     const inputEl = (document.querySelectorAll('.sudoku-input')[value - 1] as HTMLElement);
     if (inputEl) {
-      if (valueCount >= 9 && this.gameManager.gameSettings.disableInputs) {
+      if (valueCount >= 9 && this.gameManager.gameSettings.disableInputs()) {
         this._renderer.setAttribute(inputEl, 'disabled', 'true');
       } else {
         this._renderer.removeAttribute(inputEl, 'disabled');

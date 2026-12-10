@@ -22,7 +22,6 @@ import { SudokuDifficulty, SudokuGameInstance, SudokuScreenState } from './sudok
 export class SudokuComponent implements OnInit {
   public gameManager = inject(SudokuManager);
 
-  // eslint-disable-next-line @typescript-eslint/naming-convention
   public ScreenState = SudokuScreenState;
 
   private _activatedRoute = inject(ActivatedRoute);

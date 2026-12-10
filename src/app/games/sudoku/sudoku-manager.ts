@@ -15,16 +15,16 @@ export class SudokuManager {
 
   public initialize(): void {
     // General
-    this.gameSettings.showTimer = LocalStorageService.getItem(`${this.localStoragePrefix}_showTimer`) ?? true;
+    this.gameSettings.showTimer.set(LocalStorageService.getItem(`${this.localStoragePrefix}_showTimer`) ?? true);
 
     // Assisstive
-    this.gameSettings.showConflicts = LocalStorageService.getItem(`${this.localStoragePrefix}_showConflicts`) ?? false;
-    this.gameSettings.eraseCandidates = LocalStorageService.getItem(`${this.localStoragePrefix}_eraseCandidates`) ?? false;
-    this.gameSettings.disableInputs = LocalStorageService.getItem(`${this.localStoragePrefix}_disableInputs`) ?? true;
-    this.gameSettings.extraHighlights = LocalStorageService.getItem(`${this.localStoragePrefix}_extraHighlights`) ?? false;
+    this.gameSettings.showConflicts.set(LocalStorageService.getItem(`${this.localStoragePrefix}_showConflicts`) ?? false);
+    this.gameSettings.eraseCandidates.set(LocalStorageService.getItem(`${this.localStoragePrefix}_eraseCandidates`) ?? false);
+    this.gameSettings.disableInputs.set(LocalStorageService.getItem(`${this.localStoragePrefix}_disableInputs`) ?? true);
+    this.gameSettings.extraHighlights.set(LocalStorageService.getItem(`${this.localStoragePrefix}_extraHighlights`) ?? false);
 
     // Game Saves
-    this.gameSettings.exitSave = LocalStorageService.getItem(`${this.localStoragePrefix}_exitSave`) ?? true;
+    this.gameSettings.exitSave.set(LocalStorageService.getItem(`${this.localStoragePrefix}_exitSave`) ?? true);
 
     const saveData = LocalStorageService.getItem(`${this.localStoragePrefix}_savedGame`);
     if (saveData) {

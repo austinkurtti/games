@@ -16,9 +16,6 @@ import { SudokuManager } from '../sudoku-manager';
     NgxbDialogHeaderDirective,
     NgxbToggleComponent,
     // ThemeComponent
-  ],
-  providers: [
-    SudokuManager
   ]
 })
 export class SettingsDialogComponent extends NgxbDialogDirective {
