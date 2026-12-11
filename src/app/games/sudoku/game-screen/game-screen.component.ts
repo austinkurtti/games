@@ -284,7 +284,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   public showSolvedDialog(): void {
     const componentRef = this._dialogService.show(SolvedDialogComponent, NgxbDialogSize.small, true, this._injector);
     if (componentRef) {
-      componentRef.setInput('playDifferentGame', this._navigateToGamesHome);
+      componentRef.setInput('exitSudoku', this._navigateToLibrary);
       componentRef.setInput('playAgain', this._playAgain);
     }
   }
@@ -461,8 +461,8 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   // #endregion
 
   // #region - Private methods
-  private _navigateToGamesHome = (): void => {
-    this._router.navigateByUrl('/games');
+  private _navigateToLibrary = (): void => {
+    this._router.navigateByUrl('');
   }
 
   private _playAgain = (): void => {
@@ -622,7 +622,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
         if (componentRef) {
           componentRef.setInput('correctValue', cellSolution);
           componentRef.setInput('incorrectValue', this._activeCell!.value);
-          componentRef.setInput('playDifferentGame', this._navigateToGamesHome);
+          componentRef.setInput('playDifferentGame', this._navigateToLibrary);
           componentRef.setInput('playAgain', this._playAgain);
         }
       }

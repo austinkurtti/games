@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, OnInit, inject, input } from '@angular/core';
-import { NgxbDialogActionsDirective, NgxbDialogBodyDirective, NgxbDialogCloserDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
+import { AfterViewInit, Component, inject, input } from '@angular/core';
+import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
+import { NgxbDialogCloserDirective, NgxbDialogDirective } from '@austinkurtti/ngx-burst/dialog';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { EffectsService } from '@services/effects.service';
-import { trimLeftChars } from '@utils/string.utils';
 import { SudokuDifficultyPipe } from '../sudoku-difficulty.pipe';
 import { SudokuManager } from '../sudoku-manager';
 
@@ -11,26 +12,21 @@ import { SudokuManager } from '../sudoku-manager';
   templateUrl: './solved-dialog.component.html',
   imports: [
     CommonModule,
-    NgxbDialogActionsDirective,
-    NgxbDialogBodyDirective,
+    FaIconComponent,
+    NgxbButtonDirective,
     NgxbDialogCloserDirective,
-    NgxbDialogHeaderDirective,
     SudokuDifficultyPipe
-  ],
+  ]
 })
-export class SolvedDialogComponent extends NgxbDialogDirective implements OnInit, AfterViewInit {
+export class SolvedDialogComponent extends NgxbDialogDirective implements AfterViewInit {
   public gameManager = inject(SudokuManager);
 
-  public playDifferentGame = input.required<() => void>();
+  public exitSudoku = input.required<() => void>();
   public playAgain = input.required<() => void>();
 
-  public timeDisplay = '';
+  public ButtonType = NgxbButtonType;
 
   private _effectsService = inject(EffectsService);
-
-  public ngOnInit(): void {
-    this.timeDisplay = trimLeftChars(this.gameManager.gameInstance!.time$.value, ['0', ':']);
-  }
 
   public override ngAfterViewInit(): void {
     super.ngAfterViewInit();
