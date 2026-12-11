@@ -110,7 +110,9 @@
         &.hint {
           border-radius: calc(#{v.$unit} / 4);
           outline: v.$unit-half solid var(--ngxb-color-primary);
-          z-index: 1;
+          outline-offset: 0;
+          // There's potentially a lot of elements between the hinted cell and active cell
+          z-index: calc(var(--ngxb-z-index-bump) * 10);
         }
 
         &:not(.active).extra-highlight {

@@ -57,6 +57,10 @@ export class SudokuBoard {
         cell.candidates = 0;
         cell.valid = null;
         cell.revealed = false;
+        cell.numConflicts = 0;
+      });
+      row.filter(cell => cell.given).forEach(cell => {
+        cell.numConflicts = 0;
       });
     });
     this._resetNumEmptyCells();
