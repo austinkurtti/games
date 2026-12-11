@@ -5,11 +5,11 @@ import { Router } from '@angular/router';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuItemDirective, NgxbMenuPosition } from '@austinkurtti/ngx-burst/menu';
+import { NgxbNotificationService, NgxbNotificationType } from '@austinkurtti/ngx-burst/notification';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { NgxbTooltipDirective, NgxbTooltipPosition } from '@austinkurtti/ngx-burst/tooltip';
 import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { Notification, NotificationService } from '@services/notification.service';
 import { toggleFlag } from '@utils/number.utils';
 import { BehaviorSubject, skip, Subject, Subscription, take, takeUntil, timer } from 'rxjs';
 import { FailedDialogComponent } from '../failed-dialog/failed-dialog.component';
@@ -67,7 +67,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
   // #region - Private variables
   private _dialogService = inject(NgxbDialogService);
   private _injector = inject(Injector);
-  private _notificationService = inject(NotificationService);
+  private _notificationService = inject(NgxbNotificationService);
   private _renderer = inject(Renderer2);
   private _router = inject(Router);
 
@@ -402,16 +402,10 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     if (window.isSecureContext) {
       this._copyLinkToClipboard()
         .then(() => {
-          const notification = new Notification({
-            message: 'Link copied to clipboard'
-          });
-          this._notificationService.success(notification);
+          this._notificationService.show('Link copied to clipboard', NgxbNotificationType.success);
         })
         .catch(() => {
-          const notification = new Notification({
-            message: 'Link could not be copied'
-          });
-          this._notificationService.error(notification);
+          this._notificationService.show('Unable to copy link to clipboard', NgxbNotificationType.error);
         });
     }
   }
@@ -751,7 +745,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   private _copyLinkToClipboard(): Promise<void> {
     const instance = this.gameManager.gameInstance!;
-    const link = `${document.location.origin}/games/sudoku?d=${instance.difficulty}&h=${instance.hardcore ? 'true' : 'false'}&s=${instance.seed}`;
+    const link = `${document.location.origin}/sudoku?d=${instance.difficulty}&h=${instance.hardcore ? 'true' : 'false'}&s=${instance.seed}`;
     return navigator.clipboard.writeText(link);
   }
 
