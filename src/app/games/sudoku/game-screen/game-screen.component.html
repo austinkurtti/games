@@ -161,8 +161,7 @@
     </div>
 
     @if (board.state() === GameState.paused) {
-    <!-- TODO - clean this up -->
-    <div id="sudoku-pause-overlay" class="flex h-full w-full items-center justify-center absolute inset-0">
+    <div id="sudoku-pause-overlay" class="absolute flex items-center justify-center">
       <div class="p-4">
         <span>Game paused</span>
       </div>

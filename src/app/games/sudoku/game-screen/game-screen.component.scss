@@ -157,8 +157,13 @@
     }
 
     #sudoku-pause-overlay {
+      aspect-ratio: 1/1;
       backdrop-filter: blur(calc(#{v.$unit} / 2));
       background-color: rgba($color: v.$color-gray-500, $alpha: .5);
+      height: min(100cqw, 100cqh);
+      width: min(100cqw, 100cqh);
+      // Lift overlay over all board elements
+      z-index: 1;
 
       > div {
         background-color: var(--ngxb-color-primary);
