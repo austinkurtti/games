@@ -112,7 +112,7 @@
           outline: v.$unit-half solid var(--ngxb-color-primary);
           outline-offset: 0;
           // There's potentially a lot of elements between the hinted cell and active cell
-          z-index: calc(var(--ngxb-z-index-bump) * 10);
+          z-index: calc(var(--ngxb-z-index-bump) * 2);
         }
 
         &:not(.active).extra-highlight {
@@ -165,7 +165,7 @@
       height: min(100cqw, 100cqh);
       width: min(100cqw, 100cqh);
       // Lift overlay over all board elements
-      z-index: 1;
+      z-index: calc(var(--ngxb-z-index-bump) * 10);
 
       > div {
         background-color: var(--ngxb-color-primary);
