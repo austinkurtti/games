@@ -622,7 +622,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
         if (componentRef) {
           componentRef.setInput('correctValue', cellSolution);
           componentRef.setInput('incorrectValue', this._activeCell!.value);
-          componentRef.setInput('playDifferentGame', this._navigateToLibrary);
+          componentRef.setInput('exitSudoku', this._navigateToLibrary);
           componentRef.setInput('playAgain', this._playAgain);
         }
       }

@@ -1,15 +1,16 @@
-<h3 class="dialog-header text-center">Whoops...</h3>
-
-<div class="dialog-body row g-0 text-center">
-  <div>That <b id="incorrect">{{ incorrectValue() }}</b> was supposed to be a <b id="correct">{{ correctValue() }}</b>.</div>
-  <div class="mt-3">Better luck next time!</div>
+<div class="flex flex-col items-center gap-12 pbs-12 pbe-6 px-4">
+  <fa-icon size="6x" class="color-negative" [icon]="['fas', 'circle-xmark']"></fa-icon>
+  <h3 class="justify-center">Whoops...</h3>
+  <p class="text-center">
+    <span>That <b class="color-negative">{{incorrectValue()}}</b> was supposed to be {{correctValue() === 8 ? 'an' : 'a'}} <b class="color-positive">{{correctValue()}}</b>.</span>
+    <br>
+    <span>Better luck next time!</span>
+  </p>
 </div>
 
-<div class="dialog-actions row g-0 justify-content-evenly">
-  <div class="col-12 col-lg-auto d-flex justify-content-center mb-3 mb-lg-0">
-    <button (click)="playDifferentGame()()">Play different game</button>
-  </div>
-  <div class="col-12 col-lg-auto d-flex justify-content-center">
-    <button (click)="playAgain()()">Play another Sudoku</button>
+<div class="flex justify-center pbs-6 pbe-12 px-4">
+  <div class="w-1/2 md:w-1/3 flex flex-col gap-4">
+    <button ngxbDialogCloser ngxbButton [type]="ButtonType.primary" (click)="playAgain()()">Play again</button>
+    <button ngxbDialogCloser ngxbButton (click)="exitSudoku()()">Exit Sudoku</button>
   </div>
 </div>
