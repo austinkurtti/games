@@ -6,11 +6,11 @@
 #building {
   background-color: var(--ngxb-color-background-secondary);
   top: 0;
-  z-index: 100; // TODO - re-variable-ize this
+  z-index: var(--ngxb-dialog-z-index); // Use dialog's z-index for now
 }
 
 #sudoku-header {
-  border-bottom: 1px solid var(--ngxb-color-on-background);
+  border-bottom: 1px solid var(--ngxb-color-font-primary);
 
   button {
     height: auto;
@@ -32,7 +32,7 @@
 
   #sudoku-actions {
     #game-data {
-      border-top: 1px solid var(--ngxb-color-on-background);
+      border-top: 1px solid var(--ngxb-color-font-primary);
       font-size: ngxb.$font-size * .75;
     }
   }

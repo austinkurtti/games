@@ -1,6 +1,6 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideNgxBurst } from '@austinkurtti/ngx-burst/core';
+import { provideNgxBurst } from '@austinkurtti/ngx-burst';
 
 import { routes } from './app.routes';
 

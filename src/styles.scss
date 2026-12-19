@@ -27,6 +27,7 @@
   )
 ));
 @include ngxb.reset();
+@include ngxb.styles();
 
 body {
   font-family: JetBrains Mono, monospace, system-ui, sans-serif;
