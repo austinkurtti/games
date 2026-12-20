@@ -5,52 +5,52 @@ import { SudokuCell, SudokuGameInstance, SudokuGameState, sudokuValueCandidateMa
 
 // TODO - make this an injectable and implement WorkerService
 export class SudokuBoard {
-  public state = signal(SudokuGameState.paused);
-  public cells: Array<Array<SudokuCell>> = [];
+  private worker: Worker | null = null;
+  private numEmptyCellsState = 0;
+  private units: { r: number, c: number }[][] = [];
+  private solution: SudokuCell[][] = [];
 
-  public solved$ = new BehaviorSubject<boolean>(false);
+  readonly state = signal(SudokuGameState.paused);
 
-  private _worker: Worker | null = null;
-  private _numEmptyCells = 0;
-  private _units: Array<Array<{ r: number, c: number }>> = [];
-  private _solution: Array<Array<SudokuCell>> = [];
+  cells: SudokuCell[][] = [];
+  solved$ = new BehaviorSubject<boolean>(false);
 
-  public get numEmptyCells(): number {
-    return this._numEmptyCells;
+  get numEmptyCells(): number {
+    return this.numEmptyCellsState;
   }
-  public set numEmptyCells(value: number) {
-    this._numEmptyCells = value;
+  set numEmptyCells(value: number) {
+    this.numEmptyCellsState = value;
     this.checkSolved();
   }
 
   constructor() {
-    this._initUnits();
+    this.initUnits();
   }
 
-  public cleanup(): void {
-    this._worker?.terminate();
+  cleanup(): void {
+    this.worker?.terminate();
   }
 
-  public build(gameInstance: SudokuGameInstance): Promise<void> {
+  build(gameInstance: SudokuGameInstance): Promise<void> {
     this.cleanup();
     this.solved$.next(false);
     return new Promise<void>(resolve => {
       if (window.isSecureContext && typeof Worker !== 'undefined') {
-        this._worker = new Worker(new URL('./sudoku.worker.ts', import.meta.url), { type: 'module' });
-        this._worker.onmessage = ({ data }) => {
-          this._solution = data.solution;
+        this.worker = new Worker(new URL('./sudoku.worker.ts', import.meta.url), { type: 'module' });
+        this.worker.onmessage = ({ data }) => {
+          this.solution = data.solution;
           this.cells = gameInstance.cells.length ? gameInstance.cells : data.cells;
-          this._resetNumEmptyCells();
+          this.resetNumEmptyCells();
           resolve();
         };
-        this._worker.postMessage({ difficulty: gameInstance.difficulty, seed: gameInstance.seed });
+        this.worker.postMessage({ difficulty: gameInstance.difficulty, seed: gameInstance.seed });
       } else {
         // TODO - web workers unavailable, do something
       }
     });
   }
 
-  public reset(): void {
+  reset(): void {
     this.cells.forEach(row => {
       row.filter(cell => !cell.given).forEach(cell => {
         cell.value = null;
@@ -63,34 +63,34 @@ export class SudokuBoard {
         cell.numConflicts = 0;
       });
     });
-    this._resetNumEmptyCells();
+    this.resetNumEmptyCells();
   }
 
-  public checkSolved(): void {
-    if (this._numEmptyCells === 0 && this.validateAll()) {
+  checkSolved(): void {
+    if (this.numEmptyCellsState === 0 && this.validateAll()) {
       this.solved$.next(true);
     }
   }
 
-  public getCellSolution(rIndex: number, cIndex: number): number {
-    return this._solution[rIndex][cIndex].value!;
+  getCellSolution(rIndex: number, cIndex: number): number {
+    return this.solution[rIndex][cIndex].value!;
   }
 
-  public validateCell(rIndex: number, cIndex: number, showValidation = false): boolean {
+  validateCell(rIndex: number, cIndex: number, showValidation = false): boolean {
     const cell = this.cells[rIndex][cIndex];
-    const valid = cell.value === this._solution[rIndex][cIndex].value;
+    const valid = cell.value === this.solution[rIndex][cIndex].value;
     if (showValidation) {
       cell.valid = valid;
     }
     return valid;
   }
 
-  public validateAll(showValidation = false): boolean {
+  validateAll(showValidation = false): boolean {
     let allValid = true;
     this.cells.forEach((row, rIndex) => {
       row.forEach((cell, cIndex) => {
         if (!cell.given && !cell.revealed && cell.value !== null) {
-          const valid = cell.value === this._solution[rIndex][cIndex].value;
+          const valid = cell.value === this.solution[rIndex][cIndex].value;
           if (showValidation) {
             cell.valid = valid;
           }
@@ -101,32 +101,32 @@ export class SudokuBoard {
     return allValid;
   }
 
-  public revealCell(rIndex: number, cIndex: number): void {
+  revealCell(rIndex: number, cIndex: number): void {
     const cell = this.cells[rIndex][cIndex];
     if (cell.value === null) {
-      this._numEmptyCells--;
+      this.numEmptyCellsState--;
     }
-    cell.value = this._solution[rIndex][cIndex].value;
+    cell.value = this.solution[rIndex][cIndex].value;
     cell.candidates = 0;
     cell.valid = null;
     cell.revealed = true;
   }
 
-  public revealAll(): void {
+  revealAll(): void {
     this.cells.forEach((row, rIndex) => {
       row.forEach((cell, cIndex) => {
         if (!cell.given) {
-          cell.value = this._solution[rIndex][cIndex].value;
+          cell.value = this.solution[rIndex][cIndex].value;
           cell.candidates = 0;
           cell.valid = null;
           cell.revealed = true;
         }
       });
     });
-    this._numEmptyCells = 0;
+    this.numEmptyCellsState = 0;
   }
 
-  public clearCandidates(rIndex: number, cIndex: number, value: number) {
+  clearCandidates(rIndex: number, cIndex: number, value: number) {
     const candidate = sudokuValueCandidateMap.get(value);
     this.cells[rIndex].forEach(cell => cell.candidates = cell.candidates & ~candidate!);
     this.cells.forEach(row => row[cIndex].candidates = row[cIndex].candidates & ~candidate!);
@@ -134,7 +134,7 @@ export class SudokuBoard {
   }
 
   // *This could be improved by using Naked Pairs/Triples/etc and Hidden Pairs/Triples/etc to reduce candidates
-  public findHintCell(): { row: number, col: number } | null {
+  findHintCell(): { row: number, col: number } | null {
     // First, hint about any wrong entries
     // It would be unfair to lead the player on with a false hint if the candidate map is wrong
     for (let rIndex = 0; rIndex < this.cells.length; rIndex++) {
@@ -147,14 +147,14 @@ export class SudokuBoard {
     }
 
     // Get updated candidate map
-    const candidateMap = Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, (_, c) => this._getCandidates(r, c)));
+    const candidateMap = Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, (_, c) => this.getCandidates(r, c)));
 
     // Find Hidden Singles
-    for (const unit of this._units) {
+    for (const unit of this.units) {
       for (let candidate = 1; candidate <= 9; candidate++) {
         let count = 0;
         let lastCell: { row: number, col: number } | null = null;
-        for (let u of unit) {
+        for (const u of unit) {
           if (candidateMap[u.r][u.c].includes(candidate)) {
             count++;
             lastCell = { row: u.r, col: u.c };
@@ -182,16 +182,16 @@ export class SudokuBoard {
     return bestCell ? { row: bestCell.row, col: bestCell.col } : null;
   }
 
-  private _resetNumEmptyCells(): void {
-    this._numEmptyCells = 0;
-    this.cells.forEach(row => row.forEach(cell => this._numEmptyCells += (cell.value === null ? 1 : 0)));
+  private resetNumEmptyCells(): void {
+    this.numEmptyCellsState = 0;
+    this.cells.forEach(row => row.forEach(cell => this.numEmptyCellsState += (cell.value === null ? 1 : 0)));
   }
 
-  private _initUnits(): void {
+  private initUnits(): void {
     // Rows
-    this._units = this._units.concat(Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, (_, c) => ({ r, c }))));
+    this.units = this.units.concat(Array.from({ length: 9 }, (_, r) => Array.from({ length: 9 }, (_, c) => ({ r, c }))));
     // Columns
-    this._units = this._units.concat(Array.from({ length: 9 }, (_, c) => Array.from({ length: 9 }, (_, r) => ({ r, c }))));
+    this.units = this.units.concat(Array.from({ length: 9 }, (_, c) => Array.from({ length: 9 }, (_, r) => ({ r, c }))));
     // Squares
     for (let br = 0; br < 3; br++) {
       for (let bc = 0; bc < 3; bc++) {
@@ -201,12 +201,12 @@ export class SudokuBoard {
             square.push({ r, c });
           }
         }
-        this._units.push(square);
+        this.units.push(square);
       }
     }
   }
 
-  private _getCandidates = (rIndex: number, cIndex: number): number[] => {
+  private readonly getCandidates = (rIndex: number, cIndex: number): number[] => {
     // Don't find candidates for occupied cells
     if (this.cells[rIndex][cIndex].value !== null || this.cells[rIndex][cIndex].given) {
       return [];

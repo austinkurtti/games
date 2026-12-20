@@ -6,7 +6,7 @@ import { SudokuDifficulty } from './sudoku.models';
   name: 'sudokuDifficulty'
 })
 export class SudokuDifficultyPipe implements PipeTransform {
-  public transform(difficulty: SudokuDifficulty) {
+  transform(difficulty: SudokuDifficulty) {
     return difficulty === SudokuDifficulty.easy
       ? 'Easy'
       : difficulty === SudokuDifficulty.medium

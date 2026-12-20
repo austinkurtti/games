@@ -1,38 +1,41 @@
-import { Injectable, signal } from '@angular/core';
-import { LocalStorageService } from '@services/local-storage.service';
+import { inject, Injectable, signal } from '@angular/core';
+import { NgxbLocalStorageService } from '@austinkurtti/ngx-burst';
 import { SudokuMenuState } from './menu-screen/menu-screen.models';
 import { SudokuCell, SudokuGameInstance, SudokuGameSettings, SudokuScreenState } from './sudoku.models';
 
 @Injectable()
 export class SudokuManager {
-  public readonly localStoragePrefix = 'sudoku';
+  private readonly localStorageService = inject(NgxbLocalStorageService);
 
-  public screen = signal(SudokuScreenState.menu);
-  public menu = signal(SudokuMenuState.main);
-  public gameSettings = new SudokuGameSettings();
-  public gameInstance: SudokuGameInstance | null = null;
-  public savedGame: SudokuGameInstance | null = null;
+  readonly screen = signal(SudokuScreenState.menu);
+  readonly menu = signal(SudokuMenuState.main);
 
-  public initialize(): void {
+  readonly localStoragePrefix = 'sudoku';
+
+  gameSettings = new SudokuGameSettings();
+  gameInstance: SudokuGameInstance | null = null;
+  savedGame: SudokuGameInstance | null = null;
+
+  initialize(): void {
     // General
-    this.gameSettings.showTimer.set(LocalStorageService.getItem(`${this.localStoragePrefix}_showTimer`) ?? true);
+    this.gameSettings.showTimer.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_showTimer`) ?? true);
 
     // Assisstive
-    this.gameSettings.showConflicts.set(LocalStorageService.getItem(`${this.localStoragePrefix}_showConflicts`) ?? false);
-    this.gameSettings.eraseCandidates.set(LocalStorageService.getItem(`${this.localStoragePrefix}_eraseCandidates`) ?? false);
-    this.gameSettings.disableInputs.set(LocalStorageService.getItem(`${this.localStoragePrefix}_disableInputs`) ?? true);
-    this.gameSettings.extraHighlights.set(LocalStorageService.getItem(`${this.localStoragePrefix}_extraHighlights`) ?? false);
+    this.gameSettings.showConflicts.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_showConflicts`) ?? false);
+    this.gameSettings.eraseCandidates.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_eraseCandidates`) ?? false);
+    this.gameSettings.disableInputs.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_disableInputs`) ?? true);
+    this.gameSettings.extraHighlights.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_extraHighlights`) ?? false);
 
     // Game Saves
-    this.gameSettings.exitSave.set(LocalStorageService.getItem(`${this.localStoragePrefix}_exitSave`) ?? true);
+    this.gameSettings.exitSave.set(this.localStorageService.getBoolean(`${this.localStoragePrefix}_exitSave`) ?? true);
 
-    const saveData = LocalStorageService.getItem(`${this.localStoragePrefix}_savedGame`);
+    const saveData = this.localStorageService.getString(`${this.localStoragePrefix}_savedGame`);
     if (saveData) {
-      this._syncSavedGame(JSON.parse(saveData));
+      this.syncSavedGame(JSON.parse(saveData));
     }
   }
 
-  public saveGame(cells: Array<Array<SudokuCell>>): void {
+  saveGame(cells: SudokuCell[][]): void {
     if (this.gameInstance === null)
       return;
 
@@ -43,16 +46,18 @@ export class SudokuManager {
       seed: this.gameInstance.seed,
       time$: this.gameInstance.time$.value
     };
-    LocalStorageService.setItem(`${this.localStoragePrefix}_savedGame`, JSON.stringify(saveData));
-    this._syncSavedGame(saveData);
+    this.localStorageService.setItem(`${this.localStoragePrefix}_savedGame`, JSON.stringify(saveData));
+    this.syncSavedGame(saveData);
   }
 
-  public deleteSave(): void {
-    LocalStorageService.removeItem(`${this.localStoragePrefix}_savedGame`);
+  deleteSave(): void {
+    this.localStorageService.removeItem(`${this.localStoragePrefix}_savedGame`);
     this.savedGame = null;
   }
 
-  private _syncSavedGame(saveData: any): void {
+  // TODO - create SaveGame interface and remove this eslint disabler
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private syncSavedGame(saveData: any): void {
     this.savedGame = new SudokuGameInstance(saveData);
     this.savedGame.isSaved = true;
   }

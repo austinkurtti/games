@@ -14,10 +14,10 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   ]
 })
 export class FailedDialogComponent extends NgxbDialogDirective {
-  public correctValue = input.required<number>();
-  public incorrectValue = input.required<number>();
-  public exitSudoku = input.required<() => void>();
-  public playAgain = input.required<() => void>();
+  readonly correctValue = input.required<number>();
+  readonly incorrectValue = input.required<number>();
+  readonly exitSudoku = input.required<() => void>();
+  readonly playAgain = input.required<() => void>();
 
-  public ButtonType = NgxbButtonType;
+  ButtonType = NgxbButtonType;
 }

@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { NgxbLocalStorageService } from '@austinkurtti/ngx-burst';
 import { NgxbDialogBodyDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { LocalStorageService } from '@services/local-storage.service';
 import { SudokuManager } from '../sudoku-manager';
 
 @Component({
@@ -19,9 +19,11 @@ import { SudokuManager } from '../sudoku-manager';
   ]
 })
 export class SettingsDialogComponent extends NgxbDialogDirective {
-  public gameManager = inject(SudokuManager);
+  private readonly localStorageService = inject(NgxbLocalStorageService);
 
-  public toggleChange(setting: string, value: boolean): void {
-    LocalStorageService.setItem(`${this.gameManager.localStoragePrefix}_${setting}`, value);
+  gameManager = inject(SudokuManager);
+
+  toggleChange(setting: string, value: boolean): void {
+    this.localStorageService.setItem(`${this.gameManager.localStoragePrefix}_${setting}`, value);
   }
 }

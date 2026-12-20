@@ -30,39 +30,39 @@ import { SudokuMenuState } from './menu-screen.models';
 ]
 })
 export class SudokuMenuScreenComponent {
-  public gameManager = inject(SudokuManager);
-  public gamesService = inject(GamesService);
+  private readonly dialogService = inject(NgxbDialogService);
+  private readonly injector = inject(Injector);
 
-  public difficulty = signal(SudokuDifficulty.easy);
-  public hardcore = signal(false);
-  public seed = signal('');
+  readonly difficulty = signal(SudokuDifficulty.easy);
+  readonly hardcore = signal(false);
+  readonly seed = signal('');
 
-  public ButtonType = NgxbButtonType;
-  public Difficulty = SudokuDifficulty;
-  public MenuState = SudokuMenuState;
+  gameManager = inject(SudokuManager);
+  gamesService = inject(GamesService);
 
-  private _dialogService = inject(NgxbDialogService);
-  private _injector = inject(Injector);
+  ButtonType = NgxbButtonType;
+  Difficulty = SudokuDifficulty;
+  MenuState = SudokuMenuState;
 
-  public resume(): void {
+  resume(): void {
     this.gameManager.gameInstance = this.gameManager.savedGame;
     this.gameManager.screen.set(SudokuScreenState.game);
   }
 
-  public showSettingsDialog(): void {
-    this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this._injector);
+  showSettingsDialog(): void {
+    this.dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this.injector);
   }
 
   // Specifically for keyboard compat on the difficulty radios
-  public setDifficulty(difficulty: SudokuDifficulty) {
+  setDifficulty(difficulty: SudokuDifficulty) {
     this.difficulty.set(difficulty);
   }
 
-  public randomizeSeed(): void {
+  randomizeSeed(): void {
     this.seed.set(Math.random().toString().slice(2).slice(0, 16));
   }
 
-  public startNew(): void {
+  startNew(): void {
     if (!this.seed()) {
       this.randomizeSeed();
     }
@@ -76,12 +76,12 @@ export class SudokuMenuScreenComponent {
     this.gameManager.screen.set(SudokuScreenState.game);
   }
 
-  public cancel(): void {
-    this._resetValues();
+  cancel(): void {
+    this.resetValues();
     this.gameManager.menu.set(SudokuMenuState.main);
   }
 
-  private _resetValues(): void {
+  private resetValues(): void {
     this.difficulty.set(SudokuDifficulty.easy);
     this.hardcore.set(false);
     this.seed.set('');

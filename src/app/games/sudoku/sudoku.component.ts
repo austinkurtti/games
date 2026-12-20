@@ -20,19 +20,19 @@ import { SudokuDifficulty, SudokuGameInstance, SudokuScreenState } from './sudok
   ]
 })
 export class SudokuComponent implements OnInit {
-  public gameManager = inject(SudokuManager);
+  private readonly activatedRoute = inject(ActivatedRoute);
 
-  public ScreenState = SudokuScreenState;
+  readonly gameManager = inject(SudokuManager);
 
-  private _activatedRoute = inject(ActivatedRoute);
+  ScreenState = SudokuScreenState;
 
-  public ngOnInit(): void {
+  ngOnInit(): void {
     this.gameManager.initialize();
 
     // Check for a valid linked game
-    const difficulty = +this._activatedRoute.snapshot.queryParams['d'];
-    const hardcore = this._activatedRoute.snapshot.queryParams['h'];
-    const seed = this._activatedRoute.snapshot.queryParams['s'];
+    const difficulty = +this.activatedRoute.snapshot.queryParams['d'];
+    const hardcore = this.activatedRoute.snapshot.queryParams['h'];
+    const seed = this.activatedRoute.snapshot.queryParams['s'];
     if (Object.values(SudokuDifficulty).includes(difficulty) && (hardcore === 'true' || hardcore === 'false') && seed) {
       const linkedGame = new SudokuGameInstance({
         difficulty: difficulty as SudokuDifficulty,

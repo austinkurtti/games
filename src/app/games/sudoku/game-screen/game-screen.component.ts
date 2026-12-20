@@ -45,61 +45,60 @@ import { SudokuCandidate, SudokuCell, SudokuGameState, SudokuScreenState } from 
   ]
 })
 export class SudokuGameScreenComponent implements OnInit, OnDestroy {
-  // #region - Public variables
-  public gameManager = inject(SudokuManager);
-
-  public possibleValues = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  public board = new SudokuBoard();
-  public shifting = false;
-  public editCandidates = false;
-  public activeCellRow: number | null = null;
-  public activeCellCol: number | null = null;
-
-  public GameState = SudokuGameState;
-  public SudokuCandidate = SudokuCandidate;
-  public ButtonType = NgxbButtonType;
-  public MenuPosition = NgxbMenuPosition;
-  public TooltipPosition = NgxbTooltipPosition;
-
-  public building$ = new BehaviorSubject<boolean>(false);
-  // #endregion
-
   // #region - Private variables
-  private _dialogService = inject(NgxbDialogService);
-  private _injector = inject(Injector);
-  private _notificationService = inject(NgxbNotificationService);
-  private _renderer = inject(Renderer2);
-  private _router = inject(Router);
+  private readonly dialogService = inject(NgxbDialogService);
+  private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NgxbNotificationService);
+  private readonly renderer = inject(Renderer2);
+  private readonly router = inject(Router);
+  private readonly destroyed$ = new Subject<void>();
 
-  private _timerIntervalId: number | undefined;
-  private _startTime = 0;
-  private _pauseTime = 0;
-  private _pauseSum = 0;
-  private _manualPauseActive = false;
-  private _spaceDisabled = false;
-  private _autoPauseDebounce: Subscription | null = null;
+  private timerIntervalId: number | undefined;
+  private startTime = 0;
+  private pauseTime = 0;
+  private pauseSum = 0;
+  private manualPauseActive = false;
+  private spaceDisabled = false;
+  private autoPauseDebounce: Subscription | null = null;
 
-  private _destroyed$ = new Subject<void>();
-
-  private get _activeCell(): SudokuCell | null {
+  private get activeCell(): SudokuCell | null {
     return this.activeCellRow !== null && this.activeCellCol !== null
       ? this.board.cells[this.activeCellRow][this.activeCellCol]
       : null;
   }
 
-  private get _canSetCellValue(): boolean {
-    return !this._activeCell?.given && !this._activeCell?.revealed && this.board.state() === SudokuGameState.running;
+  private get canSetCellValue(): boolean {
+    return !this.activeCell?.given && !this.activeCell?.revealed && this.board.state() === SudokuGameState.running;
   }
 
-  private get _setCandidates(): boolean {
+  private get setCandidates(): boolean {
     return this.shifting || this.editCandidates;
   }
   // #endregion
 
+  // #region - Public variables
+  gameManager = inject(SudokuManager);
+
+  possibleValues = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  board = new SudokuBoard();
+  shifting = false;
+  editCandidates = false;
+  activeCellRow: number | null = null;
+  activeCellCol: number | null = null;
+
+  GameState = SudokuGameState;
+  SudokuCandidate = SudokuCandidate;
+  ButtonType = NgxbButtonType;
+  MenuPosition = NgxbMenuPosition;
+  TooltipPosition = NgxbTooltipPosition;
+
+  building$ = new BehaviorSubject<boolean>(false);
+  // #endregion
+
   // #region - HostListeners
   @HostListener('window:keydown.space', ['$event'])
-  public windowSpace(event: Event) {
-    if (!this._spaceDisabled) {
+  windowSpace(event: Event) {
+    if (!this.spaceDisabled) {
       if (this.board.state() === SudokuGameState.paused) {
         this.resumeTimer(true);
       } else if (this.board.state() === SudokuGameState.running) {
@@ -112,69 +111,69 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
 
   @HostListener('window:keydown.arrowup')
   @HostListener('window:keydown.shift.arrowup')
-  public windowArrowUp() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running) {
-      this._arrowFocusNextCell(this.activeCellRow! - 1, this.activeCellCol!);
+  windowArrowUp() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running) {
+      this.arrowFocusNextCell(this.activeCellRow! - 1, this.activeCellCol!);
     }
   }
 
   @HostListener('window:keydown.arrowdown')
   @HostListener('window:keydown.shift.arrowdown')
-  public windowArrowDown() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running) {
-      this._arrowFocusNextCell(this.activeCellRow! + 1, this.activeCellCol!);
+  windowArrowDown() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running) {
+      this.arrowFocusNextCell(this.activeCellRow! + 1, this.activeCellCol!);
     }
   }
 
   @HostListener('window:keydown.arrowleft')
   @HostListener('window:keydown.shift.arrowleft')
-  public windowArrowLeft() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running) {
-      this._arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! - 1);
+  windowArrowLeft() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running) {
+      this.arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! - 1);
     }
   }
 
   @HostListener('window:keydown.arrowright')
   @HostListener('window:keydown.shift.arrowright')
-  public windowArrowRight() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running) {
-      this._arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! + 1);
+  windowArrowRight() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running) {
+      this.arrowFocusNextCell(this.activeCellRow!, this.activeCellCol! + 1);
     }
   }
 
   @HostListener('window:keydown.alt.h')
-  public windowAltH() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+  windowAltH() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.hint();
     }
   }
 
   @HostListener('window:keydown.alt.c')
-  public windowAltC() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+  windowAltC() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.checkCell();
     }
   }
 
   @HostListener('window:keydown.alt.r')
-  public windowAltR() {
-    if (this._activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
+  windowAltR() {
+    if (this.activeCell && this.board.state() === SudokuGameState.running && !this.gameManager.gameInstance?.hardcore) {
       this.revealCell();
     }
   }
 
   @HostListener('window:keydown.alt.s')
-  public windowAltS() {
+  windowAltS() {
     this.share();
   }
   // #endregion
 
   // #region - Public methods
-  public ngOnInit(): void {
+  ngOnInit(): void {
     this.building$
       .pipe(
         skip(1),
-        takeUntil(this._destroyed$)
+        takeUntil(this.destroyed$)
       )
       .subscribe(building => {
         if (building) {
@@ -193,18 +192,18 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
                 break;
               }
             }
-          } else if (this._activeCell) {
+          } else if (this.activeCell) {
             this.activeCellRow = this.activeCellCol = 0;
-            this._activeCell.active = true;
+            this.activeCell.active = true;
           }
 
           // Immediately check for inputs that need to be disabled
-          this._checkAllCellValueCounts();
+          this.checkAllCellValueCounts();
 
           // Attach event listeners
-          window.addEventListener('keydown', this._windowKeydown);
-          window.addEventListener('keyup', this._windowKeyup);
-          document.addEventListener('visibilitychange', this._documentVisibilitychange);
+          window.addEventListener('keydown', this.windowKeydown);
+          window.addEventListener('keyup', this.windowKeyup);
+          document.addEventListener('visibilitychange', this.documentVisibilitychange);
 
           // Initialize timer
           this.startTimer(this.gameManager.gameInstance?.isSaved);
@@ -212,7 +211,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
       });
 
     this.board.solved$
-      .pipe(takeUntil(this._destroyed$))
+      .pipe(takeUntil(this.destroyed$))
       .subscribe(solved => {
         if (solved) {
           this.pauseTimer(false, SudokuGameState.solved);
@@ -229,7 +228,7 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     });
   }
 
-  public ngOnDestroy(): void {
+  ngOnDestroy(): void {
     // Save game if in progress
     if (this.gameManager.gameSettings.exitSave() && (this.board.state() === SudokuGameState.paused || this.board.state() === SudokuGameState.running)) {
       this.gameManager.saveGame(this.board.cells);
@@ -237,101 +236,101 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     this.gameManager.gameInstance = null;
 
     // Cleanup
-    this._dialogService.close();
+    this.dialogService.close();
     this.board.cleanup();
-    this._clearTimerInterval();
-    this._clearAutoPauseDebounce();
-    window.removeEventListener('keydown', this._windowKeydown);
-    window.removeEventListener('keyup', this._windowKeyup);
-    document.removeEventListener('visibilitychange', this._documentVisibilitychange);
-    this._destroyed$.next();
+    this.clearTimerInterval();
+    this.clearAutoPauseDebounce();
+    window.removeEventListener('keydown', this.windowKeydown);
+    window.removeEventListener('keyup', this.windowKeyup);
+    document.removeEventListener('visibilitychange', this.documentVisibilitychange);
+    this.destroyed$.next();
   }
 
-  public back(): void {
+  back(): void {
     this.gameManager.screen.set(SudokuScreenState.menu);
     this.gameManager.menu.set(SudokuMenuState.main);
   }
 
-  public showHelpDialog(): void {
-    const componentRef = this._dialogService.show(HelpDialogComponent, NgxbDialogSize.small);
+  showHelpDialog(): void {
+    const componentRef = this.dialogService.show(HelpDialogComponent, NgxbDialogSize.small);
     if (componentRef) {
       this.pauseTimer(false);
-      this._spaceDisabled = true;
+      this.spaceDisabled = true;
       componentRef.instance.closeCallback = () => {
         this.resumeTimer(false);
-        this._spaceDisabled = false;
+        this.spaceDisabled = false;
       };
     }
   }
 
-  public showSettingsDialog(): void {
+  showSettingsDialog(): void {
     const oldDisableInputs = this.gameManager.gameSettings.disableInputs();
 
-    const componentRef = this._dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this._injector);
+    const componentRef = this.dialogService.show(SettingsDialogComponent, NgxbDialogSize.small, true, this.injector);
     if (componentRef) {
       this.pauseTimer(false);
-      this._spaceDisabled = true;
+      this.spaceDisabled = true;
       componentRef.instance.closeCallback = () => {
         this.resumeTimer(false);
-        this._spaceDisabled = false;
+        this.spaceDisabled = false;
         if (oldDisableInputs !== this.gameManager.gameSettings.disableInputs()) {
-          this._checkAllCellValueCounts();
+          this.checkAllCellValueCounts();
         }
       };
     }
   }
 
-  public showSolvedDialog(): void {
-    const componentRef = this._dialogService.show(SolvedDialogComponent, NgxbDialogSize.small, true, this._injector);
+  showSolvedDialog(): void {
+    const componentRef = this.dialogService.show(SolvedDialogComponent, NgxbDialogSize.small, true, this.injector);
     if (componentRef) {
-      componentRef.setInput('exitSudoku', this._navigateToLibrary);
-      componentRef.setInput('playAgain', this._playAgain);
+      componentRef.setInput('exitSudoku', this.navigateToLibrary);
+      componentRef.setInput('playAgain', this.playAgain);
     }
   }
 
-  public resetTimer = (): void => {
-    this._pauseSum = 0;
+  resetTimer = (): void => {
+    this.pauseSum = 0;
     this.board.state.set(SudokuGameState.paused);
     this.gameManager.gameInstance!.time$.next('00:00:00');
-    this._clearTimerInterval();
+    this.clearTimerInterval();
   };
 
-  public startTimer = (resumeTimeFromSave = false): void => {
+  startTimer = (resumeTimeFromSave = false): void => {
     this.board.state.set(SudokuGameState.running);
     if (resumeTimeFromSave) {
       const hms = this.gameManager.gameInstance!.time$.value.split(':');
       const resumeTime = (((+hms[0]) * 60 * 60) + ((+hms[1]) * 60) + (+hms[2])) * 1000;
-      this._pauseSum = 0;
-      this._startTime = Date.now() - resumeTime;
+      this.pauseSum = 0;
+      this.startTime = Date.now() - resumeTime;
     } else {
-      this._startTime = Date.now();
+      this.startTime = Date.now();
     }
-    this._startTimerInterval();
+    this.startTimerInterval();
   };
 
-  public pauseTimer = (manual: boolean, boardStateOverride?: SudokuGameState): void => {
+  pauseTimer = (manual: boolean, boardStateOverride?: SudokuGameState): void => {
     if (this.board.state() === SudokuGameState.paused) {
       return;
     }
 
-    this._manualPauseActive = manual;
-    this._pauseTime = Date.now();
+    this.manualPauseActive = manual;
+    this.pauseTime = Date.now();
     this.board.state.set(boardStateOverride ?? SudokuGameState.paused);
-    this._clearTimerInterval();
+    this.clearTimerInterval();
   };
 
-  public resumeTimer = (manual: boolean): void => {
-    if (this.board.state() === SudokuGameState.running || (this._manualPauseActive && !manual)) {
+  resumeTimer = (manual: boolean): void => {
+    if (this.board.state() === SudokuGameState.running || (this.manualPauseActive && !manual)) {
       return;
     }
 
-    this._manualPauseActive = false;
+    this.manualPauseActive = false;
     this.board.state.set(SudokuGameState.running);
-    this._pauseSum += Date.now() - this._pauseTime;
-    this._startTimerInterval();
+    this.pauseSum += Date.now() - this.pauseTime;
+    this.startTimerInterval();
   };
 
-  public hint(): void {
+  hint(): void {
     const hint = this.board.findHintCell();
     if (hint) {
       const cellEls = document.querySelectorAll('.sudoku-cell');
@@ -339,37 +338,37 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
       const hintCellEl = cellEls[cellIndex];
       // Don't re-hint an already hinted cell
       if (!hintCellEl.classList.contains('hint')) {
-        this._renderer.addClass(hintCellEl, 'hint');
+        this.renderer.addClass(hintCellEl, 'hint');
         timer(5000).pipe(
           take(1),
-          takeUntil(this._destroyed$)
+          takeUntil(this.destroyed$)
         ).subscribe(() => {
-          this._renderer.removeClass(hintCellEl, 'hint');
+          this.renderer.removeClass(hintCellEl, 'hint');
         });
       }
     }
   }
 
-  public checkCell(): void {
-    if (this.activeCellRow !== null && this.activeCellCol !== null && this._canSetCellValue) {
+  checkCell(): void {
+    if (this.activeCellRow !== null && this.activeCellCol !== null && this.canSetCellValue) {
       this.board.validateCell(this.activeCellRow, this.activeCellCol, true);
     }
   }
 
-  public checkAll(): void {
+  checkAll(): void {
     this.board.validateAll(true);
   }
 
-  public revealCell(): void {
-    if (this.activeCellRow !== null && this.activeCellCol !== null && this._canSetCellValue) {
+  revealCell(): void {
+    if (this.activeCellRow !== null && this.activeCellCol !== null && this.canSetCellValue) {
       this.board.revealCell(this.activeCellRow, this.activeCellCol);
-      this._checkAllCellValueCounts();
+      this.checkAllCellValueCounts();
       this.board.checkSolved();
     }
   }
 
-  public revealAll(): void {
-    const componentRef = this._dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
+  revealAll(): void {
+    const componentRef = this.dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
     if (componentRef) {
       componentRef.setInput('title', 'Confirm Reveal');
       componentRef.setInput('message', 'This action will end the game. Are you sure you want to reveal everything?');
@@ -377,13 +376,13 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
       componentRef.setInput('confirm', () => {
         this.board.revealAll();
         this.pauseTimer(false, SudokuGameState.solved);
-        this._checkAllCellValueCounts();
+        this.checkAllCellValueCounts();
       });
     }
   }
 
-  public reset(): void {
-    const componentRef = this._dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
+  reset(): void {
+    const componentRef = this.dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
     if (componentRef) {
       componentRef.setInput('title', 'Confirm Reset');
       componentRef.setInput('message', 'All progress will be lost. Are you sure you want to reset?');
@@ -392,51 +391,51 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
         this.board.reset();
         this.resetTimer();
         this.startTimer();
-        this._checkAllCellValueCounts();
+        this.checkAllCellValueCounts();
       });
     }
   }
 
-  public share(): void {
+  share(): void {
     // Copy a link to player's clipboard so they can share this puzzle
     if (window.isSecureContext) {
-      this._copyLinkToClipboard()
+      this.copyLinkToClipboard()
         .then(() => {
-          this._notificationService.show('Link copied to clipboard', NgxbNotificationType.success);
+          this.notificationService.show('Link copied to clipboard', NgxbNotificationType.success);
         })
         .catch(() => {
-          this._notificationService.show('Unable to copy link to clipboard', NgxbNotificationType.error);
+          this.notificationService.show('Unable to copy link to clipboard', NgxbNotificationType.error);
         });
     }
   }
 
-  public focusCell(rowIndex: number, colIndex: number): void {
-    if (this._activeCell) {
-      this._activeCell.active = false;
+  focusCell(rowIndex: number, colIndex: number): void {
+    if (this.activeCell) {
+      this.activeCell.active = false;
     }
 
     this.activeCellRow = rowIndex;
     this.activeCellCol = colIndex;
 
     (document.querySelector(`#cell-${this.activeCellRow}-${this.activeCellCol}`) as HTMLElement).focus();
-    if (this._activeCell) {
-      this._activeCell.active = true;
+    if (this.activeCell) {
+      this.activeCell.active = true;
     }
   }
 
   // TODO - Find solution to needing to turn numlock off for shift + numpad combos OR display some kind of warning to turn numlock off
   // https://stackoverflow.com/questions/55339015/shift-key-released-when-pressing-numpad
-  public cellKeydown(rowIndex: number, colIndex: number, event: KeyboardEvent): void {
+  cellKeydown(rowIndex: number, colIndex: number, event: KeyboardEvent): void {
     if (event.defaultPrevented) {
       return;
     }
 
     switch (event.code) {
       case 'Tab':
-        this._tabFocusNextCell(rowIndex, this.shifting ? colIndex - 1 : colIndex + 1);
+        this.tabFocusNextCell(rowIndex, this.shifting ? colIndex - 1 : colIndex + 1);
         break;
       default:
-        this._setCellValueOrCandidate(event.code);
+        this.setCellValueOrCandidate(event.code);
         break;
     }
 
@@ -447,121 +446,121 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     }
   }
 
-  public inputClick(value: number): void {
-    if (this._canSetCellValue) {
-      this._setCellValueOrCandidate(this._getValueCode(value));
+  inputClick(value: number): void {
+    if (this.canSetCellValue) {
+      this.setCellValueOrCandidate(this.getValueCode(value));
     }
   }
   // #endregion
 
   // #region - Private methods
-  private _navigateToLibrary = (): void => {
-    this._router.navigateByUrl('');
+  private readonly navigateToLibrary = (): void => {
+    this.router.navigateByUrl('');
   }
 
-  private _playAgain = (): void => {
+  private readonly playAgain = (): void => {
     this.gameManager.screen.set(SudokuScreenState.menu);
     this.gameManager.menu.set(SudokuMenuState.new);
   }
 
-  private _getValueCode = (value: number): string => value >= 1 && value <= 9 ? `Digit${value}` : 'Delete';
+  private readonly getValueCode = (value: number): string => value >= 1 && value <= 9 ? `Digit${value}` : 'Delete';
 
-  private _setCellValueOrCandidate = (code: string): void => {
+  private readonly setCellValueOrCandidate = (code: string): void => {
     switch (code) {
       case 'Backspace':
       case 'Delete':
-        if (this._canSetCellValue) {
-          this._setCellValue(null);
-          this._activeCell!.candidates = 0;
+        if (this.canSetCellValue) {
+          this.setCellValue(null);
+          this.activeCell!.candidates = 0;
         }
         break;
       case 'Digit1':
       case 'Numpad1':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(1);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.one);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(1);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.one);
           }
         }
         break;
       case 'Digit2':
       case 'Numpad2':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(2);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.two);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(2);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.two);
           }
         }
         break;
       case 'Digit3':
       case 'Numpad3':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(3);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.three);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(3);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.three);
           }
         }
         break;
       case 'Digit4':
       case 'Numpad4':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(4);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.four);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(4);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.four);
           }
         }
         break;
       case 'Digit5':
       case 'Numpad5':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(5);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.five);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(5);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.five);
           }
         }
         break;
       case 'Digit6':
       case 'Numpad6':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(6);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.six);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(6);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.six);
           }
         }
         break;
       case 'Digit7':
       case 'Numpad7':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(7);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.seven);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(7);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.seven);
           }
         }
         break;
       case 'Digit8':
       case 'Numpad8':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(8);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.eight);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(8);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.eight);
           }
         }
         break;
       case 'Digit9':
       case 'Numpad9':
-        if (this._canSetCellValue) {
-          if (!this._setCandidates) {
-            this._setCellValue(9);
-          } else if (!this._activeCell!.value) {
-            this._activeCell!.candidates = toggleFlag(this._activeCell!.candidates, SudokuCandidate.nine);
+        if (this.canSetCellValue) {
+          if (!this.setCandidates) {
+            this.setCellValue(9);
+          } else if (!this.activeCell!.value) {
+            this.activeCell!.candidates = toggleFlag(this.activeCell!.candidates, SudokuCandidate.nine);
           }
         }
         break;
@@ -570,29 +569,29 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     }
   };
 
-  private _setCellValue = (value: number | null): void => {
-    if (value === this._activeCell!.value) {
+  private readonly setCellValue = (value: number | null): void => {
+    if (value === this.activeCell!.value) {
       return;
     }
 
-    const oldValue = this._activeCell!.value;
-    this._activeCell!.value = value;
-    this._activeCell!.valid = null;
+    const oldValue = this.activeCell!.value;
+    this.activeCell!.value = value;
+    this.activeCell!.valid = null;
 
     if (oldValue) {
-      this._checkCellValueCount(oldValue);
-      this._checkConflicts(oldValue);
+      this.checkCellValueCount(oldValue);
+      this.checkConflicts(oldValue);
     }
     if (value === null) {
-      this._activeCell!.numConflicts = 0;
+      this.activeCell!.numConflicts = 0;
       if (oldValue !== null) {
         this.board.numEmptyCells++;
       }
     } else {
-      this._checkCellValueCount(value);
-      this._checkConflicts(value);
+      this.checkCellValueCount(value);
+      this.checkConflicts(value);
       if (oldValue === null) {
-        this._activeCell!.candidates = 0;
+        this.activeCell!.candidates = 0;
         this.board.numEmptyCells--;
       } else {
         this.board.checkSolved();
@@ -603,27 +602,27 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
       }
     }
 
-    if (this.gameManager.gameInstance!.hardcore && this._activeCell!.value) {
+    if (this.gameManager.gameInstance!.hardcore && this.activeCell!.value) {
       const cellSolution = this.board.getCellSolution(this.activeCellRow!, this.activeCellCol!);
-      if (this._activeCell!.value !== cellSolution) {
-        this._activeCell!.valid = false;
+      if (this.activeCell!.value !== cellSolution) {
+        this.activeCell!.valid = false;
         this.pauseTimer(false, SudokuGameState.failed);
         if (this.gameManager.savedGame) {
           this.gameManager.deleteSave();
         }
 
-        const componentRef = this._dialogService.show(FailedDialogComponent, NgxbDialogSize.small);
+        const componentRef = this.dialogService.show(FailedDialogComponent, NgxbDialogSize.small);
         if (componentRef) {
           componentRef.setInput('correctValue', cellSolution);
-          componentRef.setInput('incorrectValue', this._activeCell!.value);
-          componentRef.setInput('exitSudoku', this._navigateToLibrary);
-          componentRef.setInput('playAgain', this._playAgain);
+          componentRef.setInput('incorrectValue', this.activeCell!.value);
+          componentRef.setInput('exitSudoku', this.navigateToLibrary);
+          componentRef.setInput('playAgain', this.playAgain);
         }
       }
     }
   };
 
-  private _checkCellValueCount = (value: number): void => {
+  private readonly checkCellValueCount = (value: number): void => {
     if (this.gameManager.gameInstance!.hardcore) {
       return;
     }
@@ -640,18 +639,18 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     const inputEl = (document.querySelectorAll('.sudoku-input')[value - 1] as HTMLElement);
     if (inputEl) {
       if (valueCount >= 9 && this.gameManager.gameSettings.disableInputs()) {
-        this._renderer.setAttribute(inputEl, 'disabled', 'true');
+        this.renderer.setAttribute(inputEl, 'disabled', 'true');
       } else {
-        this._renderer.removeAttribute(inputEl, 'disabled');
+        this.renderer.removeAttribute(inputEl, 'disabled');
       }
     }
   };
 
-  private _checkAllCellValueCounts = (): void => {
-    this.possibleValues.forEach(v => this._checkCellValueCount(v));
+  private readonly checkAllCellValueCounts = (): void => {
+    this.possibleValues.forEach(v => this.checkCellValueCount(v));
   };
 
-  private _checkConflicts = (valueToCheck: number): void => {
+  private readonly checkConflicts = (valueToCheck: number): void => {
     if (this.gameManager.gameInstance!.hardcore) {
       return;
     }
@@ -663,8 +662,8 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     const square = this.board.cells.slice(squareRowStart, squareRowEnd).map(squareRow => squareRow.slice(squareColStart, squareColEnd));
     const squareCells = [...square[0], ...square[1], ...square[2]];
 
-    if (valueToCheck === this._activeCell!.value) {
-      this._activeCell!.numConflicts = 0;
+    if (valueToCheck === this.activeCell!.value) {
+      this.activeCell!.numConflicts = 0;
 
       // Check for any conflicts in the row, column or square
       const rowConflict = this.board.cells[this.activeCellRow!].filter(cell => cell.value === valueToCheck).length > 1;
@@ -712,13 +711,13 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     }
   };
 
-  private _arrowFocusNextCell(rowIndex: number, colIndex: number): void {
+  private arrowFocusNextCell(rowIndex: number, colIndex: number): void {
     const nextRowIndex = rowIndex < 0 ? 0 : rowIndex > 8 ? 8 : rowIndex;
     const nextColIndex = colIndex < 0 ? 0 : colIndex > 8 ? 8 : colIndex;
     this.focusCell(nextRowIndex, nextColIndex);
   }
 
-  private _tabFocusNextCell(rowIndex: number, colIndex: number): void {
+  private tabFocusNextCell(rowIndex: number, colIndex: number): void {
     let nextRowIndex = rowIndex;
     let nextColIndex = colIndex;
     if (nextColIndex === 9) {
@@ -743,16 +742,16 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     }
   }
 
-  private _copyLinkToClipboard(): Promise<void> {
+  private copyLinkToClipboard(): Promise<void> {
     const instance = this.gameManager.gameInstance!;
     const link = `${document.location.origin}/sudoku?d=${instance.difficulty}&h=${instance.hardcore ? 'true' : 'false'}&s=${instance.seed}`;
     return navigator.clipboard.writeText(link);
   }
 
-  private _startTimerInterval(): void {
+  private startTimerInterval(): void {
     // Update timer every 100ms
-    this._timerIntervalId = setInterval(() => {
-      const deltaSeconds = Math.floor((Date.now() - (this._startTime + this._pauseSum)) / 1000);
+    this.timerIntervalId = setInterval(() => {
+      const deltaSeconds = Math.floor((Date.now() - (this.startTime + this.pauseSum)) / 1000);
       const timeParts = [
         Math.floor(deltaSeconds / 3600),
         Math.floor((deltaSeconds % 3600) / 60),
@@ -762,41 +761,41 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
     }, 100);
   }
 
-  private _clearTimerInterval(): void {
-    if (this._timerIntervalId) {
-      clearInterval(this._timerIntervalId);
+  private clearTimerInterval(): void {
+    if (this.timerIntervalId) {
+      clearInterval(this.timerIntervalId);
     }
   }
 
-  private _clearAutoPauseDebounce(): void {
-    this._autoPauseDebounce?.unsubscribe();
-    this._autoPauseDebounce = null;
+  private clearAutoPauseDebounce(): void {
+    this.autoPauseDebounce?.unsubscribe();
+    this.autoPauseDebounce = null;
   }
 
-  private _windowKeydown = (event: KeyboardEvent): void => {
+  private readonly windowKeydown = (event: KeyboardEvent): void => {
     if (event.key === 'Shift') {
       this.shifting = true;
     }
   };
 
-  private _windowKeyup = (event: KeyboardEvent): void => {
+  private readonly windowKeyup = (event: KeyboardEvent): void => {
     if (event.key === 'Shift') {
       this.shifting = false;
     }
   };
 
-  private _documentVisibilitychange = (event: Event): void => {
+  private readonly documentVisibilitychange = (_event: Event): void => {
     if (document.visibilityState === 'hidden' && this.board.state() === SudokuGameState.running) {
-      if (this._autoPauseDebounce) {
+      if (this.autoPauseDebounce) {
         return;
       }
 
-      this._autoPauseDebounce = timer(60000).subscribe(() => {
+      this.autoPauseDebounce = timer(60000).subscribe(() => {
         this.pauseTimer(false);
-        this._clearAutoPauseDebounce();
+        this.clearAutoPauseDebounce();
       });
-    } else if (document.visibilityState === 'visible' && this._autoPauseDebounce) {
-      this._clearAutoPauseDebounce();
+    } else if (document.visibilityState === 'visible' && this.autoPauseDebounce) {
+      this.clearAutoPauseDebounce();
     }
   };
   // #endregion

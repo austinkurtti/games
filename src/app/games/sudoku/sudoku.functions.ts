@@ -1,6 +1,6 @@
 import { SudokuCell } from './sudoku.models';
 
-export const getSquare = (cells: Array<Array<SudokuCell>>, row: number, col: number): Array<SudokuCell> => {
+export const getSquare = (cells: SudokuCell[][], row: number, col: number): SudokuCell[] => {
   const squareRowStart = Math.floor(row / 3) * 3;
   const squareRowEnd = squareRowStart + 3;
   const squareColStart = Math.floor(col / 3) * 3;

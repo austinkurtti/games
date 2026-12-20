@@ -15,5 +15,5 @@ import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/but
   ]
 })
 export class PbgNotFoundComponent {
-  public buttonType = NgxbButtonType.primary;
+  buttonType = NgxbButtonType.primary;
 }

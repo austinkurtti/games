@@ -5,44 +5,46 @@ import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
 import { SudokuComponent } from '../games/sudoku/sudoku.component';
 
 class Game {
-  public title = '';
-  public route = '';
-  public img = '';
-  public class: any;
+  title = '';
+  route = '';
+  img = '';
+  class: unknown;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class GamesService {
-  public activeGame = signal<Game | null>(null);
+  private readonly dialogService = inject(NgxbDialogService);
+  private readonly router = inject(Router);
 
-  public games: Game[] = [
+  readonly activeGame = signal<Game | null>(null);
+
+  games: Game[] = [
     { title: 'Sudoku', route: 'sudoku', img: 'sudoku.png', class: SudokuComponent },
     { title: 'Warships', route: 'warships', img: 'warships.png', class: null }
   ];
 
-  private _dialogService = inject(NgxbDialogService);
-  private _router = inject(Router);
+  constructor() {
+    effect(() => {
+      if (this.activeGame()) {
+        document.documentElement.setAttribute('data-game', this.activeGame()!.title.toLowerCase().replaceAll(' ', '-'));
+      } else {
+        document.documentElement.removeAttribute('data-game');
+      }
+    });
+  }
 
-  public confirmExit(): void {
-    const componentRef = this._dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
+  confirmExit(): void {
+    const componentRef = this.dialogService.show(ConfirmDialogComponent, NgxbDialogSize.minimal, false);
     if (componentRef) {
       componentRef.setInput('title', 'Confirm Exit');
       componentRef.setInput('message', `You are about to exit ${this.activeGame()!.title}. Would you like to continue?`);
       componentRef.setInput('confirmText', 'Exit');
       componentRef.setInput('cancelText', 'Cancel');
       componentRef.setInput('confirm', () => {
-        this._router.navigateByUrl('');
+        this.router.navigateByUrl('');
       });
     }
   }
-
-  private _attrDataGameEffect = effect(() => {
-    if (this.activeGame()) {
-      document.documentElement.setAttribute('data-game', this.activeGame()!.title.toLowerCase().replaceAll(' ', '-'));
-    } else {
-      document.documentElement.removeAttribute('data-game');
-    }
-  });
 }

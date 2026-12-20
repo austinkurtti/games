@@ -6,7 +6,7 @@ import { hasFlag } from '@utils/number.utils';
   name: 'sudokuHasFlag'
 })
 export class SudokuHasFlagPipe implements PipeTransform {
-  public transform(flags: number, flag: number) {
+  transform(flags: number, flag: number) {
     return hasFlag(flags, flag);
   }
 }

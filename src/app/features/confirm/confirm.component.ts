@@ -15,14 +15,14 @@ import { NgxbDialogActionsDirective, NgxbDialogBodyDirective, NgxbDialogCloserDi
   ]
 })
 export class ConfirmDialogComponent extends NgxbDialogDirective {
-  public ButtonType = NgxbButtonType;
+  readonly title = input.required();
+  readonly message = input.required();
+  readonly confirmText = input('Confirm');
+  readonly confirmButtonType = input(NgxbButtonType.primary);
+  readonly cancelText = input('Cancel');
+  readonly cancelButtonType = input(NgxbButtonType.subtle);
+  readonly confirm = input<() => void>();
+  readonly cancel = input<() => void>();
 
-  public title = input.required();
-  public message = input.required();
-  public confirmText = input('Confirm');
-  public confirmButtonType = input(NgxbButtonType.primary);
-  public cancelText = input('Cancel');
-  public cancelButtonType = input(NgxbButtonType.subtle);
-  public confirm = input<() => void>();
-  public cancel = input<() => void>();
+  ButtonType = NgxbButtonType;
 }

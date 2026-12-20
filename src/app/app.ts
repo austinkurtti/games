@@ -12,11 +12,11 @@ import { GamesService } from '@services/games.service';
   ]
 })
 export class App implements OnInit {
-  private _gamesService = inject(GamesService);
-  private _iconLib = inject(FaIconLibrary);
+  private readonly gamesService = inject(GamesService);
+  private readonly iconLib = inject(FaIconLibrary);
 
-  public ngOnInit(): void {
-    this._iconLib.addIcons(
+  ngOnInit(): void {
+    this.iconLib.addIcons(
       faArrowLeft,
       faCaretLeft, faCheck, faCheckCircle, faCircleNotch, faCircleXmark, faCog,
       faDeleteLeft,
@@ -28,8 +28,9 @@ export class App implements OnInit {
     );
   }
 
-  public routerOutletActivate(activatedComponent: any) {
-    const game = this._gamesService.games.find(g => g.class && activatedComponent instanceof g.class);
-    this._gamesService.activeGame.set(game ?? null);
+  routerOutletActivate(activatedComponent: unknown) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const game = this.gamesService.games.find(g => g.class && activatedComponent instanceof (g.class as any));
+    this.gamesService.activeGame.set(game ?? null);
   }
 }

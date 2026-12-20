@@ -77,7 +77,7 @@ const makePuzzle = (difficulty: SudokuDifficulty): SudokuCell[][] => {
     // Set max attempts at blanking cells
     let attempts = difficulty as number;
     // Randomly shuffled list with each cell appearing exactly once (ensures no repeated random cell selection)
-    const shuffledBlankCellAttempts = shuffleValues([...new Array(81)].map((value, index) => index));
+    const shuffledBlankCellAttempts = shuffleValues([...new Array(81)].map((_value, index) => index));
 
     // Restore cells to original filled grid
     emptyCells = 0;
@@ -134,7 +134,7 @@ const makePuzzle = (difficulty: SudokuDifficulty): SudokuCell[][] => {
   return cells;
 };
 
-const solveBoard = (candidateCells: Array<Array<SudokuCell>>): void => {
+const solveBoard = (candidateCells: SudokuCell[][]): void => {
   // Don't keep looking for more solutions if there are already more than allowed
   if (possibleSolutions > 1) {
     return;
@@ -179,7 +179,7 @@ const shuffleValues = (values: number[]): number[] => {
   return shuffledVals;
 };
 
-const isFull = (candidateCells: Array<Array<SudokuCell>>): boolean => {
+const isFull = (candidateCells: SudokuCell[][]): boolean => {
   for (const row of candidateCells) {
     for (const cell of row) {
       if (cell.value === null) {
@@ -190,22 +190,22 @@ const isFull = (candidateCells: Array<Array<SudokuCell>>): boolean => {
   return true;
 };
 
-const rowValid = (candidateCells: Array<Array<SudokuCell>>, row: number, value?: number): boolean => {
+const rowValid = (candidateCells: SudokuCell[][], row: number, value?: number): boolean => {
   const rowValues = candidateCells[row].map(cell => cell.value);
   return !rowValues.includes(value);
 };
 
-const colValid = (candidateCells: Array<Array<SudokuCell>>, col: number, value?: number): boolean => {
+const colValid = (candidateCells: SudokuCell[][], col: number, value?: number): boolean => {
   const colValues = candidateCells.map(row => row[col].value);
   return !colValues.includes(value);
 };
 
-const squareValid = (candidateCells: Array<Array<SudokuCell>>, row: number, col: number, value?: number): boolean => {
+const squareValid = (candidateCells: SudokuCell[][], row: number, col: number, value?: number): boolean => {
   const squareValues = getSquare(candidateCells, row, col).map(squareCell => squareCell.value);
   return !squareValues.includes(value);
 };
 
-const getAllowedEmptyCells = (difficulty: SudokuDifficulty): Array<number> =>
+const getAllowedEmptyCells = (difficulty: SudokuDifficulty): number[] =>
   difficulty === SudokuDifficulty.easy
     ? [25, 30]
     : difficulty === SudokuDifficulty.medium

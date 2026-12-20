@@ -25,10 +25,10 @@ export class SolvedDialogComponent extends NgxbDialogDirective implements AfterV
   private readonly destroyRef = inject(DestroyRef);
   private readonly effectsService = inject(NgxbEffectsService);
 
-  gameManager = inject(SudokuManager);
+  readonly exitSudoku = input.required<() => void>();
+  readonly playAgain = input.required<() => void>();
 
-  exitSudoku = input.required<() => void>();
-  playAgain = input.required<() => void>();
+  gameManager = inject(SudokuManager);
 
   ButtonType = NgxbButtonType;
 

@@ -11,7 +11,7 @@ export class RNGService {
    * @param max Inclusive maximum number
    * @returns Random number
    */
-  public static getRandomInteger(min: number, max: number) {
+  static getRandomInteger(min: number, max: number) {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -25,11 +25,11 @@ export class RNGService {
    * @param seed Value to seed PRNG
    * @returns Callable PRNG
    */
-  public static getSeededPRNG(seed = null): () => number {
+  static getSeededPRNG(seed = null): () => number {
     let generator = Math.random;
     if (seed) {
-      const seedhash = this._cyrb128(seed);
-      generator = this._sfc32(seedhash[0], seedhash[1], seedhash[2], seedhash[3]);
+      const seedhash = this.cyrb128(seed);
+      generator = this.sfc32(seedhash[0], seedhash[1], seedhash[2], seedhash[3]);
     }
     return generator;
   }
@@ -40,7 +40,7 @@ export class RNGService {
    * @param seed Value to seed PRNG
    * @returns Array of four 32-bit seed components
    */
-  private static _cyrb128(seed: string): number[] {
+  private static cyrb128(seed: string): number[] {
     let h1 = 1779033703;
     let h2 = 3144134277;
     let h3 = 1013904242;
@@ -76,7 +76,7 @@ export class RNGService {
    * @param d Fourth seed hash
    * @returns Callable seeded PRNG
    */
-  private static _sfc32(a: number, b: number, c: number, d: number): () => number {
+  private static sfc32(a: number, b: number, c: number, d: number): () => number {
     return () => {
       a |= 0;
       b |= 0;

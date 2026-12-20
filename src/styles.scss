@@ -8,8 +8,6 @@
 @use 'helpers';
 @use 'variables' as v;
 
-@use 'effects';
-
 @include ngxb.theme((
   'light': (
     'color-primary': v.$color-dusty-grape,

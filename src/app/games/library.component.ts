@@ -4,9 +4,9 @@ import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/but
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 class Game {
-  public title = '';
-  public route = '';
-  public img = '';
+  title = '';
+  route = '';
+  img = '';
 }
 
 @Component({
@@ -23,32 +23,32 @@ class Game {
   ]
 })
 export class PbgLibraryComponent implements AfterViewInit, OnDestroy {
-  public themeButtonType = NgxbButtonType.subtle;
-  public games: Game[] = [
+  private readonly renderer = inject(Renderer2);
+
+  private scrolled = false;
+  private unlistenScroll: (() => void) | null = null;
+
+  themeButtonType = NgxbButtonType.subtle;
+  games: Game[] = [
     { title: 'Sudoku', route: 'sudoku', img: 'sudoku.png' },
     { title: 'Warships', route: 'warships', img: 'warships.png' }
   ];
 
-  private _renderer = inject(Renderer2);
-
-  private _scrolled = false;
-  private _unlistenScroll: (() => void) | null = null;
-
-  public ngAfterViewInit(): void {
-    this._unlistenScroll = this._renderer.listen('window', 'scroll', () => {
+  ngAfterViewInit(): void {
+    this.unlistenScroll = this.renderer.listen('window', 'scroll', () => {
       console.log('scroll listen');
       const header = document.getElementsByTagName('header')[0];
-      if (!this._scrolled && window.scrollY > 0) {
-        this._scrolled = true;
-        this._renderer.addClass(header, 'scrolling');
-      } else if (this._scrolled && window.scrollY === 0) {
-        this._scrolled = false;
-        this._renderer.removeClass(header, 'scrolling');
+      if (!this.scrolled && window.scrollY > 0) {
+        this.scrolled = true;
+        this.renderer.addClass(header, 'scrolling');
+      } else if (this.scrolled && window.scrollY === 0) {
+        this.scrolled = false;
+        this.renderer.removeClass(header, 'scrolling');
       }
     });
   }
 
-  public ngOnDestroy(): void {
-    this._unlistenScroll?.();
+  ngOnDestroy(): void {
+    this.unlistenScroll?.();
   }
 }

@@ -45,25 +45,25 @@ export const sudokuValueCandidateMap = new Map<number, SudokuCandidate>([
 
 export class SudokuGameSettings {
   // General
-  public showTimer = signal(true);
+  readonly showTimer = signal(true);
 
   // Assistive
-  public showConflicts = signal(false);
-  public eraseCandidates = signal(false);
-  public disableInputs = signal(true);
-  public extraHighlights = signal(false);
+  readonly showConflicts = signal(false);
+  readonly eraseCandidates = signal(false);
+  readonly disableInputs = signal(true);
+  readonly extraHighlights = signal(false);
 
   // Game Saves
-  public exitSave = signal(true);
+  readonly exitSave = signal(true);
 }
 
 export class SudokuGameInstance {
-  public cells: Array<Array<SudokuCell>> = [];
-  public difficulty = SudokuDifficulty.easy;
-  public hardcore = false;
-  public seed = '';
-  public time$ = new BehaviorSubject<string>('00:00:00');
-  public isSaved = false;
+  cells: SudokuCell[][] = [];
+  difficulty = SudokuDifficulty.easy;
+  hardcore = false;
+  seed = '';
+  time$ = new BehaviorSubject<string>('00:00:00');
+  isSaved = false;
 
   constructor(partial?: Partial<SudokuGameInstance>) {
     if (partial) {
@@ -78,23 +78,23 @@ export class SudokuGameInstance {
 
 export class SudokuCell {
   // If true, this cell was already revealed at the beginning of the game
-  public given = false;
+  given = false;
 
   // Denotes the currently active, focused cell
-  public active = false;
+  active = false;
 
   // If true, this cell was revealed during the game by the player, highlight it blue
-  public revealed = false;
+  revealed = false;
 
   // true = right number, hightlight it green; false = wrong number, highlight it red; null = validity not shown
-  public valid?: boolean | null = null;
+  valid?: boolean | null = null;
 
   // Not necessarily right or wrong, just means there are one or more cells with the same value in this cell's row/column/square
-  public numConflicts = 0;
+  numConflicts = 0;
 
   // Number value of the cell; null = not set
-  public value?: number | null = null;
+  value?: number | null = null;
 
   // Flag-based value of any candidate numbers
-  public candidates = 0;
+  candidates = 0;
 }
