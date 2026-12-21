@@ -2,7 +2,6 @@
 
 :host {
   background: linear-gradient(135deg, v.$color-space-indigo, v.$color-dusty-grape);
-  color: v.$color-white;
 
   $gutter: v.$unit-2x;
 
@@ -26,6 +25,7 @@
       }
 
       h1 {
+        color: v.$color-white;
         margin-bottom: 0;
       }
 
@@ -39,6 +39,10 @@
         border: none;
         border-radius: v.$unit-half;
         height: 100%;
+
+        #theme-icon {
+          color: v.$color-white;
+        }
       }
     }
   }

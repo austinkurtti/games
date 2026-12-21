@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, inject, OnDestroy, Renderer2 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
+import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuPosition } from '@austinkurtti/ngx-burst/menu';
+import { NgxbThemeSelectComponent } from '@austinkurtti/ngx-burst/theme-select';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 class Game {
@@ -19,6 +21,9 @@ class Game {
   imports: [
     FaIconComponent,
     NgxbButtonDirective,
+    NgxbMenuContentDirective,
+    NgxbMenuDirective,
+    NgxbThemeSelectComponent,
     RouterLink
   ]
 })
@@ -33,6 +38,8 @@ export class PbgLibraryComponent implements AfterViewInit, OnDestroy {
     { title: 'Sudoku', route: 'sudoku', img: 'sudoku.png' },
     { title: 'Warships', route: 'warships', img: 'warships.png' }
   ];
+
+  MenuPosition = NgxbMenuPosition;
 
   ngAfterViewInit(): void {
     this.unlistenScroll = this.renderer.listen('window', 'scroll', () => {

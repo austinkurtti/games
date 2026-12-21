@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxbLocalStorageService } from '@austinkurtti/ngx-burst';
 import { NgxbDialogBodyDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
+import { NgxbThemeSelectComponent } from '@austinkurtti/ngx-burst/theme-select';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { SudokuManager } from '../sudoku-manager';
@@ -15,6 +16,7 @@ import { SudokuManager } from '../sudoku-manager';
     FormsModule,
     NgxbDialogBodyDirective,
     NgxbDialogHeaderDirective,
+    NgxbThemeSelectComponent,
     NgxbToggleComponent
   ]
 })

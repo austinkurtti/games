@@ -4,11 +4,14 @@
       <img src="logo-no-text.svg" alt="Pale Blue Games Logo" />
       <h1 class="ms-8">Game Library</h1>
     </div>
-    <div>
-      <button ngxbButton [type]="themeButtonType">
-        <fa-icon [icon]="['fas', 'palette']" [size]="'2x'"></fa-icon>
-      </button>
-    </div>
+    <button ngxbButton ngxbMenu [type]="themeButtonType" [menuPosition]="MenuPosition.bottomEnd">
+      <fa-icon id="theme-icon" [icon]="['fas', 'palette']" [size]="'2x'" />
+      <ng-template #menuContent>
+        <div ngxbMenuContent class="p-4">
+          <ngxb-theme-select class="xs:w-sm md:w-md" />
+        </div>
+      </ng-template>
+    </button>
   </div>
 </header>
 
@@ -18,7 +21,7 @@
     <a class="game" [routerLink]="'/' + game.route">
       <h3>{{game.title}}</h3>
       <div class="game-content">
-        <img [alt]="game.title" [src]="'library-images/' + game.img">
+        <img [alt]="game.title" [src]="'library-images/' + game.img" />
       </div>
     </a>
     }
