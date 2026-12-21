@@ -5,9 +5,9 @@
 // --------------------------------------------------------
 // MEASUREMENTS
 // --------------------------------------------------------
-$unit-half                              : calc(var(--ngxb-unit) / 2);
-$unit-quarter                           : calc(var(--ngxb-unit) / 4);
 $unit-eighth                            : calc(var(--ngxb-unit) / 8);
+$unit-quarter                           : calc(var(--ngxb-unit) / 4);
+$unit-half                              : calc(var(--ngxb-unit) / 2);
 $unit                                   : var(--ngxb-unit, 1rem);
 $unit-2x                                : calc(var(--ngxb-unit) * 2);
 $unit-3x                                : calc(var(--ngxb-unit) * 3);

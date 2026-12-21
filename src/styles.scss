@@ -22,6 +22,26 @@
     'color-negative-hover': color.scale(v.$color-punch-red, $lightness: 20%),
     'color-negative-active': color.scale(v.$color-punch-red, $lightness: -10%),
     'color-on-negative': ngxb.adjust-to-contrast(v.$color-punch-red, v.$color-punch-red, 7),
+
+    'color-sudoku-background-active': v.$color-honey-bronze,
+    'color-sudoku-background-extra-highlight': color.scale(v.$color-honey-bronze, $lightness: 65%),
+  ),
+  'dark': (
+    'color-primary': v.$color-dusty-grape,
+    'color-primary-hover': color.scale(v.$color-dusty-grape, $lightness: 20%),
+    'color-primary-active': color.scale(v.$color-dusty-grape, $lightness: -10%),
+    'color-on-primary': ngxb.adjust-to-contrast(v.$color-dusty-grape, v.$color-dusty-grape, 7),
+    'color-positive': v.$color-moss-green,
+    'color-positive-hover': color.scale(v.$color-moss-green, $lightness: 20%),
+    'color-positive-active': color.scale(v.$color-moss-green, $lightness: -10%),
+    'color-on-positive': ngxb.adjust-to-contrast(v.$color-moss-green, v.$color-moss-green, 7),
+    'color-negative': v.$color-punch-red,
+    'color-negative-hover': color.scale(v.$color-punch-red, $lightness: 20%),
+    'color-negative-active': color.scale(v.$color-punch-red, $lightness: -10%),
+    'color-on-negative': ngxb.adjust-to-contrast(v.$color-punch-red, v.$color-punch-red, 7),
+
+    'color-sudoku-background-active': color.scale(v.$color-honey-bronze, $lightness: -30%, $saturation: -30%),
+    'color-sudoku-background-extra-highlight': color.scale(v.$color-honey-bronze, $lightness: -65%, $saturation: -50%),
   )
 ));
 @include ngxb.reset();

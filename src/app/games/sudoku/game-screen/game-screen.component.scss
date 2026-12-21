@@ -10,7 +10,7 @@
 }
 
 #sudoku-header {
-  border-bottom: 1px solid var(--ngxb-color-font-primary);
+  border-bottom: 1px solid var(--ngxb-color-font-tertiary);
 
   button {
     height: auto;
@@ -32,13 +32,14 @@
 
   #sudoku-actions {
     #game-data {
-      border-top: 1px solid var(--ngxb-color-font-primary);
+      border-top: 1px solid var(--ngxb-color-font-tertiary);
       font-size: ngxb.$font-size * .75;
     }
   }
 }
 
 #sudoku-content {
+  background-color: var(--ngxb-color-background-secondary);
   display: flex;
   flex: 1;
 
@@ -51,7 +52,7 @@
 
     #sudoku-board {
       aspect-ratio: 1/1;
-      border: 4px solid black;
+      border: v.$unit-quarter solid var(--ngxb-color-font-primary);
       display: grid;
       grid-auto-rows: 1fr;
       grid-template-columns: repeat(9, 1fr);
@@ -70,22 +71,22 @@
         transition: ease-in-out outline .2s;
 
         &:nth-child(3n) {
-          border-right: 4px solid black;
+          border-right: v.$unit-quarter solid var(--ngxb-color-font-primary);
         }
 
         &:nth-child(3n + 1) {
-          border-left: 4px solid black;
+          border-left: v.$unit-quarter solid var(--ngxb-color-font-primary);
         }
 
         @for $i from 1 through 9 {
           &:nth-child(27n + #{$i}) {
-            border-top: 4px solid black;
+            border-top: v.$unit-quarter solid var(--ngxb-color-font-primary);
           }
         }
 
         @for $i from 19 through 27 {
           &:nth-child(27n + #{$i}) {
-            border-bottom: 4px solid black;
+            border-bottom: v.$unit-quarter solid var(--ngxb-color-font-primary);
           }
         }
 
@@ -95,16 +96,16 @@
           outline: none;
         }
 
-        &:hover:not(.given):not(.active) {
-          background-color: var(--ngxb-color-background-secondary);
+        &:hover:not(.given):not(.active):not(.extra-highlight) {
+          background-color: var(--ngxb-color-background-hover);
         }
 
         &.given {
-          background-color: var(--ngxb-color-background-tertiary);
+          background-color: var(--ngxb-color-background-raised);
         }
 
         &.active {
-          background-color: v.$color-honey-bronze;
+          background-color: var(--ngxb-color-sudoku-background-active);
         }
 
         &.hint {
@@ -116,7 +117,7 @@
         }
 
         &:not(.active).extra-highlight {
-          background-color: color.scale(v.$color-honey-bronze, $lightness: 65%);
+          background-color: var(--ngxb-color-sudoku-background-extra-highlight);
         }
 
         .normal {
@@ -161,7 +162,6 @@
     #sudoku-pause-overlay {
       aspect-ratio: 1/1;
       backdrop-filter: blur(calc(#{v.$unit} / 2));
-      background-color: rgba($color: v.$color-gray-500, $alpha: .5);
       height: min(100cqw, 100cqh);
       width: min(100cqw, 100cqh);
       // Lift overlay over all board elements
@@ -170,6 +170,7 @@
       > div {
         background-color: var(--ngxb-color-primary);
         border-radius: v.$unit-quarter;
+        box-shadow: var(--ngxb-box-shadow-hard);
         color: var(--ngxb-color-on-primary);
         font-weight: bold;
       }

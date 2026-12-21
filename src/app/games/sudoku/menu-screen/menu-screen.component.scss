@@ -6,25 +6,25 @@
 
 @property --grad-start {
   syntax: '<color>';
-  initial-value: v.$color-white;
+  initial-value: transparent;
   inherits: false;
 }
 
 @property --grad-middle {
   syntax: '<color>';
-  initial-value: v.$color-white;
+  initial-value: transparent;
   inherits: false;
 }
 
 @property --grad-end {
   syntax: '<color>';
-  initial-value: v.$color-white;
+  initial-value: transparent;
   inherits: false;
 }
 
 .menu-sudoku-board {
   aspect-ratio: 1/1;
-  border: 4px solid black;
+  border: v.$unit-quarter solid var(--ngxb-color-font-primary);
   display: grid;
   grid-auto-rows: 1fr;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -75,7 +75,7 @@
 
   .menu-sudoku-cell {
     align-items: center;
-    border: 2px solid black;
+    border: v.$unit-eighth solid var(--ngxb-color-font-primary);
     display: flex;
     justify-content: center;
 
@@ -84,7 +84,7 @@
     }
 
     &.given {
-      background-color: var(--ngxb-color-background-tertiary);
+      background-color: var(--ngxb-color-background-raised);
     }
 
     button {
@@ -213,7 +213,7 @@
   }
 
   .difficulty-icon {
-    color: var(--ngxb-color-background-tertiary);
+    color: var(--ngxb-color-font-tertiary);
     position: absolute;
     right: v.$unit-half;
     top: v.$unit;
