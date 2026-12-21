@@ -1,0 +1,14 @@
+@switch (gameManager.screen()) {
+@case (ScreenState.menu) {
+<pbg-warships-menu-screen />
+}
+@case (ScreenState.new) {
+<pbg-warships-new-game-screen />
+}
+@case (ScreenState.game) {
+<pbg-warships-game-screen />
+}
+@case (ScreenState.end) {
+<pbg-warships-end-game-screen />
+}
+}

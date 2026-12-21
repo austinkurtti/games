@@ -1,0 +1,141 @@
+@if (preloading()) {
+<div id="preload-progress">
+  <div id="progress-text">LOADING...</div>
+  <div id="progress-outer">
+    <div id="progress-inner" [style.width]="preloadProgress() + '%'"></div>
+  </div>
+</div>
+} @else {
+<div class="container g-0 d-flex flex-column justify-content-center">
+  <div class="row g-0 px-2 p-md-0 my-3 my-lg-5">
+    <h2 class="text-uppercase">New Game</h2>
+  </div>
+
+  <div class="row g-0 px-2 p-md-0 mb-2 mb-lg-3">
+    <div class="col-12">
+      <span>DIFFICULTY</span>
+    </div>
+  </div>
+
+  <!-- TODO - this layout works much better, but it would probably be worth figuring out a DRYer way to write these out -->
+  <div id="difficulties" class="mb-3 mb-lg-5">
+    <div ngxbAccordionGroup class="d-landscape-none" [fullCollapsible]="false">
+      <div ngxbAccordionHeader #recruitHeader="ngxbAccordionHeader" contentId="recruit"
+        class="d-flex justify-content-between" [class.expanded]="recruitHeader.contentExpanded()">
+        <span>Recruit</span>
+        <i class="far" [class.fa-check-square]="recruitHeader.contentExpanded()"
+          [class.fa-square]="!recruitHeader.contentExpanded()"></i>
+      </div>
+      <p ngxbAccordionContent contentId="recruit" class="mb-0" [expanded]="true"
+        (expandedChange)="difficulty.set(Difficulty.recruit)">
+        <span>Still learning the ropes, your opponent has minimal naval awareness.</span>
+        <br><br>
+        <span>Consider this more of a training exercise.</span>
+      </p>
+
+      <div ngxbAccordionHeader #midshipmanHeader="ngxbAccordionHeader" contentId="midshipman"
+        class="d-flex justify-content-between" [class.expanded]="midshipmanHeader.contentExpanded()">
+        <span>Midshipman</span>
+        <i class="far" [class.fa-check-square]="midshipmanHeader.contentExpanded()"
+          [class.fa-square]="!midshipmanHeader.contentExpanded()"></i>
+      </div>
+      <p ngxbAccordionContent contentId="midshipman" class="mb-0"
+        (expandedChange)="difficulty.set(Difficulty.midshipman)">
+        <span>Equipped with basic strategy and knows how to sink a ship.</span>
+        <br><br>
+        <span>This opponent will not be a pushover.</span>
+      </p>
+
+      <div ngxbAccordionHeader #captainHeader="ngxbAccordionHeader" contentId="captain"
+        class="d-flex justify-content-between" [class.expanded]="captainHeader.contentExpanded()">
+        <span>Captain</span>
+        <i class="far" [class.fa-check-square]="captainHeader.contentExpanded()"
+          [class.fa-square]="!captainHeader.contentExpanded()"></i>
+      </div>
+      <p ngxbAccordionContent contentId="captain" class="mb-0" (expandedChange)="difficulty.set(Difficulty.captain)">
+        <span>Square off against a hardened veteran that has commanded ships through many battles.</span>
+        <br><br>
+        <span>Lock in, this will be a challenge.</span>
+      </p>
+
+      <div ngxbAccordionHeader #fleetAdmiralHeader="ngxbAccordionHeader" contentId="fleet-admiral"
+        class="d-flex justify-content-between" [class.expanded]="fleetAdmiralHeader.contentExpanded()">
+        <span>Fleet Admiral</span>
+        <i class="far" [class.fa-check-square]="fleetAdmiralHeader.contentExpanded()"
+          [class.fa-square]="!fleetAdmiralHeader.contentExpanded()"></i>
+      </div>
+      <p ngxbAccordionContent contentId="fleet-admiral" class="mb-0"
+        (expandedChange)="difficulty.set(Difficulty.fleetAdmiral)">
+        <span>An expert in naval strategy and has developed a sixth sense for your ships' positions.</span>
+        <br><br>
+        <span>Do not expect to win.</span>
+      </p>
+    </div>
+
+    <div ngxbAccordionGroup class="d-portrait-none" [fullCollapsible]="false">
+      <div class="d-flex flex-column">
+        <div ngxbAccordionHeader #recruitHeader2="ngxbAccordionHeader" contentId="recruit2"
+          class="d-flex justify-content-between" [class.expanded]="recruitHeader2.contentExpanded()">
+          <span>Recruit</span>
+          <i class="far ms-3" [class.fa-check-square]="recruitHeader2.contentExpanded()"
+            [class.fa-square]="!recruitHeader2.contentExpanded()"></i>
+        </div>
+
+        <div ngxbAccordionHeader #midshipmanHeader2="ngxbAccordionHeader" contentId="midshipman2"
+          class="d-flex justify-content-between" [class.expanded]="midshipmanHeader2.contentExpanded()">
+          <span>Midshipman</span>
+          <i class="far ms-3" [class.fa-check-square]="midshipmanHeader2.contentExpanded()"
+            [class.fa-square]="!midshipmanHeader2.contentExpanded()"></i>
+        </div>
+
+        <div ngxbAccordionHeader #captainHeader2="ngxbAccordionHeader" contentId="captain2"
+          class="d-flex justify-content-between" [class.expanded]="captainHeader2.contentExpanded()">
+          <span>Captain</span>
+          <i class="far ms-3" [class.fa-check-square]="captainHeader2.contentExpanded()"
+            [class.fa-square]="!captainHeader2.contentExpanded()"></i>
+        </div>
+
+        <div ngxbAccordionHeader #fleetAdmiralHeader2="ngxbAccordionHeader" contentId="fleet-admiral2"
+          class="d-flex justify-content-between" [class.expanded]="fleetAdmiralHeader2.contentExpanded()">
+          <span>Fleet Admiral</span>
+          <i class="far ms-3" [class.fa-check-square]="fleetAdmiralHeader2.contentExpanded()"
+            [class.fa-square]="!fleetAdmiralHeader2.contentExpanded()"></i>
+        </div>
+      </div>
+      <div id="difficulty-description">
+        <p ngxbAccordionContent contentId="recruit2" class="mb-0" [expanded]="true"
+          (expandedChange)="difficulty.set(Difficulty.recruit)">
+          <span>Still learning the ropes, your opponent has minimal naval awareness.</span>
+          <br><br>
+          <span>Consider this more of a training exercise.</span>
+        </p>
+
+        <p ngxbAccordionContent contentId="midshipman2" class="mb-0"
+          (expandedChange)="difficulty.set(Difficulty.midshipman)">
+          <span>Equipped with basic strategy and knows how to sink a ship.</span>
+          <br><br>
+          <span>This opponent will not be a pushover.</span>
+        </p>
+
+        <p ngxbAccordionContent contentId="captain2" class="mb-0" (expandedChange)="difficulty.set(Difficulty.captain)">
+          <span>Square off against a hardened veteran that has commanded ships through many battles.</span>
+          <br><br>
+          <span>Lock in, this will be a challenge.</span>
+        </p>
+
+        <p ngxbAccordionContent contentId="fleet-admiral2" class="mb-0"
+          (expandedChange)="difficulty.set(Difficulty.fleetAdmiral)">
+          <span>An expert in naval strategy and has developed a sixth sense for your ships' positions.</span>
+          <br><br>
+          <span>Do not expect to win.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="actions" class="d-flex gap-5 py-2 py-lg-3 justify-content-center">
+  <button class="confirm-button" (click)="start()">Start</button>
+  <button class="cancel-button" (click)="gameManager.screen.set(ScreenState.menu)">Cancel</button>
+</div>
+}
