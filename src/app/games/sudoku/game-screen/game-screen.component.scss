@@ -168,10 +168,9 @@
       z-index: calc(var(--ngxb-z-index-bump) * 10);
 
       > div {
-        background-color: var(--ngxb-color-primary);
+        background-color: var(--ngxb-color-background);
         border-radius: v.$unit-quarter;
         box-shadow: var(--ngxb-box-shadow-hard);
-        color: var(--ngxb-color-on-primary);
         font-weight: bold;
       }
     }
