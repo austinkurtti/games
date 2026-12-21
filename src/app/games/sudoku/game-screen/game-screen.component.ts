@@ -192,9 +192,9 @@ export class SudokuGameScreenComponent implements OnInit, OnDestroy {
                 break;
               }
             }
-          } else if (this.activeCell) {
+          } else if (!this.activeCell) {
             this.activeCellRow = this.activeCellCol = 0;
-            this.activeCell.active = true;
+            this.activeCell!.active = true;
           }
 
           // Immediately check for inputs that need to be disabled
