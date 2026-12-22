@@ -73,7 +73,7 @@ $radar-animation-name: kfRadar;
 
           .radar-ring {
             aspect-ratio: 1;
-            border: v.$unit-eighth solid var(--ngxb-color-positive);
+            border: v.$unit-eighth dashed var(--ngxb-color-positive);
             border-radius: 50%;
             position: absolute;
 

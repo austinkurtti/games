@@ -48,4 +48,21 @@ $color-warships-radar-yellow            : #ebde28;
   // Custom
   --ngxb-font-family-fancy: 'Black Ops One';
   --ngxb-color-radar-blue: #{$color-warships-radar-blue};
+
+  .ngxb-button {
+    border-radius: 0;
+    text-transform: uppercase;
+
+    &.subtle {
+      &:hover:not(:disabled) {
+        background-color: transparent;
+        border-color: transparent;
+        color: var(--ngxb-color-primary);
+      }
+    }
+  }
+
+  .dialog-content {
+    border-radius: 0;
+  }
 }
