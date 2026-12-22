@@ -1,6 +1,8 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgxbAccordionContentDirective, NgxbAccordionGroupDirective, NgxbAccordionHeaderDirective } from '@austinkurtti/ngx-burst/accordion';
+import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { take, timer } from 'rxjs';
 import { WarshipsImagePreloadService } from '../warships-image-preload.service';
 import { WarshipsManager } from '../warships-manager';
@@ -10,11 +12,14 @@ import { WarshipsDifficulty, WarshipsScreenState } from '../warships.models';
   selector: 'pbg-warships-new-game-screen',
   styleUrl: './new-game-screen.component.scss',
   templateUrl: './new-game-screen.component.html',
+  host: {
+    'class': 'w-full h-full flex items-center'
+  },
   imports: [
+    FaIconComponent,
     FormsModule,
-    NgxbAccordionContentDirective,
-    NgxbAccordionGroupDirective,
-    NgxbAccordionHeaderDirective
+    NgTemplateOutlet,
+    NgxbButtonDirective
   ]
 })
 export class WarshipsNewGameScreen {
@@ -27,6 +32,7 @@ export class WarshipsNewGameScreen {
   readonly preloadTotal = signal(0);
   readonly preloadProgress = signal(0);
 
+  ButtonType = NgxbButtonType;
   Difficulty = WarshipsDifficulty;
   ScreenState = WarshipsScreenState;
 

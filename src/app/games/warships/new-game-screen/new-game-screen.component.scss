@@ -1,112 +1,173 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 @use 'variables' as v;
 
-:host {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: center;
+// :host {
+  // display: flex;
+  // flex-direction: column;
+  // height: 100%;
+  // justify-content: center;
 
-  @media (orientation: portrait) {
-    #difficulties {
-      padding-left: v.$unit-half;
-      padding-right: v.$unit-half;
+  // @media (orientation: portrait) {
+  //   #difficulties {
+  //     padding-left: v.$unit-half;
+  //     padding-right: v.$unit-half;
 
-      @include ngxb.for-md-screens {
-        padding-left: 0;
-        padding-right: 0;
-      }
+  //     @include ngxb.for-md-screens {
+  //       padding-left: 0;
+  //       padding-right: 0;
+  //     }
 
-      .ak-accordion-group.d-landscape-none {
-        // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //     .ak-accordion-group.d-landscape-none {
+  //       // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
 
-        .ak-accordion-header {
-          // color: variables.$color-white;
+  //       .ak-accordion-header {
+  //         // color: variables.$color-white;
 
-          &.expanded {
-            // background-color: variables.$theme-accent-color-primary;
-            // color: variables.$color-navy;
-            font-weight: bold;
+  //         &.expanded {
+  //           // background-color: variables.$theme-accent-color-primary;
+  //           // color: variables.$color-navy;
+  //           font-weight: bold;
 
-            i {
-              // color: variables.$color-navy;
-            }
-          }
+  //           i {
+  //             // color: variables.$color-navy;
+  //           }
+  //         }
 
-          &:not(.expanded):not(:last-of-type) {
-            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-          }
+  //         &:not(.expanded):not(:last-of-type) {
+  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //         }
 
-          &:not(.expanded):hover {
-            // background-color: variables.$theme-bg-color-secondary;
-          }
-        }
+  //         &:not(.expanded):hover {
+  //           // background-color: variables.$theme-bg-color-secondary;
+  //         }
+  //       }
 
-        .ak-accordion-content {
-          &:not(:last-of-type) {
-            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-          }
-        }
-      }
-    }
-  }
+  //       .ak-accordion-content {
+  //         &:not(:last-of-type) {
+  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
 
-  @media (orientation: landscape) {
-    #difficulties {
-      .ak-accordion-group.d-portrait-none {
-        // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-        display: flex;
+  // @media (orientation: landscape) {
+  //   #difficulties {
+  //     .ak-accordion-group.d-portrait-none {
+  //       // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //       display: flex;
 
-        .ak-accordion-header {
-          // color: variables.$color-white;
-          // border-right: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //       .ak-accordion-header {
+  //         // color: variables.$color-white;
+  //         // border-right: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
 
-          &.expanded {
-            // background-color: variables.$theme-accent-color-primary;
-            // border-right-color: variables.$theme-accent-color-primary;
-            // color: variables.$color-navy;
-            font-weight: bold;
+  //         &.expanded {
+  //           // background-color: variables.$theme-accent-color-primary;
+  //           // border-right-color: variables.$theme-accent-color-primary;
+  //           // color: variables.$color-navy;
+  //           font-weight: bold;
 
-            i {
-              // color: variables.$color-navy;
-            }
-          }
+  //           i {
+  //             // color: variables.$color-navy;
+  //           }
+  //         }
 
-          &:not(:last-of-type) {
-            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-          }
+  //         &:not(:last-of-type) {
+  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  //         }
 
-          &:not(.expanded):hover {
-            // background-color: variables.$theme-bg-color-secondary;
-          }
+  //         &:not(.expanded):hover {
+  //           // background-color: variables.$theme-bg-color-secondary;
+  //         }
 
-          span {
-            text-wrap: nowrap;
-          }
-        }
-      }
-    }
-  }
+  //         span {
+  //           text-wrap: nowrap;
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
+
+  // h2 {
+  //   // font-family: variables.$industrial-font-family;
+  //   font-weight: 400;
+  // }
+
+  // #actions {
+  //   // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+  //   // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+
+  //   button {
+  //     font-size: calc(var(--ngxb-unit) * 1.25);
+
+  //     @include ngxb.for-md-screens {
+  //       font-size: calc(var(--ngxb-unit) * 1.5);
+  //     }
+
+  //     @include ngxb.for-lg-screens {
+  //       font-size: calc(var(--ngxb-unit) * 2);
+  //     }
+  //   }
+  // }
 
   h2 {
-    // font-family: variables.$industrial-font-family;
-    font-weight: 400;
+    font-family: var(--ngxb-font-family-fancy);
+    text-transform: uppercase;
   }
 
-  #actions {
-    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-    // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+  #difficulties {
+    border-top: v.$unit-eighth solid var(--ngxb-color-positive);
+    border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
 
-    button {
-      font-size: calc(var(--ngxb-unit) * 1.25);
+    .container {
+      background-color: var(--ngxb-color-positive);
 
-      @include ngxb.for-md-screens {
-        font-size: calc(var(--ngxb-unit) * 1.5);
+      .difficulty-container {
+        background-color: var(--ngxb-color-background);
+
+        .difficulty {
+          border-radius: 0;
+          cursor: pointer;
+          padding: v.$unit-2x;
+
+          input[type=radio] {
+            height: 0;
+            margin: 0;
+            opacity: 0;
+            position: absolute;
+            width: 0;
+          }
+
+          .difficulty-radio {
+            color: var(--ngxb-color-positive);
+          }
+
+          .fill-bar-outer {
+            border: v.$unit-eighth solid var(--ngxb-color-positive);
+            height: calc(v.$unit * .9);
+            padding: 1px;
+            width: 50%;
+
+            .fill-bar-inner {
+              background-color: var(--ngxb-color-positive);
+              height: 100%;
+            }
+          }
+        }
       }
+    }
+  }
 
-      @include ngxb.for-lg-screens {
-        font-size: calc(var(--ngxb-unit) * 2);
-      }
+  button {
+    font-size: calc(var(--ngxb-unit) * 1.25);
+    height: auto;
+
+    @include ngxb.for-md-screens {
+      font-size: calc(var(--ngxb-unit) * 1.5);
+    }
+
+    @include ngxb.for-lg-screens {
+      font-size: calc(var(--ngxb-unit) * 2);
     }
   }
 
@@ -115,20 +176,20 @@
     width: 50vw;
 
     #progress-text {
-      // color: variables.$color-warships-radar-green;
+      color: var(--ngxb-color-positive);
       margin-bottom: v.$unit-quarter;
     }
 
     #progress-outer {
-      // border: 2px solid variables.$color-warships-radar-green;
+      border: v.$unit-eighth solid var(--ngxb-color-positive);
       height: v.$unit-half;
       padding: 1px;
       width: 100%;
 
       #progress-inner {
-        // background-color: variables.$color-warships-radar-green;
+        background-color: var(--ngxb-color-positive);
         height: 100%;
       }
     }
   }
-}
+// }
