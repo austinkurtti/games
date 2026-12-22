@@ -1,13 +1,11 @@
-@use 'sass:math';
-
-@use 'variables';
+@use 'variables' as v;
 
 .setting-group {
-  background-color: variables.$theme-bg-color-secondary;
-  border-radius: math.div(variables.$base-size, 4);
+  // background-color: variables.$theme-bg-color-secondary;
+  border-radius: v.$unit-quarter;
 
   &:not(:first-child) {
-    margin-top: variables.$base-size;
+    margin-top: v.$unit;
   }
 
   h5 {

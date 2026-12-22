@@ -1,36 +1,33 @@
-@use 'sass:color';
-@use 'sass:math';
-
-@use 'variables';
-@use 'mixins';
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
 
 :host {
   border-bottom-style: solid;
-  border-bottom-width: math.div(variables.$base-size, 8);
+  border-bottom-width: v.$unit-eighth;
   border-top-style: solid;
-  border-top-width: math.div(variables.$base-size, 8);
+  border-top-width: v.$unit-eighth;
   box-sizing: border-box;
-  height: variables.$base-size * 6;
+  height: v.$unit-6x;
 
   // core
   &[data-type="1"] {
-    background-color: color.mix(variables.$color-warships-radar-green, variables.$color-navy, $weight: 25%);
-    border-bottom-color: variables.$color-warships-radar-green;
-    border-top-color: variables.$color-warships-radar-green;
+    // background-color: color.mix(variables.$color-warships-radar-green, variables.$color-navy, $weight: 25%);
+    // border-bottom-color: variables.$color-warships-radar-green;
+    // border-top-color: variables.$color-warships-radar-green;
 
     #newsflash-message {
-      color: variables.$color-warships-radar-green;
+      // color: variables.$color-warships-radar-green;
     }
   }
 
   // shipSank
   &[data-type="2"] {
-    background-color: color.mix(variables.$color-warships-radar-red, variables.$color-navy, $weight: 25%);
-    border-bottom-color: variables.$color-warships-radar-red;
-    border-top-color: variables.$color-warships-radar-red;
+    // background-color: color.mix(variables.$color-warships-radar-red, variables.$color-navy, $weight: 25%);
+    // border-bottom-color: variables.$color-warships-radar-red;
+    // border-top-color: variables.$color-warships-radar-red;
 
     #newsflash-message {
-      color: variables.$color-warships-radar-red;
+      // color: variables.$color-warships-radar-red;
     }
   }
 
@@ -40,15 +37,15 @@
     height: 100%;
 
     #newsflash-message {
-      font-family: variables.$industrial-font-family;
-      font-size: variables.$default-font-size * 2;
+      // font-family: variables.$industrial-font-family;
+      font-size: v.$unit-2x;
 
-      @include mixins.for-md-screens {
-        font-size: variables.$default-font-size * 2.5;
+      @include ngxb.for-md-screens {
+        font-size: calc(var(--ngxb-unit) * 2.5);
       }
 
-      @include mixins.for-lg-screens {
-        font-size: variables.$default-font-size * 3;
+      @include ngxb.for-lg-screens {
+        font-size: v.$unit-3x;
       }
     }
   }

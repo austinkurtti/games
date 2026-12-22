@@ -7,6 +7,7 @@
 // --------------------------------------------------------
 $unit-eighth                            : calc(var(--ngxb-unit) / 8);
 $unit-quarter                           : calc(var(--ngxb-unit) / 4);
+$unit-third                             : calc(var(--ngxb-unit) / 3);
 $unit-half                              : calc(var(--ngxb-unit) / 2);
 $unit                                   : var(--ngxb-unit, 1rem);
 $unit-2x                                : calc(var(--ngxb-unit) * 2);
@@ -16,6 +17,7 @@ $unit-5x                                : calc(var(--ngxb-unit) * 5);
 $unit-6x                                : calc(var(--ngxb-unit) * 6);
 $unit-7x                                : calc(var(--ngxb-unit) * 7);
 $unit-8x                                : calc(var(--ngxb-unit) * 8);
+$unit-10x                               : calc(var(--ngxb-unit) * 10);
 $unit-12x                               : calc(var(--ngxb-unit) * 12);
 
 $breakpoint-sm                          : ngxb.$breakpoint-sm;

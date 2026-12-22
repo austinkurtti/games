@@ -1,9 +1,5 @@
-@use 'sass:color';
-@use 'sass:math';
-
-@use 'variables';
-@use 'functions';
-@use 'mixins';
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
 
 $drag-message-duration: 2s;
 $drag-message-timing: ease-in-out;
@@ -145,7 +141,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
   @media (orientation: portrait) {
     // Restrict grid max-width based on view height (fwr width restriction works better with flex parent and aspect-ratio)
-    $grid-max-width: calc(100vh - variables.$base-size * 27); // 27 = 5 (#topbar height rounded up) + 11 (#bottombar height rounded up) + 8 (#grid-container top padding) + 3 (#grid-container bottom padding)
+    $grid-max-width: calc(100vh - var(--ngxb-unit) * 27); // 27 = 5 (#topbar height rounded up) + 11 (#bottombar height rounded up) + 8 (#grid-container top padding) + 3 (#grid-container bottom padding)
 
     flex-direction: column;
 
@@ -193,22 +189,22 @@ $drag-message-arrow-name: kfDragMessageArrow;
       display: block;
 
       #sidebar-content {
-        width: variables.$base-size * 18; // 18 = 16 (.deployable-ship img width) + 2 (.sidebar-section x padding)
+        width: calc(var(--ngxb-unit) * 18); // 18 = 16 (.deployable-ship img width) + 2 (.sidebar-section x padding)
 
-        @include mixins.for-lg-screens {
-          width: variables.$base-size * 22; // 22 = 20 (.deployable-ship img width) + 2 (.sidebar-section x padding)
+        @include ngxb.for-lg-screens {
+          width: calc(var(--ngxb-unit) * 22); // 22 = 20 (.deployable-ship img width) + 2 (.sidebar-section x padding)
         }
 
         .deployable-ship {
 
           // Ship images should maintain height:width ratio of 1:3.2
           img {
-            height: variables.$base-size * 5;
-            width: variables.$base-size * 16;
+            height: calc(var(--ngxb-unit) * 5);
+            width: calc(var(--ngxb-unit) * 16);
 
-            @include mixins.for-lg-screens {
-              height: variables.$base-size * 6.25;
-              width: variables.$base-size * 20;
+            @include ngxb.for-lg-screens {
+              height: calc(var(--ngxb-unit) * 6.25);
+              width: calc(var(--ngxb-unit) * 20);
             }
           }
         }
@@ -216,10 +212,10 @@ $drag-message-arrow-name: kfDragMessageArrow;
     }
 
     #grid-container {
-      $grid-max-height: calc(100vh - variables.$base-size * 8); // 8 = 6 (#grid-container top padding) + 2 (#grid-container bottom padding)
-      $grid-max-height-lg: calc(100vh - variables.$base-size * 11); // 11 = 8 (#grid-container lg top padding) + 3 (#grid-container lg bottom padding)
-      $grid-max-width: calc(100vw - variables.$base-size * 26); // 26 = 22 (#sidebar width) + 2 (#grid-container start padding) + 2 (#grid-container end padding)
-      $grid-max-width-lg: calc(100vw - variables.$base-size * 28); // 28 = 22 (#sidebar width) + 3 (#grid-container lg start padding) + 3 (#grid-container lg end padding)
+      $grid-max-height: calc(100vh - var(--ngxb-unit) * 8); // 8 = 6 (#grid-container top padding) + 2 (#grid-container bottom padding)
+      $grid-max-height-lg: calc(100vh - var(--ngxb-unit) * 11); // 11 = 8 (#grid-container lg top padding) + 3 (#grid-container lg bottom padding)
+      $grid-max-width: calc(100vw - var(--ngxb-unit) * 26); // 26 = 22 (#sidebar width) + 2 (#grid-container start padding) + 2 (#grid-container end padding)
+      $grid-max-width-lg: calc(100vw - var(--ngxb-unit) * 28); // 28 = 22 (#sidebar width) + 3 (#grid-container lg start padding) + 3 (#grid-container lg end padding)
 
       display: block;
 
@@ -227,7 +223,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
         max-height: $grid-max-height;
         max-width: $grid-max-width;
 
-        @include mixins.for-lg-screens {
+        @include ngxb.for-lg-screens {
           max-height: $grid-max-height-lg;
           max-width: $grid-max-width-lg;
         }
@@ -237,7 +233,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
         max-height: $grid-max-height;
         max-width: $grid-max-width;
 
-        @include mixins.for-lg-screens {
+        @include ngxb.for-lg-screens {
           max-height: $grid-max-height-lg;
           max-width: $grid-max-width-lg;
         }
@@ -250,56 +246,56 @@ $drag-message-arrow-name: kfDragMessageArrow;
   }
 
   #topbar {
-    border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
   }
 
   #sidebar {
-    border-right: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-right: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
     height: 100vh;
 
     #sidebar-content {
       .sidebar-section:not(:last-child) {
-        border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+        // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
       }
 
       .deployable-ship {
-        background-color: variables.$theme-bg-color-secondary;
+        // background-color: variables.$theme-bg-color-secondary;
         cursor: grab;
 
         &:not(:first-child) {
-          margin-top: variables.$base-size;
+          margin-top: var(--ngxb-unit);
         }
 
         &:hover {
-          outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
+          // outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
         }
 
         .ship-info {
           pointer-events: none;
-          top: variables.$base-size;
+          top: var(--ngxb-unit);
 
           &.ship-name {
-            left: variables.$base-size;
+            left: var(--ngxb-unit);
           }
 
           &.ship-length {
-            right: variables.$base-size;
+            right: var(--ngxb-unit);
           }
         }
       }
 
       #drag-ships-message {
-        left: variables.$base-size * 8;
+        left: v.$unit-8x;
         pointer-events: none;
-        top: variables.$base-size * 6;
+        top: v.$unit-6x;
 
         i:first-child {
           animation-duration: $drag-message-duration;
           animation-name: $drag-message-hand-sidebar-name;
           animation-iteration-count: infinite;
           animation-timing-function: $drag-message-timing;
-          color: variables.$theme-accent-color-primary;
-          width: variables.$base-size * 2;
+          // color: variables.$theme-accent-color-primary;
+          width: v.$unit-2x;
           will-change: opacity, transform;
 
           @media (prefers-reduced-motion) {
@@ -338,7 +334,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
           animation-name: $drag-message-arrow-name;
           animation-iteration-count: infinite;
           animation-timing-function: $drag-message-timing;
-          color: variables.$theme-accent-color-primary;
+          // color: variables.$theme-accent-color-primary;
           will-change: opacity;
 
           @media (prefers-reduced-motion) {
@@ -348,7 +344,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
       }
 
       #event-log-toggle {
-        height: variables.$base-size * 3;
+        height: v.$unit-3x;
 
         i.collapsed {
           transform: rotate(270deg);
@@ -358,40 +354,40 @@ $drag-message-arrow-name: kfDragMessageArrow;
   }
 
   #grid-container {
-    $grid-padding: (variables.$base-size * 6) (variables.$base-size * 2) (variables.$base-size * 2) (variables.$base-size * 2);
-    $grid-padding-lg: (variables.$base-size * 8) (variables.$base-size * 3) (variables.$base-size * 3) (variables.$base-size * 3);
+    $grid-padding: v.$unit-6x v.$unit-2x v.$unit-2x v.$unit-2x;
+    $grid-padding-lg: v.$unit-8x v.$unit-3x v.$unit-3x v.$unit-3x;
 
     box-sizing: border-box;
     padding: $grid-padding;
     position: relative;
     width: 100%;
 
-    @include mixins.for-lg-screens {
+    @include ngxb.for-lg-screens {
       padding: $grid-padding-lg;
     }
 
     #game-info {
       display: grid;
-      color: variables.$color-warships-radar-green;
-      grid-gap: math.div(variables.$base-size, 4);
+      // color: variables.$color-warships-radar-green;
+      grid-gap: v.$unit-quarter;
       grid-template-columns: 1fr 2fr;
-      left: variables.$base-size;
+      left: v.$unit;
       pointer-events: none;
-      top: variables.$base-size;
+      top: v.$unit;
 
       .highlight {
-        background-color: variables.$color-warships-radar-green;
-        color: variables.$color-navy;
-        padding-left: math.div(variables.$base-size, 8);
-        padding-right: math.div(variables.$base-size, 8);
+        // background-color: variables.$color-warships-radar-green;
+        // color: variables.$color-navy;
+        padding-left: v.$unit-eighth;
+        padding-right: v.$unit-eighth;
         text-align: end;
       }
     }
 
     #grid {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(variables.$color-blue, variables.$color-warships-radar-blue);
-      border: 1px solid variables.$theme-font-color-normal;
+      // background: radial-gradient(variables.$color-blue, variables.$color-warships-radar-blue);
+      // border: 1px solid variables.$theme-font-color-normal;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       grid-template-rows: repeat(10, 1fr);
@@ -400,7 +396,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
       &.player-turn {
         .sector:not(.targeted):hover {
-          background-color: color.mix(variables.$color-warships-radar-green, transparent);
+          // background-color: color.mix(variables.$color-warships-radar-green, transparent);
           cursor: crosshair;
         }
       }
@@ -408,23 +404,23 @@ $drag-message-arrow-name: kfDragMessageArrow;
       #grid-col-labels {
         display: grid;
         grid-template-columns: repeat(10, 1fr);
-        height: variables.$base-size * 2;
+        height: v.$unit-2x;
         position: absolute;
-        top: -(variables.$base-size * 2);
+        top: calc(v.$unit-2x * -1);
         width: 100%;
 
         .grid-col-label {
           align-self: center;
-          font-family: variables.$industrial-font-family;
-          font-size: variables.$default-font-size;
+          // font-family: variables.$industrial-font-family;
+          // font-size: variables.$default-font-size;
           text-align: center;
 
-          @include mixins.for-md-screens {
-            font-size: variables.$default-font-size * 1.5;
+          @include ngxb.for-md-screens {
+            font-size: calc(var(--ngxb-unit) * 1.5);
           }
 
-          @include mixins.for-lg-screens {
-            font-size: variables.$default-font-size * 2;
+          @include ngxb.for-lg-screens {
+            font-size: calc(var(--ngxb-unit) * 2);
           }
         }
       }
@@ -433,40 +429,40 @@ $drag-message-arrow-name: kfDragMessageArrow;
         display: grid;
         grid-template-rows: repeat(10, 1fr);
         height: 100%;
-        left: -(variables.$base-size * 2);
+        left: calc(v.$unit-2x * -1);
         position: absolute;
-        width: variables.$base-size * 2;
+        width: v.$unit-2x;
 
         .grid-row-label {
           align-self: center;
-          font-family: variables.$industrial-font-family;
-          font-size: variables.$default-font-size;
+          // font-family: variables.$industrial-font-family;
+          // font-size: variables.$default-font-size;
           text-align: center;
 
-          @include mixins.for-md-screens {
-            font-size: variables.$default-font-size * 1.5;
+          @include ngxb.for-md-screens {
+            font-size: calc(var(--ngxb-unit) * 1.5);
           }
 
-          @include mixins.for-lg-screens {
-            font-size: variables.$default-font-size * 2;
+          @include ngxb.for-lg-screens {
+            font-size: calc(var(--ngxb-unit) * 2);
           }
         }
       }
 
       .sector {
         aspect-ratio: 1 / 1;
-        border: 1px solid variables.$theme-font-color-normal;
+        // border: 1px solid variables.$theme-font-color-normal;
         box-sizing: border-box;
       }
 
       #deployable-ship-placeholder {
-        background-color: variables.$color-warships-radar-green;
+        // background-color: variables.$color-warships-radar-green;
         pointer-events: none;
         position: absolute;
       }
 
       .deployed-ship {
-        border: 1px solid variables.$theme-font-color-normal;
+        // border: 1px solid variables.$theme-font-color-normal;
 
         &[draggable=true] {
           cursor: grab;
@@ -491,7 +487,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
       top: 0;
       width: 100%;
 
-      @include mixins.for-lg-screens {
+      @include ngxb.for-lg-screens {
         padding: $grid-padding-lg;
       }
 
@@ -509,36 +505,36 @@ $drag-message-arrow-name: kfDragMessageArrow;
           box-sizing: border-box;
 
           .fa-map-marker {
-            font-size: variables.$default-font-size * 1.25;
+            font-size: calc(var(--ngxb-unit) * 1.25);
 
-            @include mixins.for-md-screens {
-              font-size: variables.$default-font-size * 1.5;
+            @include ngxb.for-md-screens {
+              font-size: calc(var(--ngxb-unit) * 1.5);
             }
 
-            @include mixins.for-lg-screens {
-              font-size: variables.$default-font-size * 2;
+            @include ngxb.for-lg-screens {
+              font-size: calc(var(--ngxb-unit) * 2);
             }
 
             &.miss {
-              color: variables.$color-white;
+              // color: variables.$color-white;
             }
 
             &.hit {
-              color: variables.$color-warships-radar-red;
+              // color: variables.$color-warships-radar-red;
             }
           }
         }
 
         .fa-crosshairs {
-          color: variables.$color-warships-radar-red;
-          font-size: variables.$default-font-size * 1.5;
+          // color: variables.$color-warships-radar-red;
+          font-size: calc(var(--ngxb-unit) * 1.5);
 
-          @include mixins.for-md-screens {
-            font-size: variables.$default-font-size * 2;
+          @include ngxb.for-md-screens {
+            font-size: calc(var(--ngxb-unit) * 2);
           }
 
-          @include mixins.for-lg-screens {
-            font-size: variables.$default-font-size * 3;
+          @include ngxb.for-lg-screens {
+            font-size: calc(var(--ngxb-unit) * 3);
           }
         }
       }
@@ -547,30 +543,30 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
   #bottombar {
     .bottombar-section {
-      border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+      // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
     }
 
     #drag-ships-message {
-      left: calc(50vw - (variables.$base-size * 2.25));
+      left: calc(50vw - (var(--ngxb-unit) * 2.25));
       pointer-events: none;
-      top: variables.$base-size * 3;
+      top: v.$unit-3x;
       transform: rotate(-90deg);
-      z-index: variables.$z-index-bump;
+      z-index: var(--ngxb-z-index-bump);
 
-      @include mixins.for-md-screens {
-        top: variables.$base-size * 3.5;
+      @include ngxb.for-md-screens {
+        top: calc(var(--ngxb-unit) * 3.5);
       }
 
-      @include mixins.for-lg-screens {
-        top: variables.$base-size * 4;
+      @include ngxb.for-lg-screens {
+        top: v.$unit-4x;
       }
 
       i:first-child {
         animation-duration: $drag-message-duration;
         animation-iteration-count: infinite;
         animation-timing-function: $drag-message-timing;
-        color: variables.$theme-accent-color-primary;
-        width: variables.$base-size * 2;
+        // color: variables.$theme-accent-color-primary;
+        width: v.$unit-2x;
         will-change: opacity, transform;
 
         @media (prefers-reduced-motion) {
@@ -610,7 +606,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
         animation-name: $drag-message-arrow-name;
         animation-iteration-count: infinite;
         animation-timing-function: $drag-message-timing;
-        color: variables.$theme-accent-color-primary;
+        // color: variables.$theme-accent-color-primary;
         will-change: opacity;
 
         @media (prefers-reduced-motion) {
@@ -620,110 +616,110 @@ $drag-message-arrow-name: kfDragMessageArrow;
     }
 
     .deployable-ship {
-      background-color: variables.$theme-bg-color-secondary;
+      // background-color: variables.$theme-bg-color-secondary;
       cursor: grab;
       display: inline-block;
 
       &:not(:last-child) {
-        margin-right: variables.$base-size * .5;
+        margin-right: calc(var(--ngxb-unit) * .5);
 
-        @include mixins.for-md-screens {
-          margin-right: variables.$base-size * .75;
+        @include ngxb.for-md-screens {
+          margin-right: calc(var(--ngxb-unit) * .75);
         }
 
-        @include mixins.for-lg-screens {
-          margin-right: variables.$base-size;
+        @include ngxb.for-lg-screens {
+          margin-right: v.$unit;
         }
       }
 
       &:hover {
-        outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
+        // outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
       }
 
       .ship-info {
-        font-size: variables.$default-font-size * .65;
-        left: math.div(variables.$base-size, 4);
+        font-size: calc(var(--ngxb-unit) * .65);
+        left: v.$unit-quarter;
         pointer-events: none;
         position: absolute;
 
-        @include mixins.for-md-screens {
-          left: math.div(variables.$base-size, 3);
+        @include ngxb.for-md-screens {
+          left: v.$unit-third;
         }
 
-        @include mixins.for-lg-screens {
-          left: math.div(variables.$base-size, 2);
+        @include ngxb.for-lg-screens {
+          left: v.$unit-half;
         }
 
         &.ship-name {
           text-wrap: nowrap;
-          top: math.div(variables.$base-size, 4);
+          top: v.$unit-quarter;
         }
 
         &.ship-length {
-          top: variables.$base-size;
+          top: v.$unit;
         }
 
-        @include mixins.for-md-screens {
-          font-size: variables.$default-font-size * .8;
+        @include ngxb.for-md-screens {
+          font-size: calc(var(--ngxb-unit) * .8);
         }
       }
 
       img {
         // Scale img proportionally to scren width while maintaining original height:width ratio of 1:3.2
-        height: calc(((100vw - variables.$base-size * 4) / 5) / 3.2);
-        padding-top: variables.$base-size * 1.5;
-        width: calc((100vw - variables.$base-size * 4) / 5);
+        height: calc(((100vw - var(--ngxb-unit) * 4) / 5) / 3.2);
+        padding-top: calc(var(--ngxb-unit) * 1.5);
+        width: calc((100vw - var(--ngxb-unit) * 4) / 5);
 
-        @include mixins.for-md-screens {
-          height: calc(((100vw - variables.$base-size * 5) / 5) / 3.2);
-          width: calc((100vw - variables.$base-size * 5) / 5);
+        @include ngxb.for-md-screens {
+          height: calc(((100vw - var(--ngxb-unit) * 5) / 5) / 3.2);
+          width: calc((100vw - var(--ngxb-unit) * 5) / 5);
         }
 
-        @include mixins.for-lg-screens {
-          height: calc(((100vw - variables.$base-size * 6) / 5) / 3.2);
-          width: calc((100vw - variables.$base-size * 6) / 5);
+        @include ngxb.for-lg-screens {
+          height: calc(((100vw - var(--ngxb-unit) * 6) / 5) / 3.2);
+          width: calc((100vw - var(--ngxb-unit) * 6) / 5);
         }
       }
     }
 
     .menu-host {
-      height: variables.$base-size * 4;
-      padding: variables.$base-size;
+      height: v.$unit-4x;
+      padding: v.$unit;
 
       &:not(:first-child) {
-        border-left: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+        // border-left: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
       }
 
       span {
-        font-size: variables.$default-font-size;
+        font-size: v.$unit;
 
-        @include mixins.for-md-screens {
-          font-size: variables.$default-font-size * 1.25;
+        @include ngxb.for-md-screens {
+          font-size: calc(var(--ngxb-unit) * 1.25);
         }
       }
 
       i.fa-caret-up {
-        font-size: variables.$default-font-size * 1.5;
+        font-size: calc(var(--ngxb-unit) * 1.5);
 
-        @include mixins.for-md-screens {
-          font-size: variables.$default-font-size * 2;
+        @include ngxb.for-md-screens {
+          font-size: calc(var(--ngxb-unit) * 2);
         }
       }
     }
 
     [role=menu] {
-      margin-top: math.div(variables.$base-size, 8) * -1; // Nudge menus up by bottombar-section border width
-      padding: variables.$base-size;
+      margin-top: calc(v.$unit-eighth * -1); // Nudge menus up by bottombar-section border width
+      padding: v.$unit;
 
       ak-warships-fleet-status {
-        width: variables.$base-size * 20;
+        width: calc(var(--ngxb-unit) * 20);
       }
 
       #event-log {
         height: 25vh;
         width: 60vw;
 
-        @include mixins.for-md-screens {
+        @include ngxb.for-md-screens {
           width: 50vw;
         }
       }
@@ -746,20 +742,20 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
     &::after {
       animation: rotateGradient 3s linear infinite;
-      background: conic-gradient(from var(--gradient-angle),
-        variables.$color-navy,
-        variables.$color-navy,
-        variables.$color-navy,
-        variables.$color-navy,
-        variables.$color-navy,
-        variables.$color-warships-radar-green
-      );
-      bottom: -(math.div(variables.$base-size, 4));
+      // background: conic-gradient(from var(--gradient-angle),
+      //   variables.$color-navy,
+      //   variables.$color-navy,
+      //   variables.$color-navy,
+      //   variables.$color-navy,
+      //   variables.$color-navy,
+      //   variables.$color-warships-radar-green
+      // );
+      bottom: calc(v.$unit-quarter * -1);
       content: '';
-      left: -(math.div(variables.$base-size, 4));
+      left: calc(v.$unit-quarter * -1);
       position: absolute;
-      right: -(math.div(variables.$base-size, 4));
-      top: -(math.div(variables.$base-size, 4));
+      right: calc(v.$unit-quarter * -1);
+      top: calc(v.$unit-quarter * -1);
       z-index: -1;
     }
   }
@@ -770,7 +766,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
     padding: 0;
 
     li:nth-child(even) {
-      background-color: variables.$theme-bg-color-secondary;
+      // background-color: variables.$theme-bg-color-secondary;
     }
   }
 }

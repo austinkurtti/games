@@ -1,11 +1,5 @@
-@use 'sass:color';
-@use 'sass:math';
-
-@use 'variables';
-@use 'functions';
-@use 'mixins';
-
-$red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$color-sky, 3, $prefer: 'darken');
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
 
 :host {
   display: block;
@@ -18,15 +12,15 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
   }
 
   h1 {
-    font-family: variables.$industrial-font-family;
+    // font-family: variables.$industrial-font-family;
     font-weight: normal;
 
     &.victory {
-      color: variables.$color-warships-radar-green;
+      // color: variables.$color-warships-radar-green;
     }
 
     &.defeat {
-      color: variables.$color-warships-radar-red;
+      // color: variables.$color-warships-radar-red;
     }
   }
 
@@ -35,22 +29,21 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
     flex-grow: 1;
     height: auto;
     margin: auto;
-    padding: variables.$base-size;
+    padding: v.$unit;
     position: relative;
 
-    @include mixins.for-md-screens {
-      padding: variables.$base-size * 1.5;
+    @include ngxb.for-md-screens {
+      padding: calc(var(--ngxb-unit) * 1.5);
     }
 
-    @include mixins.for-lg-screens {
-      padding: variables.$base-size * 2;
+    @include ngxb.for-lg-screens {
+      padding: v.$unit-2x;
     }
 
     .grid {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(variables.$color-blue,
-          variables.$color-warships-radar-blue );
-      border: 1px solid variables.$theme-font-color-normal;
+      // background: radial-gradient(variables.$color-blue, variables.$color-warships-radar-blue);
+      // border: 1px solid variables.$theme-font-color-normal;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       grid-template-rows: repeat(10, 1fr);
@@ -60,89 +53,89 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
       position: relative;
 
       #grid-col-labels {
-        color: variables.$theme-font-color-normal;
+        // color: variables.$theme-font-color-normal;
         display: grid;
         grid-template-columns: repeat(10, 1fr);
-        height: variables.$base-size;
+        height: v.$unit;
         position: absolute;
-        top: -(variables.$base-size);
+        top: calc(v.$unit * -1);
         width: 100%;
 
-        @include mixins.for-md-screens {
-          height: variables.$base-size * 1.5;
-          top: -(variables.$base-size * 1.5);
+        @include ngxb.for-md-screens {
+          height: calc(var(--ngxb-unit) * 1.5);
+          top: calc(var(--ngxb-unit) * -1.5);
         }
 
-        @include mixins.for-lg-screens {
-          height: variables.$base-size * 2;
-          top: -(variables.$base-size * 2);
+        @include ngxb.for-lg-screens {
+          height: v.$unit-2x;
+          top: calc(v.$unit-2x * -1);
         }
 
         .grid-col-label {
           align-self: center;
-          font-family: variables.$industrial-font-family;
-          font-size: variables.$default-font-size * .7;
-          line-height: variables.$default-font-size * .7;
+          // font-family: variables.$industrial-font-family;
+          font-size: calc(var(--ngxb-unit) * .7);
+          line-height: calc(var(--ngxb-unit) * .7);
           text-align: center;
 
-          @include mixins.for-md-screens {
-            font-size: variables.$default-font-size * .9;
-            line-height: variables.$default-font-size * .9;
+          @include ngxb.for-md-screens {
+            font-size: calc(var(--ngxb-unit) * .9);
+            line-height: calc(var(--ngxb-unit) * .9);
           }
 
-          @include mixins.for-lg-screens {
-            font-size: variables.$default-font-size * 1.5;
-            line-height: variables.$default-font-size * 1.5;
+          @include ngxb.for-lg-screens {
+            font-size: calc(var(--ngxb-unit) * 1.5);
+            line-height: calc(var(--ngxb-unit) * 1.5);
           }
         }
       }
 
       #grid-row-labels {
-        color: variables.$theme-font-color-normal;
+        // color: variables.$theme-font-color-normal;
         display: grid;
         grid-template-rows: repeat(10, 1fr);
         height: 100%;
-        left: -(variables.$base-size);
+        left: calc(v.$unit * -1);
         position: absolute;
-        width: variables.$base-size;
+        width: v.$unit;
 
-        @include mixins.for-md-screens {
-          left: -(variables.$base-size * 1.5);
-          width: variables.$base-size * 1.5;
+        @include ngxb.for-md-screens {
+          left: calc(var(--ngxb-unit) * -1.5);
+          width: calc(var(--ngxb-unit) * 1.5);
         }
 
-        @include mixins.for-lg-screens {
-          left: -(variables.$base-size * 2);
-          width: variables.$base-size * 2;
+        @include ngxb.for-lg-screens {
+          left: calc(v.$unit-2x * -1);
+          width: v.$unit-2x;
         }
 
         .grid-row-label {
           align-self: center;
-          font-family: variables.$industrial-font-family;
-          font-size: variables.$default-font-size * .7;
-          line-height: variables.$default-font-size * .7;
+          // font-family: variables.$industrial-font-family;
+          font-size: calc(var(--ngxb-unit) * .7);
+          line-height: calc(var(--ngxb-unit) * .7);
           text-align: center;
 
-          @include mixins.for-md-screens {
-            font-size: variables.$default-font-size * .9;
-            line-height: variables.$default-font-size * .9;
+          @include ngxb.for-md-screens {
+            font-size: calc(var(--ngxb-unit) * .9);
+            line-height: calc(var(--ngxb-unit) * .9);
           }
 
-          @include mixins.for-lg-screens {
-            font-size: variables.$default-font-size * 1.5;
-            line-height: variables.$default-font-size * 1.5;
+          @include ngxb.for-lg-screens {
+            font-size: calc(var(--ngxb-unit) * 1.5);
+            line-height: calc(var(--ngxb-unit) * 1.5);
           }
         }
       }
 
       .sector {
         aspect-ratio: 1 / 1;
-        border: 1px solid variables.$theme-font-color-normal;
+        // border: 1px solid variables.$theme-font-color-normal;
         box-sizing: border-box;
       }
 
       .deployed-ship {
-        border: 1px solid variables.$theme-font-color-normal;
+        // border: 1px solid variables.$theme-font-color-normal;
 
         img {
           // sepia filter to add color, rotate hue to make it green, then boost saturation
@@ -157,18 +150,18 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
       box-sizing: border-box;
       height: 100%;
       left: 0;
-      padding: variables.$base-size;
+      padding: v.$unit;
       pointer-events: none;
       position: absolute;
       top: 0;
       width: 100%;
 
-      @include mixins.for-md-screens {
-        padding: variables.$base-size * 1.5;
+      @include ngxb.for-md-screens {
+        padding: calc(var(--ngxb-unit) * 1.5);
       }
 
-      @include mixins.for-lg-screens {
-        padding: variables.$base-size * 2;
+      @include ngxb.for-lg-screens {
+        padding: v.$unit-2x;
       }
 
       #sector-overlays {
@@ -187,22 +180,22 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
           box-sizing: border-box;
 
           .fa-map-marker {
-            font-size: variables.$default-font-size * .6;
+            font-size: calc(var(--ngxb-unit) * .6);
 
             &.miss {
-              color: variables.$color-white;
+              // color: variables.$color-white;
             }
 
             &.hit {
-              color: variables.$color-warships-radar-red;
+              // color: variables.$color-warships-radar-red;
             }
 
-            @include mixins.for-md-screens {
-              font-size: variables.$default-font-size * .8;
+            @include ngxb.for-md-screens {
+              font-size: calc(var(--ngxb-unit) * .8);
             }
 
-            @include mixins.for-lg-screens {
-              font-size: variables.$default-font-size;
+            @include ngxb.for-lg-screens {
+              font-size: v.$unit;
             }
           }
         }
@@ -211,18 +204,18 @@ $red-on-grid: functions.adjust-to-contrast(variables.$color-red, variables.$colo
   }
 
   #actions {
-    border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-    border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
 
     button {
-      font-size: variables.$default-font-size * 1.25;
+      font-size: calc(var(--ngxb-unit) * 1.25);
 
-      @include mixins.for-md-screens {
-        font-size: variables.$default-font-size * 1.5;
+      @include ngxb.for-md-screens {
+        font-size: calc(var(--ngxb-unit) * 1.5);
       }
 
-      @include mixins.for-lg-screens {
-        font-size: variables.$default-font-size * 2;
+      @include ngxb.for-lg-screens {
+        font-size: calc(var(--ngxb-unit) * 2);
       }
     }
   }

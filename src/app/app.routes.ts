@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { PbgNotFoundComponent } from './features/not-found/not-found.component';
 import { PbgLibraryComponent } from './games/library.component';
 import { SudokuComponent } from './games/sudoku/sudoku.component';
+import { WarshipsComponent } from './games/warships/warships.component';
 
 export const routes: Routes = [
   {
@@ -15,11 +16,11 @@ export const routes: Routes = [
     title: 'Sudoku',
     component: SudokuComponent
   },
-  // {
-  //     path: 'warships',
-  //     title: 'Warships',
-  //     // component: WarshipsComponent
-  // },
+  {
+      path: 'warships',
+      title: 'Warships',
+      component: WarshipsComponent
+  },
   {
     path: '**',
     title: '404 - Not Found',

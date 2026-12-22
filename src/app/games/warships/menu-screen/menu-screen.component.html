@@ -1,5 +1,5 @@
-<div id="menu-bg" class="d-flex h-100 w-100 position-absolute">
-  <div id="menu-bg-left" class="d-none d-lg-flex flex-column ps-2 pt-2">
+<div id="menu-bg" class="absolute flex h-full w-full">
+  <div id="menu-bg-left" class="hidden lg:flex flex-col ps-2 pt-2">
     <div class="bg-text-top mb-2">
       <div class="ms-2">INPUTS LOG</div>
       <div>NT</div>
@@ -9,7 +9,7 @@
       <div class="highlight">0.0</div>
       <div>deg</div>
 
-      <div>SPEED<i class="fas fa-caret-up ms-2"></i></div>
+      <div>SPEED<fa-icon class="ms-1" [icon]="['fas', 'caret-up']" /></div>
       <div>0.00</div>
       <div>kt</div>
 
@@ -58,14 +58,14 @@
       <div>nm</div>
     </div>
 
-    <div class="bg-empty-grid py-5"></div>
+    <div class="bg-empty-grid py-12"></div>
+    <div class="bg-empty-grid py-6"></div>
     <div class="bg-empty-grid py-4"></div>
-    <div class="bg-empty-grid py-3"></div>
   </div>
 
-  <div id="menu-bg-main" class="d-flex flex-grow-1 justify-content-between position-relative">
-    <div id="radar-container" class="d-flex position-absolute">
-      <div id="radar" class="position-relative">
+  <div id="menu-bg-main" class="relative flex grow justify-between">
+    <div id="radar-container" class="absolute flex">
+      <div id="radar" class="relative">
         <div class="radar-ring"></div>
         <div class="radar-ring"></div>
         <div class="radar-ring"></div>
@@ -84,7 +84,7 @@
       </div>
     </div>
 
-    <div class="d-flex flex-column justify-content-between ps-2 py-2">
+    <div class="flex flex-col justify-between ps-2 py-2">
       <div>
         <div class="bg-main-row mb-1">
           <div>RANGE</div>
@@ -103,56 +103,40 @@
         <div>TRM 2</div>
       </div>
       <div>
-        <div class="mb-5">VRM OFF</div>
-        <div>EBM<span class="ms-5">OFF</span></div>
+        <div class="mb-12">VRM OFF</div>
+        <div>EBM<span class="ms-12">OFF</span></div>
       </div>
     </div>
-    <div class="d-flex flex-column justify-content-between pe-2 py-2">
-      <div class="pt-5">
-        <div class="d-flex justify-content-between mb-1">FTC<div class="fill-bar-outer">
+    <div class="flex flex-col justify-between pe-2 py-2">
+      <div class="pt-12">
+        <div class="flex justify-between mb-1">FTC<div class="fill-bar-outer">
             <div class="fill-bar-inner" style="width: 30%"></div>
           </div>
         </div>
-        <div class="d-flex justify-content-between mb-2">STC<div class="fill-bar-outer">
+        <div class="flex justify-between mb-2">STC<div class="fill-bar-outer">
             <div class="fill-bar-inner" style="width: 40%"></div>
           </div>
         </div>
-        <div class="d-flex justify-content-between">TUNE<div class="fill-bar-outer">
+        <div class="flex justify-between">TUNE<div class="fill-bar-outer">
             <div class="fill-bar-inner" style="width: 60%"></div>
           </div>
         </div>
       </div>
-      <div class="pb-5">
+      <div class="pb-12">
         <div class="text-end">MARKER OFF</div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="container g-0 h-100 d-flex flex-column justify-content-center">
-  <div class="row g-0 px-2 px-md-0 my-3 my-lg-5 justify-content-center">
-    <div class="col-auto">
-      <h1 class="text-center text-uppercase px-3">Warships</h1>
-    </div>
-  </div>
-  <div class="row g-0 px-2 px-md-0 justify-content-end">
-    <div class="col-auto">
-      <button class="text-start px-3" (click)="gameManager.screen.set(ScreenState.new)">New</button>
-    </div>
-  </div>
-  <div class="row g-0 px-2 px-md-0 mt-2 mt-lg-3 justify-content-end">
-    <div class="col-auto">
-      <button class="text-start px-3" (click)="gameManager.showSettingsDialog()">Settings</button>
-    </div>
-  </div>
-  <div class="row g-0 px-2 px-md-0 mt-2 mt-lg-3 justify-content-end">
-    <div class="col-auto">
-      <button class="text-start px-3" (click)="gameManager.showHelpDialog()">Help</button>
-    </div>
-  </div>
-  <div class="row g-0 px-2 px-md-0 mt-2 mt-lg-3 justify-content-end">
-    <div class="col-auto">
-      <button class="cancel-button text-start px-3" (click)="gamesService.confirmExit()">Exit</button>
+<div class="w-full h-full flex items-center justify-center">
+  <div class="container flex flex-col gap-12">
+    <h1 class="self-center p-4 lg:p-8">Warships</h1>
+    <div id="menu-options" class="self-end flex flex-col items-end gap-4 me-4 ps-8 pe-4 py-4 lg:ps-16 lg:pe-8 lg:py-8">
+      <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.screen.set(ScreenState.new)">New</button>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showHelpDialog()">Help</button>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="gamesService.confirmExit()">Exit</button>
     </div>
   </div>
 </div>

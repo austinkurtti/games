@@ -1,6 +1,4 @@
-@use 'sass:math';
-
-@use 'variables';
+@use 'variables' as v;
 
 :host {
   display: block;
@@ -8,7 +6,7 @@
   .fleet-status {
     .ship {
       &.destroyed {
-        outline: 2px solid variables.$color-warships-radar-red;
+        // outline: 2px solid variables.$color-warships-radar-red;
         position: relative;
 
         .destroyed-overlay {
@@ -17,30 +15,30 @@
           top: 0;
 
           .diagonal-line {
-            stroke: variables.$color-warships-radar-red;
+            // stroke: variables.$color-warships-radar-red;
             stroke-width: 1px;
           }
         }
       }
 
       .ship-img-container {
-        height: variables.$base-size * 3.125;
+        height: calc(var(--ngxb-unit) * 3.125);
 
         img {
-          width: variables.$base-size * 10;
+          width: v.$unit-10x;
         }
       }
 
       .health-bar {
-        height: math.div(variables.$base-size, 2);
+        height: v.$unit-half;
 
         .health-bar-piece {
-          background-color: variables.$theme-bg-color-tertiary;
+          // background-color: variables.$theme-bg-color-tertiary;
           flex-grow: 1;
           height: 100%;
 
           &[data-filled=true] {
-            background-color: variables.$color-warships-radar-green;
+            // background-color: variables.$color-warships-radar-green;
           }
         }
       }

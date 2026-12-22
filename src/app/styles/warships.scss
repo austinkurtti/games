@@ -1,0 +1,51 @@
+@use 'sass:color';
+
+@use '@austinkurtti/ngx-burst' as ngxb;
+
+$color-warships                         : #5298d6;
+$color-warships-radar-green             : #34eb28;
+$color-warships-radar-red               : #eb2835;
+$color-warships-radar-blue              : #0c1077;
+$color-warships-radar-yellow            : #ebde28;
+
+// TODO - once ngx-burst themes are extensible, extend dark theme into dedicated warships theme
+:root[data-theme=dark][data-game=warships] {
+  // ngx-burst re-defs
+  --ngxb-font-family: monospace;
+
+  --ngxb-color-background: #192639; // navy
+  --ngxb-color-background-hover: #{color.scale(#192639, $lightness: 15%)};
+  --ngxb-color-background-active: #{color.scale(#192639, $lightness: 30%)};
+  --ngxb-color-background-secondary: #273343; // light navy
+  --ngxb-color-background-secondary-hover: #{color.scale(#273343, $lightness: 15%)};
+  --ngxb-color-background-secondary-active: #{color.scale(#273343, $lightness: 30%)};
+  --ngxb-color-background-tertiary: #555; // gray-800
+  --ngxb-color-background-raised: #888; // gray
+
+  --ngxb-color-font-primary: #f0f6fc; // dark font-primary
+  --ngxb-color-font-secondary: #e0e6ec; // dark font-secondary
+  --ngxb-color-font-tertiary: #9198a1; // dark font-tertiary
+
+  --ngxb-color-primary: #{$color-warships};
+  --ngxb-color-primary-hover: #{color.scale($color-warships, $lightness: 15%)};
+  --ngxb-color-primary-active: #{color.scale($color-warships, $lightness: 30%)};
+  --ngxb-color-on-primary: #{ngxb.adjust-to-contrast($color-warships, $color-warships, 7)};
+  --ngxb-color-positive: #{$color-warships-radar-green};
+  --ngxb-color-positive-hover: #{color.scale($color-warships-radar-green, $lightness: 15%)};
+  --ngxb-color-positive-active: #{color.scale($color-warships-radar-green, $lightness: 30%)};
+  --ngxb-color-on-positive: #{ngxb.adjust-to-contrast($color-warships-radar-green, $color-warships-radar-green, 7)};
+  --ngxb-color-negative: #{$color-warships-radar-red};
+  --ngxb-color-negative-hover: #{color.scale($color-warships-radar-red, $lightness: 15%)};
+  --ngxb-color-negative-active: #{color.scale($color-warships-radar-red, $lightness: 30%)};
+  --ngxb-color-on-negative: #{ngxb.adjust-to-contrast($color-warships-radar-red, $color-warships-radar-red, 7)};
+  --ngxb-color-warning: #{$color-warships-radar-yellow};
+  --ngxb-color-on-warning: #{ngxb.adjust-to-contrast($color-warships-radar-yellow, $color-warships-radar-yellow, 7)};
+  --ngxb-color-disabled: #656c76; // dark disabled
+  --ngxb-color-on-disabled: #{ngxb.adjust-to-contrast(#656c76, #656c76, 7)}; // dark on-disabled
+  --ngxb-color-placeholder: #888; // gray
+  --ngxb-color-focus-outline: #{color.scale($color-warships, $lightness: -10%)};
+
+  // Custom
+  --ngxb-font-family-fancy: 'Black Ops One';
+  --ngxb-color-radar-blue: #{$color-warships-radar-blue};
+}

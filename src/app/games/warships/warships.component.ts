@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { NgxbThemeService } from '@austinkurtti/ngx-burst';
 import { WarshipsEndGameScreenComponent } from "./end-game-screen/end-game-screen.component";
 import { WarshipsGameScreenComponent } from './game-screen/game-screen.component';
@@ -11,7 +11,7 @@ import { WarshipsScreenState } from './warships.models';
   selector: 'pbg-warships',
   templateUrl: './warships.component.html',
   host: {
-    'class': 'w-100 overflow-hidden flex-grow-1'
+    'class': 'full-page overflow-hidden'
   },
   imports: [
     WarshipsEndGameScreenComponent,
@@ -23,7 +23,7 @@ import { WarshipsScreenState } from './warships.models';
     WarshipsManager
   ]
 })
-export class WarshipsComponent implements OnInit {
+export class WarshipsComponent implements OnInit, OnDestroy {
   private readonly themeService = inject(NgxbThemeService);
 
   protected readonly gameManager = inject(WarshipsManager);
@@ -32,10 +32,10 @@ export class WarshipsComponent implements OnInit {
 
   ngOnInit(): void {
     this.gameManager.initialize();
-    // this.themeService.themeOverride('dark');
+    this.themeService.overrideTheme('dark');
   }
 
-  // ngOnDestroy(): void {
-    // this.themeService.removeThemeOverride();
-  // }
+  ngOnDestroy(): void {
+    this.themeService.removeThemeOverride();
+  }
 }

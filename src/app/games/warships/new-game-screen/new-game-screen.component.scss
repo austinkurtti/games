@@ -1,7 +1,5 @@
-@use 'sass:math';
-
-@use 'variables';
-@use 'mixins';
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
 
 :host {
   display: flex;
@@ -11,42 +9,42 @@
 
   @media (orientation: portrait) {
     #difficulties {
-      padding-left: math.div(variables.$base-size, 2);
-      padding-right: math.div(variables.$base-size, 2);
+      padding-left: v.$unit-half;
+      padding-right: v.$unit-half;
 
-      @include mixins.for-md-screens {
+      @include ngxb.for-md-screens {
         padding-left: 0;
         padding-right: 0;
       }
 
       .ak-accordion-group.d-landscape-none {
-        border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+        // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
 
         .ak-accordion-header {
-          color: variables.$color-white;
+          // color: variables.$color-white;
 
           &.expanded {
-            background-color: variables.$theme-accent-color-primary;
-            color: variables.$color-navy;
+            // background-color: variables.$theme-accent-color-primary;
+            // color: variables.$color-navy;
             font-weight: bold;
 
             i {
-              color: variables.$color-navy;
+              // color: variables.$color-navy;
             }
           }
 
           &:not(.expanded):not(:last-of-type) {
-            border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
           }
 
           &:not(.expanded):hover {
-            background-color: variables.$theme-bg-color-secondary;
+            // background-color: variables.$theme-bg-color-secondary;
           }
         }
 
         .ak-accordion-content {
           &:not(:last-of-type) {
-            border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
           }
         }
       }
@@ -56,30 +54,30 @@
   @media (orientation: landscape) {
     #difficulties {
       .ak-accordion-group.d-portrait-none {
-        border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+        // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
         display: flex;
 
         .ak-accordion-header {
-          color: variables.$color-white;
-          border-right: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+          // color: variables.$color-white;
+          // border-right: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
 
           &.expanded {
-            background-color: variables.$theme-accent-color-primary;
-            border-right-color: variables.$theme-accent-color-primary;
-            color: variables.$color-navy;
+            // background-color: variables.$theme-accent-color-primary;
+            // border-right-color: variables.$theme-accent-color-primary;
+            // color: variables.$color-navy;
             font-weight: bold;
 
             i {
-              color: variables.$color-navy;
+              // color: variables.$color-navy;
             }
           }
 
           &:not(:last-of-type) {
-            border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+            // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
           }
 
           &:not(.expanded):hover {
-            background-color: variables.$theme-bg-color-secondary;
+            // background-color: variables.$theme-bg-color-secondary;
           }
 
           span {
@@ -91,23 +89,23 @@
   }
 
   h2 {
-    font-family: variables.$industrial-font-family;
+    // font-family: variables.$industrial-font-family;
     font-weight: 400;
   }
 
   #actions {
-    border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-    border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
 
     button {
-      font-size: variables.$default-font-size * 1.25;
+      font-size: calc(var(--ngxb-unit) * 1.25);
 
-      @include mixins.for-md-screens {
-        font-size: variables.$default-font-size * 1.5;
+      @include ngxb.for-md-screens {
+        font-size: calc(var(--ngxb-unit) * 1.5);
       }
 
-      @include mixins.for-lg-screens {
-        font-size: variables.$default-font-size * 2;
+      @include ngxb.for-lg-screens {
+        font-size: calc(var(--ngxb-unit) * 2);
       }
     }
   }
@@ -117,18 +115,18 @@
     width: 50vw;
 
     #progress-text {
-      color: variables.$color-warships-radar-green;
-      margin-bottom: math.div(variables.$base-size, 4);
+      // color: variables.$color-warships-radar-green;
+      margin-bottom: v.$unit-quarter;
     }
 
     #progress-outer {
-      border: 2px solid variables.$color-warships-radar-green;
-      height: math.div(variables.$base-size, 2);
+      // border: 2px solid variables.$color-warships-radar-green;
+      height: v.$unit-half;
       padding: 1px;
       width: 100%;
 
       #progress-inner {
-        background-color: variables.$color-warships-radar-green;
+        // background-color: variables.$color-warships-radar-green;
         height: 100%;
       }
     }

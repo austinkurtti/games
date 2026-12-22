@@ -1,15 +1,26 @@
 @use 'sass:color';
 
+// Tailwind
 @use 'tailwindcss';
 
+// ngx-burst
 @use '@austinkurtti/ngx-burst' as ngxb;
 
+// Core styles
 @use 'fonts';
 @use 'helpers';
 @use 'variables' as v;
 
+// Game overrides
+@use 'warships';
+
+// ngx-burst styles and theme overrides
+@include ngxb.reset();
+@include ngxb.styles();
 @include ngxb.theme((
   'light': (
+    'font-family': ('JetBrains Mono', monospace, system-ui, sans-serif),
+
     'color-primary': v.$color-dusty-grape,
     'color-primary-hover': color.scale(v.$color-dusty-grape, $lightness: 20%),
     'color-primary-active': color.scale(v.$color-dusty-grape, $lightness: -10%),
@@ -27,6 +38,8 @@
     'color-sudoku-background-extra-highlight': color.scale(v.$color-honey-bronze, $lightness: 65%),
   ),
   'dark': (
+    'font-family': ('JetBrains Mono', monospace, system-ui, sans-serif),
+
     'color-primary': v.$color-dusty-grape,
     'color-primary-hover': color.scale(v.$color-dusty-grape, $lightness: 20%),
     'color-primary-active': color.scale(v.$color-dusty-grape, $lightness: -10%),
@@ -44,12 +57,8 @@
     'color-sudoku-background-extra-highlight': color.scale(v.$color-honey-bronze, $lightness: -65%, $saturation: -50%),
   )
 ));
-@include ngxb.reset();
-@include ngxb.styles();
 
 body {
-  font-family: JetBrains Mono, monospace, system-ui, sans-serif;
-
   .full-page {
     display: flex;
     height: 100dvh; // dvh to support dynamic resizing with presence/absence of mobile device/browser toolbars

@@ -1,10 +1,9 @@
-@use 'sass:math';
-
-@use 'variables';
-@use 'mixins';
+@use '@austinkurtti/ngx-burst' as ngxb;
+@use 'variables' as v;
 
 $radar-animation-name: kfRadar;
 
+// TODO - bring random radar pings back?
 @keyframes #{$radar-animation-name} {
   0% {
     // Timing of pings appearing on radar line seems to work better with -3 -> 357 than 0 -> 360
@@ -22,21 +21,21 @@ $radar-animation-name: kfRadar;
   position: relative;
 
   #menu-bg {
-    $left-width: variables.$base-size * 12;
+    $left-width: v.$unit-12x;
 
-    color: variables.$color-warships-radar-green;
+    color: var(--ngxb-color-positive);
     pointer-events: none;
     z-index: -1;
 
     .highlight {
-      background-color: variables.$color-warships-radar-green;
-      color: variables.$color-navy;
+      background-color: var(--ngxb-color-positive);
+      color: var(--ngxb-color-background);
     }
 
     #menu-bg-left {
-      border-right: 2px solid variables.$color-warships-radar-green;
+      border-right: v.$unit-eighth solid var(--ngxb-color-positive);
       height: 100%;
-      width: variables.$base-size * 12;
+      width: v.$unit-12x;
 
       .bg-text-top {
         display: grid;
@@ -44,19 +43,15 @@ $radar-animation-name: kfRadar;
       }
 
       .bg-text-grid {
-        border-bottom: 2px solid variables.$color-warships-radar-green;
+        border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
         display: grid;
-        grid-gap: math.div(variables.$base-size, 4);
+        grid-gap: v.$unit-quarter;
         grid-template-columns: 2fr 1fr 1fr;
-        padding-bottom: math.div(variables.$base-size, 2);
-
-        i {
-          color: variables.$color-warships-radar-green;
-        }
+        padding-bottom: v.$unit-half;
       }
 
       .bg-empty-grid {
-        border-bottom: 2px solid variables.$color-warships-radar-green;
+        border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
       }
     }
 
@@ -65,20 +60,20 @@ $radar-animation-name: kfRadar;
       width: calc(100vw - #{$left-width});
 
       #radar-container {
-        height: calc(100% - (variables.$base-size * 4));
-        padding: variables.$base-size * 2;
-        width: calc(100% - (variables.$base-size * 4));
+        height: calc(100% - v.$unit-4x);
+        padding: v.$unit-2x;
+        width: calc(100% - v.$unit-4x);
 
         #radar {
           aspect-ratio: 1;
-          border: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+          border: v.$unit-eighth solid var(--ngxb-color-positive);
           border-radius: 50%;
           margin: auto;
-          width: calc(100vmin - (variables.$base-size * 4));
+          width: calc(100vmin - v.$unit-4x);
 
           .radar-ring {
             aspect-ratio: 1;
-            border: math.div(variables.$base-size, 8) dashed variables.$color-warships-radar-green;
+            border: v.$unit-eighth solid var(--ngxb-color-positive);
             border-radius: 50%;
             position: absolute;
 
@@ -107,7 +102,7 @@ $radar-animation-name: kfRadar;
             }
 
             &:nth-child(5) {
-              background-color: variables.$color-warships-radar-green;
+              background-color: var(--ngxb-color-positive);
               border-style: solid;
               left: 50%;
               top: 50%;
@@ -119,7 +114,7 @@ $radar-animation-name: kfRadar;
             animation: $radar-animation-name linear 10s infinite;
             aspect-ratio: 1;
             position: absolute;
-            width: calc(100% + math.div(variables.$base-size, 4)); // 100% + (outer radar border width * 2)
+            width: calc(100% + v.$unit-quarter); // 100% + (outer radar border width * 2)
             will-change: transform;
 
             @media (prefers-reduced-motion) {
@@ -131,21 +126,21 @@ $radar-animation-name: kfRadar;
 
       .bg-main-row {
         display: grid;
-        grid-gap: math.div(variables.$base-size, 4);
+        grid-gap: v.$unit-quarter;
         grid-template-columns: 1fr 1fr 1fr;
-        width: variables.$base-size * 10;
+        width: v.$unit-10x;
       }
 
       .fill-bar-outer {
-        border: 2px solid variables.$color-warships-radar-green;
+        border: v.$unit-eighth solid var(--ngxb-color-positive);
         display: inline-block;
-        height: math.div(variables.$base-size, 2);
-        margin-left: math.div(variables.$base-size, 2);
+        height: calc(v.$unit * .9);
+        margin-left: v.$unit-half;
         padding: 1px;
-        width: variables.$base-size * 4;
+        width: v.$unit-4x;
 
         .fill-bar-inner {
-          background-color: variables.$color-warships-radar-green;
+          background-color: var(--ngxb-color-positive);
           height: 100%;
         }
       }
@@ -153,25 +148,35 @@ $radar-animation-name: kfRadar;
   }
 
   h1 {
-    background-color: variables.$theme-bg-color-primary;
-    font-family: variables.$industrial-font-family;
-    font-weight: 400;
+    backdrop-filter: blur(#{v.$unit-half});
+    border: 2px solid white;
+    font-family: var(--ngxb-font-family-fancy);
+    font-size: v.$unit-3x;
     margin-left: 0;
+    text-transform: uppercase;
 
-    @include mixins.for-lg-screens {
-      margin-left: variables.$base-size * 13; // 12 (#menu-bg-left width) + 1 (px-3 start width)
+    @include ngxb.for-lg-screens {
+      font-size: v.$unit-6x;
+      margin-left: calc(var(--ngxb-unit) * 8); // roughly centers over the radar bg
     }
   }
 
-  button {
-    font-size: variables.$default-font-size * 1.25;
+  #menu-options {
+    backdrop-filter: blur(#{v.$unit-half});
+    border: 2px solid white;
 
-    @include mixins.for-md-screens {
-      font-size: variables.$default-font-size * 1.5;
-    }
+    button {
+      border-radius: 0;
+      font-size: calc(var(--ngxb-unit) * 1.25);
+      height: auto;
 
-    @include mixins.for-lg-screens {
-      font-size: variables.$default-font-size * 2;
+      @include ngxb.for-md-screens {
+        font-size: calc(var(--ngxb-unit) * 1.5);
+      }
+
+      @include ngxb.for-lg-screens {
+        font-size: calc(var(--ngxb-unit) * 2);
+      }
     }
   }
 }

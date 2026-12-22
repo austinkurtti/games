@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
 import { SudokuComponent } from '../games/sudoku/sudoku.component';
+import { WarshipsComponent } from '../games/warships/warships.component';
 
 class Game {
   title = '';
@@ -22,7 +23,7 @@ export class GamesService {
 
   games: Game[] = [
     { title: 'Sudoku', route: 'sudoku', img: 'sudoku.png', class: SudokuComponent },
-    { title: 'Warships', route: 'warships', img: 'warships.png', class: null }
+    { title: 'Warships', route: 'warships', img: 'warships.png', class: WarshipsComponent }
   ];
 
   constructor() {
