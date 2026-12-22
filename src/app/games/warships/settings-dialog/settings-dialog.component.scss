@@ -1,14 +1,3 @@
-@use 'variables' as v;
-
 .setting-group {
-  // background-color: variables.$theme-bg-color-secondary;
-  border-radius: v.$unit-quarter;
-
-  &:not(:first-child) {
-    margin-top: v.$unit;
-  }
-
-  h5 {
-    font-weight: normal;
-  }
+  background-color: var(--ngxb-color-background-secondary);
 }

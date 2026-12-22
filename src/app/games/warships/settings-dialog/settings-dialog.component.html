@@ -1,20 +1,13 @@
-<div class="dialog-header row g-0 align-items-center">
-  <div class="col">
-    <h3 class="text-center">Settings</h3>
-  </div>
-  <div class="col-auto">
-    <button class="icon-button" (click)="dialogService.close()">
-      <i class="fas fa-times fa-2x"></i>
-    </button>
-  </div>
+<div ngxbDialogHeader>
+  <h3>Settings</h3>
 </div>
 
-<div class="dialog-body">
-  <div class="setting-group p-3">
-    <h5 class="text-uppercase">General</h5>
+<div ngxbDialogBody class="flex flex-col gap-4">
+  <div class="setting-group flex flex-col gap-4 p-4">
+    <h5>General</h5>
     <ngxb-toggle
       [label]="'Play effects'"
-      [description]="'Play animated effects to mark certain game events'"
+      [description]="'Some game events will play animated effects'"
       [(ngModel)]="gameManager.gameSettings.playEffects"
       (ngModelChange)="toggleChange('playEffects', $event)"
     />

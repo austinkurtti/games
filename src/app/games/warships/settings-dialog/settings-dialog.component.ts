@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxbLocalStorageService } from '@austinkurtti/ngx-burst';
-import { NgxbDialogDirective } from '@austinkurtti/ngx-burst/dialog';
+import { NgxbDialogBodyDirective, NgxbDialogDirective, NgxbDialogHeaderDirective } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbToggleComponent } from '@austinkurtti/ngx-burst/toggle';
 import { WarshipsManager } from '../warships-manager';
 
@@ -11,6 +11,8 @@ import { WarshipsManager } from '../warships-manager';
   templateUrl: './settings-dialog.component.html',
   imports: [
     FormsModule,
+    NgxbDialogBodyDirective,
+    NgxbDialogHeaderDirective,
     NgxbToggleComponent
   ]
 })
