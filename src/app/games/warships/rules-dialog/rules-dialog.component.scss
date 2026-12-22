@@ -1,0 +1,9 @@
+@use 'variables' as v;
+
+.rules-group {
+  background-color: var(--ngxb-color-background-tertiary);
+
+  ul {
+    list-style-type: disc;
+  }
+}

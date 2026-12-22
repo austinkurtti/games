@@ -3,7 +3,7 @@ import { NgxbLocalStorageService } from '@austinkurtti/ngx-burst';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { RNGService } from '@services/rng.service';
 import { hasFlag } from '@utils/number.utils';
-import { WarshipsHelpDialogComponent } from './help-dialog/help-dialog.component';
+import { WarshipsRulesDialogComponent } from './rules-dialog/rules-dialog.component';
 import { WarshipsSettingsDialogComponent } from './settings-dialog/settings-dialog.component';
 import { WarshipsCoords, WarshipsDifficulty, WarshipsEventType, WarshipsGameInstance, WarshipsGameSettings, WarshipsScreenState, WarshipsSector, WarshipsSectorState } from './warships.models';
 
@@ -47,8 +47,8 @@ export class WarshipsManager {
     this.dialogService.show(WarshipsSettingsDialogComponent, NgxbDialogSize.small, true, this.injector);
   }
 
-  showHelpDialog(): void {
-    this.dialogService.show(WarshipsHelpDialogComponent, NgxbDialogSize.small);
+  showRulesDialog(): void {
+    this.dialogService.show(WarshipsRulesDialogComponent, NgxbDialogSize.small);
   }
 
   computerSelectNextSector(): WarshipsCoords {

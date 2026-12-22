@@ -135,7 +135,7 @@
     <div id="menu-options" class="self-end flex flex-col items-end gap-8 me-4 ps-8 pe-4 py-4 lg:ps-16 lg:pe-8 lg:py-8">
       <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.screen.set(ScreenState.new)">New</button>
       <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
-      <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showHelpDialog()">Help</button>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showRulesDialog()">Rules</button>
       <button ngxbButton [type]="ButtonType.subtle" (click)="gamesService.confirmExit()">Exit</button>
     </div>
   </div>
