@@ -64,9 +64,6 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
   readonly showPlaceholder = signal(false);
   readonly showEventLog = signal(true);
-  readonly showDragShipsMessage = computed(() => {
-    return this.gameManager.gameInstance!.gameState() === WarshipsGameState.deploying && this.deployableShips().length === 5;
-  });
   readonly gridSectors = computed(() => {
     return this.gameManager.gameInstance!.gameState() === WarshipsGameState.deploying || this.gameManager.gameInstance!.turn() === WarshipsTurn.computer
       ? this.gameManager.gameInstance!.playerGrid.sectors

@@ -41,13 +41,6 @@
         }
       </div>
       }
-
-      <!-- @if (showDragShipsMessage()) {
-      <div id="drag-ships-message" class="flex items-center justify-center absolute">
-        <i class="fas fa-2x"></i>
-        <i class="fas fa-2x fa-arrow-right ms-3"></i>
-      </div>
-      } -->
     </div>
     } @else {
     <!-- Fleet Statuses -->
@@ -170,7 +163,6 @@
 
   <div id="grid-overlays-container">
     <div id="sector-overlays">
-      <!-- <i id="crosshairs" class="fas fa-spin fa-crosshairs" style="display: none"></i> -->
       <fa-icon id="crosshairs" style="display: none" [icon]="['fas', 'crosshairs']" />
 
       @for (row of gridSectors(); track row; let r = $index) {
@@ -178,8 +170,6 @@
       <div class="sector-overlay d-flex align-items-center justify-content-center" [attr.data-row]="r"
         [attr.data-col]="c">
         @if (hasFlag(sector.state, SectorState.miss) || hasFlag(sector.state, SectorState.hit)) {
-        <!-- <i class="fas fa-map-marker" [class.miss]="hasFlag(sector.state, SectorState.miss)"
-          [class.hit]="hasFlag(sector.state, SectorState.hit)"></i> -->
         <fa-icon [icon]="['fas', 'location-pin']" [class.miss]="hasFlag(sector.state, SectorState.miss)" [class.hit]="hasFlag(sector.state, SectorState.hit)" />
         }
       </div>
@@ -202,13 +192,6 @@
       <button ngxbButton class="start-button" [type]="ButtonType.positive" [disabled]="deployableShips().length > 0" (click)="start()">Start</button>
     </div>
     }
-
-    <!-- @if (showDragShipsMessage()) {
-    <div id="drag-ships-message" class="flex items-center justify-center absolute">
-      <i class="fas fa-2x"></i>
-      <i class="fas fa-2x fa-arrow-right ms-3"></i>
-    </div>
-    } -->
 
     @for (ship of deployableShips(); track ship.id) {
     <div class="deployable-ship relative" draggable="true" [attr.data-ship-id]="ship.id"
