@@ -1,195 +1,111 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 @use 'variables' as v;
 
-// :host {
-  // display: flex;
-  // flex-direction: column;
-  // height: 100%;
-  // justify-content: center;
+h2 {
+  font-family: var(--ngxb-font-family-fancy);
+  text-transform: uppercase;
+}
 
-  // @media (orientation: portrait) {
-  //   #difficulties {
-  //     padding-left: v.$unit-half;
-  //     padding-right: v.$unit-half;
+#difficulty-header {
+  color: var(--ngxb-color-positive);
+  text-transform: uppercase;
+}
 
-  //     @include ngxb.for-md-screens {
-  //       padding-left: 0;
-  //       padding-right: 0;
-  //     }
+#difficulties {
+  border-top: v.$unit-eighth solid var(--ngxb-color-positive);
+  border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
 
-  //     .ak-accordion-group.d-landscape-none {
-  //       // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
+  .container {
+    background-color: var(--ngxb-color-positive);
 
-  //       .ak-accordion-header {
-  //         // color: variables.$color-white;
+    .difficulty-container {
+      background-color: var(--ngxb-color-background);
 
-  //         &.expanded {
-  //           // background-color: variables.$theme-accent-color-primary;
-  //           // color: variables.$color-navy;
-  //           font-weight: bold;
+      .difficulty {
+        border-radius: 0;
+        cursor: pointer;
+        height: 100%;
+        // padding: v.$unit-2x;
 
-  //           i {
-  //             // color: variables.$color-navy;
-  //           }
-  //         }
-
-  //         &:not(.expanded):not(:last-of-type) {
-  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-  //         }
-
-  //         &:not(.expanded):hover {
-  //           // background-color: variables.$theme-bg-color-secondary;
-  //         }
-  //       }
-
-  //       .ak-accordion-content {
-  //         &:not(:last-of-type) {
-  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-  //         }
-  //       }
-  //     }
-  //   }
-  // }
-
-  // @media (orientation: landscape) {
-  //   #difficulties {
-  //     .ak-accordion-group.d-portrait-none {
-  //       // border: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-  //       display: flex;
-
-  //       .ak-accordion-header {
-  //         // color: variables.$color-white;
-  //         // border-right: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-
-  //         &.expanded {
-  //           // background-color: variables.$theme-accent-color-primary;
-  //           // border-right-color: variables.$theme-accent-color-primary;
-  //           // color: variables.$color-navy;
-  //           font-weight: bold;
-
-  //           i {
-  //             // color: variables.$color-navy;
-  //           }
-  //         }
-
-  //         &:not(:last-of-type) {
-  //           // border-bottom: math.div(variables.$base-size, 8) solid variables.$theme-font-color-normal;
-  //         }
-
-  //         &:not(.expanded):hover {
-  //           // background-color: variables.$theme-bg-color-secondary;
-  //         }
-
-  //         span {
-  //           text-wrap: nowrap;
-  //         }
-  //       }
-  //     }
-  //   }
-  // }
-
-  // h2 {
-  //   // font-family: variables.$industrial-font-family;
-  //   font-weight: 400;
-  // }
-
-  // #actions {
-  //   // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-  //   // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-
-  //   button {
-  //     font-size: calc(var(--ngxb-unit) * 1.25);
-
-  //     @include ngxb.for-md-screens {
-  //       font-size: calc(var(--ngxb-unit) * 1.5);
-  //     }
-
-  //     @include ngxb.for-lg-screens {
-  //       font-size: calc(var(--ngxb-unit) * 2);
-  //     }
-  //   }
-  // }
-
-  h2 {
-    font-family: var(--ngxb-font-family-fancy);
-    text-transform: uppercase;
-  }
-
-  #difficulties {
-    border-top: v.$unit-eighth solid var(--ngxb-color-positive);
-    border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
-
-    .container {
-      background-color: var(--ngxb-color-positive);
-
-      .difficulty-container {
-        background-color: var(--ngxb-color-background);
-
-        .difficulty {
-          border-radius: 0;
-          cursor: pointer;
-          padding: v.$unit-2x;
-
-          input[type=radio] {
-            height: 0;
-            margin: 0;
-            opacity: 0;
-            position: absolute;
-            width: 0;
-          }
-
+        &.checked {
           .difficulty-radio {
-            color: var(--ngxb-color-positive);
-          }
-
-          .fill-bar-outer {
-            border: v.$unit-eighth solid var(--ngxb-color-positive);
-            height: calc(v.$unit * .9);
-            padding: 1px;
-            width: 50%;
-
-            .fill-bar-inner {
-              background-color: var(--ngxb-color-positive);
-              height: 100%;
-            }
+            background-color: var(--ngxb-color-positive);
           }
         }
+
+        &:hover:not(.checked) {
+          background-color: var(--ngxb-color-background-hover);
+        }
+
+        input[type=radio] {
+          height: 0;
+          margin: 0;
+          opacity: 0;
+          position: absolute;
+          width: 0;
+        }
+
+        .difficulty-radio {
+          border: 2px solid var(--ngxb-color-positive);
+          height: v.$unit;
+          width: v.$unit;
+        }
+
+        .difficulty-title {
+          color: var(--ngxb-color-positive);
+          text-transform: uppercase;
+        }
+
+
+        // .fill-bar-outer {
+        //   border: v.$unit-eighth solid var(--ngxb-color-positive);
+        //   height: calc(v.$unit * .9);
+        //   padding: 1px;
+        //   width: 50%;
+
+        //   .fill-bar-inner {
+        //     // Use background for checkerboard bg, background-color for solid bg
+        //     background: repeating-conic-gradient(var(--ngxb-color-positive) 0% 25%, var(--ngxb-color-background) 0% 50%) 50% / 6px 6px;
+        //     background-color: var(--ngxb-color-positive);
+        //     height: 100%;
+        //   }
+        // }
       }
     }
   }
+}
 
-  button {
-    font-size: calc(var(--ngxb-unit) * 1.25);
-    height: auto;
+button {
+  font-size: calc(var(--ngxb-unit) * 1.25);
+  height: auto;
 
-    @include ngxb.for-md-screens {
-      font-size: calc(var(--ngxb-unit) * 1.5);
-    }
-
-    @include ngxb.for-lg-screens {
-      font-size: calc(var(--ngxb-unit) * 2);
-    }
+  @include ngxb.for-md-screens {
+    font-size: calc(var(--ngxb-unit) * 1.5);
   }
 
-  #preload-progress {
-    margin: auto;
-    width: 50vw;
+  @include ngxb.for-lg-screens {
+    font-size: calc(var(--ngxb-unit) * 2);
+  }
+}
 
-    #progress-text {
-      color: var(--ngxb-color-positive);
-      margin-bottom: v.$unit-quarter;
-    }
+#preload-progress {
+  margin: auto;
+  width: 50vw;
 
-    #progress-outer {
-      border: v.$unit-eighth solid var(--ngxb-color-positive);
-      height: v.$unit-half;
-      padding: 1px;
-      width: 100%;
+  #progress-text {
+    color: var(--ngxb-color-positive);
+    margin-bottom: v.$unit-quarter;
+  }
 
-      #progress-inner {
-        background-color: var(--ngxb-color-positive);
-        height: 100%;
-      }
+  #progress-outer {
+    border: v.$unit-eighth solid var(--ngxb-color-positive);
+    height: v.$unit-half;
+    padding: 1px;
+    width: 100%;
+
+    #progress-inner {
+      background-color: var(--ngxb-color-positive);
+      height: 100%;
     }
   }
-// }
+}

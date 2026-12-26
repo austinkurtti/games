@@ -1,6 +1,6 @@
 <div id="topbar" class="p-3">
   <button class="cancel-button me-auto" (click)="quit(true)">QUIT</button>
-  <button class="me-3" (click)="gameManager.showHelpDialog()">HELP</button>
+  <button class="me-3" (click)="gameManager.showRulesDialog()">RULES</button>
   <button (click)="gameManager.showSettingsDialog()">SETTINGS</button>
 </div>
 
@@ -11,7 +11,7 @@
         <button class="cancel-button" (click)="quit(true)">QUIT</button>
       </div>
       <div class="col-auto">
-        <button (click)="gameManager.showHelpDialog()">HELP</button>
+        <button (click)="gameManager.showRulesDialog()">RULES</button>
         <button (click)="gameManager.showSettingsDialog()">SETTINGS</button>
       </div>
     </div>

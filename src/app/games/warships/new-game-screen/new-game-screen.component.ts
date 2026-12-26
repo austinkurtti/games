@@ -2,7 +2,6 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { take, timer } from 'rxjs';
 import { WarshipsImagePreloadService } from '../warships-image-preload.service';
 import { WarshipsManager } from '../warships-manager';
@@ -16,7 +15,6 @@ import { WarshipsDifficulty, WarshipsScreenState } from '../warships.models';
     'class': 'w-full h-full flex items-center'
   },
   imports: [
-    FaIconComponent,
     FormsModule,
     NgTemplateOutlet,
     NgxbButtonDirective
