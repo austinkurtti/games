@@ -1,74 +1,70 @@
-<div id="topbar" class="p-3">
-  <button class="cancel-button me-auto" (click)="quit(true)">QUIT</button>
-  <button class="me-3" (click)="gameManager.showRulesDialog()">RULES</button>
-  <button (click)="gameManager.showSettingsDialog()">SETTINGS</button>
+<div id="topbar" class="flex justify-between p-4">
+  <button ngxbButton [type]="ButtonType.subtle" (click)="quit(true)">Quit</button>
+  <div class="flex gap-4">
+    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showRulesDialog()">Rules</button>
+    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
+  </div>
 </div>
 
 <div id="sidebar">
-  <div id="sidebar-content" class="d-flex flex-column h-100">
-    <div class="sidebar-section row g-0 p-3">
-      <div class="col">
-        <button class="cancel-button" (click)="quit(true)">QUIT</button>
-      </div>
-      <div class="col-auto">
-        <button (click)="gameManager.showRulesDialog()">RULES</button>
-        <button (click)="gameManager.showSettingsDialog()">SETTINGS</button>
+  <div id="sidebar-content" class="flex flex-col h-full">
+    <div class="sidebar-section flex justify-between p-4">
+      <button ngxbButton [type]="ButtonType.subtle" (click)="quit(true)">Quit</button>
+      <div class="flex gap-4">
+        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showRulesDialog()">Rules</button>
+        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
       </div>
     </div>
 
     @if (gameManager.gameInstance!.gameState() === GameState.deploying) {
-    <div class="sidebar-section flex-grow-1 position-relative overflow-y-auto p-3">
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <span>DEPLOY YOUR FLEET</span>
-        <button (click)="deployRandomly(playerGrid)">
-          <span>Randomize</span>
-        </button>
+    <div class="sidebar-section grow relative overflow-y-auto p-4">
+      <div class="flex items-center justify-between mb-4">
+        <span class="section-header">Deploy your fleet</span>
+        <button ngxbButton [type]="ButtonType.subtle" (click)="deployRandomly(playerGrid)">Randomize</button>
       </div>
 
       @if (deployableShips().length === 0) {
-      <div class="d-flex justify-content-center mt-5">
-        <button class="start-button confirm-button fs-2" (click)="start()">
-          <span>Start</span>
-        </button>
+      <div class="flex justify-center mt-4">
+        <button ngxbButton class="start-button" [type]="ButtonType.positive" (click)="start()">Start</button>
       </div>
       } @else if (deployableShips().length > 0) {
-      <div class="d-flex flex-column">
+      <div class="flex flex-col">
         @for (ship of deployableShips(); track ship.id) {
-        <div class="deployable-ship d-flex position-relative" draggable="true" [attr.data-ship-id]="ship.id"
+        <div class="deployable-ship relative flex" draggable="true" [attr.data-ship-id]="ship.id"
           [attr.data-ship-length]="ship.length" [attr.data-ship-orientation]="ship.orientation"
           (dragstart)="shipDragStart($event)" (dragend)="shipDragEnd($event)" (touchstart)="shipTouchStart($event)"
           (touchmove)="shipTouchMove($event)" (touchend)="shipTouchEnd($event)" (touchcancel)="shipTouchEnd($event)">
-          <span class="ship-info ship-name position-absolute">{{ship.name}}</span>
-          <span class="ship-info ship-length position-absolute">{{ship.length}} units</span>
-          <img class="invertible" [src]="'assets/images/warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
+          <span class="ship-info ship-name absolute">{{ship.name}}</span>
+          <span class="ship-info ship-length absolute">{{ship.length}} units</span>
+          <img class="invertible" [src]="'warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
         </div>
         }
       </div>
       }
 
-      @if (showDragShipsMessage()) {
-      <div id="drag-ships-message" class="d-flex align-items-center justify-content-center position-absolute">
+      <!-- @if (showDragShipsMessage()) {
+      <div id="drag-ships-message" class="flex items-center justify-center absolute">
         <i class="fas fa-2x"></i>
         <i class="fas fa-2x fa-arrow-right ms-3"></i>
       </div>
-      }
+      } -->
     </div>
     } @else {
     <!-- Fleet Statuses -->
-    <div class="sidebar-section share-height fleet-status overflow-y-auto p-3" style="flex: 0 1 auto;">
-      <span>YOUR FLEET</span>
+    <div class="sidebar-section share-height fleet-status overflow-y-auto p-4" style="flex: 0 1 auto;">
+      <span class="section-header">Your fleet</span>
       <pbg-warships-fleet-status [isPlayer]="true" />
     </div>
-    <div class="sidebar-section share-height fleet-status overflow-y-auto p-3" style="flex: 0 1 auto;">
-      <span>OPPONENT FLEET</span>
+    <div class="sidebar-section share-height fleet-status overflow-y-auto p-4" style="flex: 0 1 auto;">
+      <span class="section-header">Opponent fleet</span>
       <pbg-warships-fleet-status [isPlayer]="false" />
     </div>
 
     <!-- Event Log -->
     <div class="ps-2">
-      <button id="event-log-toggle" class="px-2" (click)="showEventLog.set(!showEventLog())">
-        <i class="fas fa-caret-down me-2" [class.collapsed]="!showEventLog()"></i>
-        <span>EVENT LOG</span>
+      <button id="event-log-toggle" class="pe-2 my-2" (click)="showEventLog.set(!showEventLog())">
+        <fa-icon [icon]="['fas', 'caret-down']" [rotate]="showEventLog() ? '0' : '270'" />
+        <span class="section-header">Event log</span>
       </button>
     </div>
     <div #scrollableEventLog class="sidebar-section share-height overflow-y-auto px-3 pb-3" style="flex: 1 1 20vh;">
@@ -95,7 +91,7 @@
 </div>
 
 <div id="grid-container">
-  <div id="game-info" class="position-absolute">
+  <div id="game-info" class="absolute">
     <div>DIFF</div>
     <div class="highlight">{{gameManager.gameInstance!.difficulty}}</div>
 
@@ -160,9 +156,9 @@
       (touchend)="shipTouchEnd($event)"
       (touchcancel)="shipTouchEnd($event)"
     >
-      <div class="ship-model h-100 w-100 position-relative">
-        <img class="position-absolute"
-          [src]="'assets/images/warships/' + ship.id + '-top-down' + (ship.orientation === ShipOrientation.vertical ? '-vertical' : '') + '.png'"
+      <div class="ship-model h-full w-full relative">
+        <img class="absolute"
+          [src]="'warships/' + ship.id + '-top-down' + (ship.orientation === ShipOrientation.vertical ? '-vertical' : '') + '.png'"
           [class.vertical]="ship.orientation === ShipOrientation.vertical"
           [attr.data-ship-id]="ship.id"
           [alt]="`${ship.id} image`"
@@ -174,15 +170,17 @@
 
   <div id="grid-overlays-container">
     <div id="sector-overlays">
-      <i id="crosshairs" class="fas fa-spin fa-crosshairs" style="display: none"></i>
+      <!-- <i id="crosshairs" class="fas fa-spin fa-crosshairs" style="display: none"></i> -->
+      <fa-icon id="crosshairs" style="display: none" [icon]="['fas', 'crosshairs']" />
 
       @for (row of gridSectors(); track row; let r = $index) {
       @for (sector of row; track sector; let c = $index) {
       <div class="sector-overlay d-flex align-items-center justify-content-center" [attr.data-row]="r"
         [attr.data-col]="c">
         @if (hasFlag(sector.state, SectorState.miss) || hasFlag(sector.state, SectorState.hit)) {
-        <i class="fas fa-map-marker" [class.miss]="hasFlag(sector.state, SectorState.miss)"
-          [class.hit]="hasFlag(sector.state, SectorState.hit)"></i>
+        <!-- <i class="fas fa-map-marker" [class.miss]="hasFlag(sector.state, SectorState.miss)"
+          [class.hit]="hasFlag(sector.state, SectorState.hit)"></i> -->
+        <fa-icon [icon]="['fas', 'location-pin']" [class.miss]="hasFlag(sector.state, SectorState.miss)" [class.hit]="hasFlag(sector.state, SectorState.hit)" />
         }
       </div>
       }
@@ -193,49 +191,45 @@
 
 <div id="bottombar">
   @if (gameManager.gameInstance!.gameState() === GameState.deploying) {
-  <div class="bottombar-section position-relative p-3">
-    <div class="d-flex align-items-center justify-content-between mb-3">
-      <span>DEPLOY YOUR FLEET</span>
-      <button (click)="deployRandomly(playerGrid)">
-        <span>Randomize</span>
-      </button>
+  <div class="bottombar-section relative p-4">
+    <div class="flex items-center justify-between mb-4">
+      <span class="section-header">Deploy your fleet</span>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="deployRandomly(playerGrid)">Randomize</button>
     </div>
 
     @if (deployableShips().length === 0) {
-    <div class="d-flex justify-content-center mt-4">
-      <button class="start-button confirm-button fs-2" [disabled]="deployableShips().length > 0" (click)="start()">
-        <span>Start</span>
-      </button>
+    <div class="flex justify-center mt-4">
+      <button ngxbButton class="start-button" [type]="ButtonType.positive" [disabled]="deployableShips().length > 0" (click)="start()">Start</button>
     </div>
     }
 
-    @if (showDragShipsMessage()) {
-    <div id="drag-ships-message" class="d-flex align-items-center justify-content-center position-absolute">
+    <!-- @if (showDragShipsMessage()) {
+    <div id="drag-ships-message" class="flex items-center justify-center absolute">
       <i class="fas fa-2x"></i>
       <i class="fas fa-2x fa-arrow-right ms-3"></i>
     </div>
-    }
+    } -->
 
     @for (ship of deployableShips(); track ship.id) {
-    <div class="deployable-ship position-relative" draggable="true" [attr.data-ship-id]="ship.id"
+    <div class="deployable-ship relative" draggable="true" [attr.data-ship-id]="ship.id"
       [attr.data-ship-length]="ship.length" [attr.data-ship-orientation]="ship.orientation"
       (dragstart)="shipDragStart($event)" (dragend)="shipDragEnd($event)" (touchstart)="shipTouchStart($event)"
       (touchmove)="shipTouchMove($event)" (touchend)="shipTouchEnd($event)" (touchcancel)="shipTouchEnd($event)">
       <span class="ship-info ship-name">{{ship.name}}</span>
       <span class="ship-info ship-length">{{ship.length}} units</span>
-      <img class="invertible" [src]="'assets/images/warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
+      <img class="invertible" [src]="'warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
     </div>
     }
   </div>
   } @else {
-  <div class="bottombar-section d-flex">
+  <div id="bottombar-menus" class="bottombar-section flex gap-[2px]">
     <button ngxbMenu
-      class="col d-flex align-items-center justify-content-between"
+      class="flex-1 flex items-center justify-between p-4"
       #yourFleetMenu="ngxbMenu"
       [menuPosition]="MenuPosition.topStart"
     >
-      <span class="me-3">Your fleet</span>
-      <i class="fas fa-caret-up" [class.fa-rotate-180]="yourFleetMenu.isOpen()"></i>
+      <span class="section-header">Your fleet</span>
+      <fa-icon [icon]="['fas', 'caret-up']" [rotate]="yourFleetMenu.isOpen() ? '0' : '180'" />
       <ng-template #menuContent>
         <div ngxbMenuContent>
           <pbg-warships-fleet-status [isPlayer]="true" />
@@ -243,12 +237,12 @@
       </ng-template>
     </button>
     <button ngxbMenu
-      class="col d-flex align-items-center justify-content-between"
+      class="flex-1 flex items-center justify-between p-4"
       #opponentFleetMenu="ngxbMenu"
       [menuPosition]="MenuPosition.topStart"
     >
-      <span class="me-3">Opponent fleet</span>
-      <i class="fas fa-caret-up" [class.fa-rotate-180]="opponentFleetMenu.isOpen()"></i>
+      <span class="section-header">Opponent fleet</span>
+      <fa-icon [icon]="['fas', 'caret-up']" [rotate]="opponentFleetMenu.isOpen() ? '0' : '180'" />
       <ng-template #menuContent>
         <div ngxbMenuContent>
           <pbg-warships-fleet-status [isPlayer]="false" />
@@ -256,13 +250,13 @@
       </ng-template>
     </button>
     <button ngxbMenu
-      class="col d-flex align-items-center justify-content-between"
+      class="flex-1 flex items-center justify-between p-4"
       #eventLogMenu="ngxbMenu"
       [menuPosition]="MenuPosition.topEnd"
       (isOpenChanged)="scrollEventLogs()"
     >
-      <span class="me-3">Event log</span>
-      <i class="fas fa-caret-up" [class.fa-rotate-180]="eventLogMenu.isOpen()"></i>
+      <span class="section-header">Event log</span>
+      <fa-icon [icon]="['fas', 'caret-up']" [rotate]="eventLogMenu.isOpen() ? '0' : '180'" />
       <ng-template #menuContent>
         <div ngxbMenuContent>
           <ul id="event-log" class="overflow-y-auto" #scrollableEventLog>

@@ -1,47 +1,47 @@
 @use 'variables' as v;
 
-:host {
-  display: block;
+.fleet-status {
+  .ship {
+    &.destroyed {
+      outline: v.$unit-eighth solid var(--ngxb-color-negative);
+      position: relative;
 
-  .fleet-status {
-    .ship {
-      &.destroyed {
-        // outline: 2px solid variables.$color-warships-radar-red;
-        position: relative;
+      .destroyed-overlay {
+        left: 0;
+        position: absolute;
+        top: 0;
 
-        .destroyed-overlay {
-          left: 0;
-          position: absolute;
-          top: 0;
-
-          .diagonal-line {
-            // stroke: variables.$color-warships-radar-red;
-            stroke-width: 1px;
-          }
+        .diagonal-line {
+          stroke: var(--ngxb-color-negative);
+          stroke-width: 1px;
         }
       }
+    }
 
-      .ship-img-container {
-        height: calc(var(--ngxb-unit) * 3.125);
+    .ship-img-container {
+      height: calc(var(--ngxb-unit) * 3.125);
 
-        img {
-          width: v.$unit-10x;
-        }
+      img {
+        width: v.$unit-10x;
       }
+    }
 
-      .health-bar {
-        height: v.$unit-half;
+    .health-bar {
+      height: v.$unit-half;
 
-        .health-bar-piece {
-          // background-color: variables.$theme-bg-color-tertiary;
-          flex-grow: 1;
-          height: 100%;
+      .health-bar-piece {
+        background-color: var(--ngxb-color-background-tertiary);
+        flex-grow: 1;
+        height: 100%;
 
-          &[data-filled=true] {
-            // background-color: variables.$color-warships-radar-green;
-          }
+        &[data-filled=true] {
+          background-color: var(--ngxb-color-positive);
         }
       }
     }
   }
+}
+
+img.invertible {
+  filter: invert(1);
 }

@@ -1,9 +1,11 @@
 import { ChangeDetectorRef, Component, computed, ElementRef, inject, OnDestroy, OnInit, Renderer2, signal, viewChildren } from '@angular/core';
+import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbEffectsService } from '@austinkurtti/ngx-burst/effects';
 import { NgxbMenuContentDirective, NgxbMenuDirective, NgxbMenuPosition } from '@austinkurtti/ngx-burst/menu';
 import { NgxbTooltipPosition } from '@austinkurtti/ngx-burst/tooltip';
 import { ConfirmDialogComponent } from '@features/confirm/confirm.component';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { hasFlag, toggleFlag } from '@utils/number.utils';
 import { BehaviorSubject, take, takeUntil, timer } from 'rxjs';
 import { WarshipsFleetStatusComponent } from "../fleet-status/fleet-status.component";
@@ -17,7 +19,12 @@ import { WarshipsEvent, WarshipsEventType, WarshipsGameState, WarshipsGrid, Wars
   selector: 'pbg-warships-game-screen',
   styleUrl: './game-screen.component.scss',
   templateUrl: './game-screen.component.html',
+  host: {
+    'class': 'w-full h-full flex'
+  },
   imports: [
+    FaIconComponent,
+    NgxbButtonDirective,
     NgxbMenuContentDirective,
     NgxbMenuDirective,
     WarshipsFleetStatusComponent
@@ -85,6 +92,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
   Math = Math;
   String = String;
+  ButtonType = NgxbButtonType;
   EventType = WarshipsEventType;
   GameState = WarshipsGameState;
   MenuPosition = NgxbMenuPosition;

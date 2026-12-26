@@ -1,132 +1,132 @@
 @use '@austinkurtti/ngx-burst' as ngxb;
 @use 'variables' as v;
 
-$drag-message-duration: 2s;
-$drag-message-timing: ease-in-out;
-$drag-message-hand-sidebar-name: kfDragMessageHandSidebar;
+// $drag-message-duration: 2s;
+// $drag-message-timing: ease-in-out;
+// $drag-message-hand-sidebar-name: kfDragMessageHandSidebar;
 
-@keyframes #{$drag-message-hand-sidebar-name} {
-  0% {
-    opacity: 0;
-    transform: translateX(0%);
-  }
+// @keyframes #{$drag-message-hand-sidebar-name} {
+//   0% {
+//     opacity: 0;
+//     transform: translateX(0%);
+//   }
 
-  50% {
-    opacity: 1;
-    transform: translateX(0%);
-  }
+//   50% {
+//     opacity: 1;
+//     transform: translateX(0%);
+//   }
 
-  100% {
-    opacity: 1;
-    transform: translateX(200%);
-  }
-}
+//   100% {
+//     opacity: 1;
+//     transform: translateX(200%);
+//   }
+// }
 
-$drag-message-hand-sidebar-touch-name: kfDragMessageHandSidebarTouch;
+// $drag-message-hand-sidebar-touch-name: kfDragMessageHandSidebarTouch;
 
-@keyframes #{$drag-message-hand-sidebar-touch-name} {
-  0% {
-    opacity: 0;
-    transform: translateX(0%) rotate(0deg);
-  }
+// @keyframes #{$drag-message-hand-sidebar-touch-name} {
+//   0% {
+//     opacity: 0;
+//     transform: translateX(0%) rotate(0deg);
+//   }
 
-  35% {
-    transform: translateX(0%) rotate(0deg);
-  }
+//   35% {
+//     transform: translateX(0%) rotate(0deg);
+//   }
 
-  50% {
-    opacity: 1;
-    transform: translateX(0%) rotate(-30deg);
-  }
+//   50% {
+//     opacity: 1;
+//     transform: translateX(0%) rotate(-30deg);
+//   }
 
-  100% {
-    opacity: 1;
-    transform: translateX(200%) rotate(-30deg);
-  }
-}
+//   100% {
+//     opacity: 1;
+//     transform: translateX(200%) rotate(-30deg);
+//   }
+// }
 
-$drag-message-hand-bottombar-name: kfDragMessageHandBottombar;
+// $drag-message-hand-bottombar-name: kfDragMessageHandBottombar;
 
-@keyframes #{$drag-message-hand-bottombar-name} {
-  0% {
-    opacity: 0;
-    transform: translateX(0%) rotate(90deg);
-  }
+// @keyframes #{$drag-message-hand-bottombar-name} {
+//   0% {
+//     opacity: 0;
+//     transform: translateX(0%) rotate(90deg);
+//   }
 
-  50% {
-    opacity: 1;
-    transform: translateX(0%) rotate(90deg);
-  }
+//   50% {
+//     opacity: 1;
+//     transform: translateX(0%) rotate(90deg);
+//   }
 
-  100% {
-    opacity: 1;
-    transform: translateX(200%) rotate(90deg);
-  }
-}
+//   100% {
+//     opacity: 1;
+//     transform: translateX(200%) rotate(90deg);
+//   }
+// }
 
-$drag-message-hand-bottombar-touch-name: kfDragMessageHandBottombarTouch;
+// $drag-message-hand-bottombar-touch-name: kfDragMessageHandBottombarTouch;
 
-@keyframes #{$drag-message-hand-bottombar-touch-name} {
-  0% {
-    opacity: 0;
-    transform: translateX(0%) rotate(90deg);
-  }
+// @keyframes #{$drag-message-hand-bottombar-touch-name} {
+//   0% {
+//     opacity: 0;
+//     transform: translateX(0%) rotate(90deg);
+//   }
 
-  35% {
-    transform: translateX(0%) rotate(90deg);
-  }
+//   35% {
+//     transform: translateX(0%) rotate(90deg);
+//   }
 
-  50% {
-    opacity: 1;
-    transform: translateX(0%) rotate(60deg);
-  }
+//   50% {
+//     opacity: 1;
+//     transform: translateX(0%) rotate(60deg);
+//   }
 
-  100% {
-    opacity: 1;
-    transform: translateX(200%) rotate(60deg);
-  }
-}
+//   100% {
+//     opacity: 1;
+//     transform: translateX(200%) rotate(60deg);
+//   }
+// }
 
-$drag-message-hand-content-name: kfDragMessageHandContent;
+// $drag-message-hand-content-name: kfDragMessageHandContent;
 
-@keyframes #{$drag-message-hand-content-name} {
-  // Animate from fa-hand-paper ('\f256') to fa-hand-rock ('\f255') to make it look like grabbing
-  0% {
-    content: '\f256';
-  }
+// @keyframes #{$drag-message-hand-content-name} {
+//   // Animate from fa-hand-paper ('\f256') to fa-hand-rock ('\f255') to make it look like grabbing
+//   0% {
+//     content: '\f256';
+//   }
 
-  34% {
-    content: '\f256';
-  }
+//   34% {
+//     content: '\f256';
+//   }
 
-  35% {
-    content: '\f255';
-  }
+//   35% {
+//     content: '\f255';
+//   }
 
-  100% {
-    content: '\f255';
-  }
-}
+//   100% {
+//     content: '\f255';
+//   }
+// }
 
-$drag-message-arrow-name: kfDragMessageArrow;
+// $drag-message-arrow-name: kfDragMessageArrow;
 
-@keyframes #{$drag-message-arrow-name} {
-  0% {
-    opacity: 1;
-  }
+// @keyframes #{$drag-message-arrow-name} {
+//   0% {
+//     opacity: 1;
+//   }
 
-  50% {
-    opacity: 1;
-  }
+//   50% {
+//     opacity: 1;
+//   }
 
-  75% {
-    opacity: 0;
-  }
+//   75% {
+//     opacity: 0;
+//   }
 
-  100% {
-    opacity: 0;
-  }
-}
+//   100% {
+//     opacity: 0;
+//   }
+// }
 
 // Custom property for Deploy button
 @property --gradient-angle {
@@ -136,8 +136,8 @@ $drag-message-arrow-name: kfDragMessageArrow;
 }
 
 :host {
-  display: flex;
-  height: 100%;
+  // display: flex;
+  // height: 100%;
 
   @media (orientation: portrait) {
     // Restrict grid max-width based on view height (fwr width restriction works better with flex parent and aspect-ratio)
@@ -246,20 +246,20 @@ $drag-message-arrow-name: kfDragMessageArrow;
   }
 
   #topbar {
-    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
   }
 
   #sidebar {
-    // border-right: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+    border-right: v.$unit-eighth solid var(--ngxb-color-positive);
     height: 100vh;
 
     #sidebar-content {
       .sidebar-section:not(:last-child) {
-        // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+        border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
       }
 
       .deployable-ship {
-        // background-color: variables.$theme-bg-color-secondary;
+        background-color: var(--ngxb-color-background-secondary);
         cursor: grab;
 
         &:not(:first-child) {
@@ -267,7 +267,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
         }
 
         &:hover {
-          // outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
+          outline: v.$unit-eighth solid var(--ngxb-color-primary);
         }
 
         .ship-info {
@@ -284,71 +284,69 @@ $drag-message-arrow-name: kfDragMessageArrow;
         }
       }
 
-      #drag-ships-message {
-        left: v.$unit-8x;
-        pointer-events: none;
-        top: v.$unit-6x;
+      // #drag-ships-message {
+      //   left: v.$unit-8x;
+      //   pointer-events: none;
+      //   top: v.$unit-6x;
 
-        i:first-child {
-          animation-duration: $drag-message-duration;
-          animation-name: $drag-message-hand-sidebar-name;
-          animation-iteration-count: infinite;
-          animation-timing-function: $drag-message-timing;
-          // color: variables.$theme-accent-color-primary;
-          width: v.$unit-2x;
-          will-change: opacity, transform;
+      //   i:first-child {
+      //     animation-duration: $drag-message-duration;
+      //     animation-name: $drag-message-hand-sidebar-name;
+      //     animation-iteration-count: infinite;
+      //     animation-timing-function: $drag-message-timing;
+      //     // color: variables.$theme-accent-color-primary;
+      //     width: v.$unit-2x;
+      //     will-change: opacity, transform;
 
-          @media (prefers-reduced-motion) {
-            animation-duration: 0s;
-          }
+      //     @media (prefers-reduced-motion) {
+      //       animation-duration: 0s;
+      //     }
 
-          @media (pointer: coarse) {
-            // Animate the pointer like it's tilting to touch the screen and then dragging
-            animation-name: $drag-message-hand-sidebar-touch-name;
+      //     @media (pointer: coarse) {
+      //       // Animate the pointer like it's tilting to touch the screen and then dragging
+      //       animation-name: $drag-message-hand-sidebar-touch-name;
 
-            &::before {
-              content: '\f25a';
-            }
-          }
+      //       &::before {
+      //         content: '\f25a';
+      //       }
+      //     }
 
-          @media (pointer: fine) {
+      //     @media (pointer: fine) {
 
-            // Animate the hand grabbing and dragging
-            &::before {
-              animation-duration: $drag-message-duration;
-              animation-name: $drag-message-hand-content-name;
-              animation-iteration-count: infinite;
-              animation-timing-function: $drag-message-timing;
-              content: '';
-              will-change: content;
+      //       // Animate the hand grabbing and dragging
+      //       &::before {
+      //         animation-duration: $drag-message-duration;
+      //         animation-name: $drag-message-hand-content-name;
+      //         animation-iteration-count: infinite;
+      //         animation-timing-function: $drag-message-timing;
+      //         content: '';
+      //         will-change: content;
 
-              @media (prefers-reduced-motion) {
-                animation-duration: 0s;
-              }
-            }
-          }
-        }
+      //         @media (prefers-reduced-motion) {
+      //           animation-duration: 0s;
+      //         }
+      //       }
+      //     }
+      //   }
 
-        .fa-arrow-right {
-          animation-duration: $drag-message-duration;
-          animation-name: $drag-message-arrow-name;
-          animation-iteration-count: infinite;
-          animation-timing-function: $drag-message-timing;
-          // color: variables.$theme-accent-color-primary;
-          will-change: opacity;
+      //   .fa-arrow-right {
+      //     animation-duration: $drag-message-duration;
+      //     animation-name: $drag-message-arrow-name;
+      //     animation-iteration-count: infinite;
+      //     animation-timing-function: $drag-message-timing;
+      //     // color: variables.$theme-accent-color-primary;
+      //     will-change: opacity;
 
-          @media (prefers-reduced-motion) {
-            animation-duration: 0s;
-          }
-        }
-      }
+      //     @media (prefers-reduced-motion) {
+      //       animation-duration: 0s;
+      //     }
+      //   }
+      // }
 
       #event-log-toggle {
-        height: v.$unit-3x;
-
-        i.collapsed {
-          transform: rotate(270deg);
-        }
+        border-radius: 0;
+        cursor: pointer;
+        height: v.$unit-2x;
       }
     }
   }
@@ -368,7 +366,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
     #game-info {
       display: grid;
-      // color: variables.$color-warships-radar-green;
+      color: var(--ngxb-color-positive);
       grid-gap: v.$unit-quarter;
       grid-template-columns: 1fr 2fr;
       left: v.$unit;
@@ -376,8 +374,8 @@ $drag-message-arrow-name: kfDragMessageArrow;
       top: v.$unit;
 
       .highlight {
-        // background-color: variables.$color-warships-radar-green;
-        // color: variables.$color-navy;
+        background-color: var(--ngxb-color-positive);
+        color: var(--ngxb-color-background);
         padding-left: v.$unit-eighth;
         padding-right: v.$unit-eighth;
         text-align: end;
@@ -387,7 +385,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
     #grid {
       aspect-ratio: 1 / 1;
       // background: radial-gradient(variables.$color-blue, variables.$color-warships-radar-blue);
-      // border: 1px solid variables.$theme-font-color-normal;
+      border: 1px solid var(--ngxb-color-font-primary);
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       grid-template-rows: repeat(10, 1fr);
@@ -411,8 +409,8 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
         .grid-col-label {
           align-self: center;
-          // font-family: variables.$industrial-font-family;
-          // font-size: variables.$default-font-size;
+          font-family: var(--ngxb-font-family-fancy);
+          font-size: var(--ngxb-unit);
           text-align: center;
 
           @include ngxb.for-md-screens {
@@ -435,8 +433,8 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
         .grid-row-label {
           align-self: center;
-          // font-family: variables.$industrial-font-family;
-          // font-size: variables.$default-font-size;
+          font-family: var(--ngxb-font-family-fancy);
+          font-size: var(--ngxb-unit);
           text-align: center;
 
           @include ngxb.for-md-screens {
@@ -451,18 +449,18 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
       .sector {
         aspect-ratio: 1 / 1;
-        // border: 1px solid variables.$theme-font-color-normal;
+        border: 1px solid var(--ngxb-color-font-primary);
         box-sizing: border-box;
       }
 
       #deployable-ship-placeholder {
-        // background-color: variables.$color-warships-radar-green;
+        background-color: var(--ngxb-color-positive);
         pointer-events: none;
         position: absolute;
       }
 
       .deployed-ship {
-        // border: 1px solid variables.$theme-font-color-normal;
+        border: 1px solid var(--ngxb-color-font-primary);
 
         &[draggable=true] {
           cursor: grab;
@@ -516,17 +514,17 @@ $drag-message-arrow-name: kfDragMessageArrow;
             }
 
             &.miss {
-              // color: variables.$color-white;
+              color: var(--ngxb-color-font-primary);
             }
 
             &.hit {
-              // color: variables.$color-warships-radar-red;
+              color: var(--ngxb-color-negative);
             }
           }
         }
 
         .fa-crosshairs {
-          // color: variables.$color-warships-radar-red;
+          color: var(--ngxb-color-negative);
           font-size: calc(var(--ngxb-unit) * 1.5);
 
           @include ngxb.for-md-screens {
@@ -543,80 +541,80 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
   #bottombar {
     .bottombar-section {
-      // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
+      border-top: v.$unit-eighth solid var(--ngxb-color-positive);
     }
 
-    #drag-ships-message {
-      left: calc(50vw - (var(--ngxb-unit) * 2.25));
-      pointer-events: none;
-      top: v.$unit-3x;
-      transform: rotate(-90deg);
-      z-index: var(--ngxb-z-index-bump);
+    // #drag-ships-message {
+    //   left: calc(50vw - (var(--ngxb-unit) * 2.25));
+    //   pointer-events: none;
+    //   top: v.$unit-3x;
+    //   transform: rotate(-90deg);
+    //   z-index: var(--ngxb-z-index-bump);
 
-      @include ngxb.for-md-screens {
-        top: calc(var(--ngxb-unit) * 3.5);
-      }
+    //   @include ngxb.for-md-screens {
+    //     top: calc(var(--ngxb-unit) * 3.5);
+    //   }
 
-      @include ngxb.for-lg-screens {
-        top: v.$unit-4x;
-      }
+    //   @include ngxb.for-lg-screens {
+    //     top: v.$unit-4x;
+    //   }
 
-      i:first-child {
-        animation-duration: $drag-message-duration;
-        animation-iteration-count: infinite;
-        animation-timing-function: $drag-message-timing;
-        // color: variables.$theme-accent-color-primary;
-        width: v.$unit-2x;
-        will-change: opacity, transform;
+    //   i:first-child {
+    //     animation-duration: $drag-message-duration;
+    //     animation-iteration-count: infinite;
+    //     animation-timing-function: $drag-message-timing;
+    //     // color: variables.$theme-accent-color-primary;
+    //     width: v.$unit-2x;
+    //     will-change: opacity, transform;
 
-        @media (prefers-reduced-motion) {
-          animation-duration: 0s;
-        }
+    //     @media (prefers-reduced-motion) {
+    //       animation-duration: 0s;
+    //     }
 
-        @media (pointer: coarse) {
-          // Animate the pointer like it's tilting to touch the screen and then dragging
-          animation-name: $drag-message-hand-bottombar-touch-name;
+    //     @media (pointer: coarse) {
+    //       // Animate the pointer like it's tilting to touch the screen and then dragging
+    //       animation-name: $drag-message-hand-bottombar-touch-name;
 
-          &::before {
-            content: '\f25a';
-          }
-        }
+    //       &::before {
+    //         content: '\f25a';
+    //       }
+    //     }
 
-        @media (pointer: fine) {
-          // Animate the hand grabbing and dragging
-          animation-name: $drag-message-hand-bottombar-name;
+    //     @media (pointer: fine) {
+    //       // Animate the hand grabbing and dragging
+    //       animation-name: $drag-message-hand-bottombar-name;
 
-          &::before {
-            animation-duration: $drag-message-duration;
-            animation-name: $drag-message-hand-content-name;
-            animation-iteration-count: infinite;
-            animation-timing-function: $drag-message-timing;
-            content: '';
-            will-change: content;
+    //       &::before {
+    //         animation-duration: $drag-message-duration;
+    //         animation-name: $drag-message-hand-content-name;
+    //         animation-iteration-count: infinite;
+    //         animation-timing-function: $drag-message-timing;
+    //         content: '';
+    //         will-change: content;
 
-            @media (prefers-reduced-motion) {
-              animation-duration: 0s;
-            }
-          }
-        }
-      }
+    //         @media (prefers-reduced-motion) {
+    //           animation-duration: 0s;
+    //         }
+    //       }
+    //     }
+    //   }
 
-      .fa-arrow-right {
-        animation-duration: $drag-message-duration;
-        animation-name: $drag-message-arrow-name;
-        animation-iteration-count: infinite;
-        animation-timing-function: $drag-message-timing;
-        // color: variables.$theme-accent-color-primary;
-        will-change: opacity;
+    //   .fa-arrow-right {
+    //     animation-duration: $drag-message-duration;
+    //     animation-name: $drag-message-arrow-name;
+    //     animation-iteration-count: infinite;
+    //     animation-timing-function: $drag-message-timing;
+    //     // color: variables.$theme-accent-color-primary;
+    //     will-change: opacity;
 
-        @media (prefers-reduced-motion) {
-          animation-duration: 0s;
-        }
-      }
-    }
+    //     @media (prefers-reduced-motion) {
+    //       animation-duration: 0s;
+    //     }
+    //   }
+    // }
 
     .deployable-ship {
-      // background-color: variables.$theme-bg-color-secondary;
+      background-color: var(--ngxb-color-background-secondary);
       cursor: grab;
       display: inline-block;
 
@@ -633,7 +631,7 @@ $drag-message-arrow-name: kfDragMessageArrow;
       }
 
       &:hover {
-        // outline: math.div(variables.$base-size, 8) solid variables.$theme-accent-color-primary;
+        outline: v.$unit-eighth solid var(--ngxb-color-primary);
       }
 
       .ship-info {
@@ -682,13 +680,12 @@ $drag-message-arrow-name: kfDragMessageArrow;
       }
     }
 
-    .menu-host {
-      height: v.$unit-4x;
-      padding: v.$unit;
+    #bottombar-menus {
+      background-color: var(--ngxb-color-positive);
+    }
 
-      &:not(:first-child) {
-        // border-left: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-      }
+    [id^=ngxb-menu-host] {
+      background-color: var(--ngxb-color-background);
 
       span {
         font-size: v.$unit;
@@ -708,10 +705,10 @@ $drag-message-arrow-name: kfDragMessageArrow;
     }
 
     [role=menu] {
-      margin-top: calc(v.$unit-eighth * -1); // Nudge menus up by bottombar-section border width
+      margin-bottom: 3px; // Nudge menus up by bottombar-section border width (2px) + fine box-shadow on menu (1px)
       padding: v.$unit;
 
-      ak-warships-fleet-status {
+      pbg-warships-fleet-status {
         width: calc(var(--ngxb-unit) * 20);
       }
 
@@ -726,12 +723,23 @@ $drag-message-arrow-name: kfDragMessageArrow;
     }
   }
 
+  img.invertible {
+    filter: invert(1);
+  }
+
+  .start-button {
+    font-size: v.$unit-2x;
+    height: v.$unit-3x;
+  }
+
   // Fancy rotating gradient border on Start button when all ships are placed
   .start-button:not(:disabled):not(:hover) {
     --gradient-angle: 0deg;
 
     background-clip: padding-box;
+    background-color: var(--ngxb-color-background);
     border-color: transparent;
+    color: var(--ngxb-color-positive);
     position: relative;
 
     @keyframes rotateGradient {
@@ -742,14 +750,14 @@ $drag-message-arrow-name: kfDragMessageArrow;
 
     &::after {
       animation: rotateGradient 3s linear infinite;
-      // background: conic-gradient(from var(--gradient-angle),
-      //   variables.$color-navy,
-      //   variables.$color-navy,
-      //   variables.$color-navy,
-      //   variables.$color-navy,
-      //   variables.$color-navy,
-      //   variables.$color-warships-radar-green
-      // );
+      background: conic-gradient(from var(--gradient-angle),
+        var(--ngxb-color-background),
+        var(--ngxb-color-background),
+        var(--ngxb-color-background),
+        var(--ngxb-color-background),
+        var(--ngxb-color-background),
+        var(--ngxb-color-positive)
+      );
       bottom: calc(v.$unit-quarter * -1);
       content: '';
       left: calc(v.$unit-quarter * -1);
@@ -760,13 +768,18 @@ $drag-message-arrow-name: kfDragMessageArrow;
     }
   }
 
+  .section-header {
+    color: var(--ngxb-color-positive);
+    text-transform: uppercase;
+  }
+
   #event-log {
     list-style: none;
     margin: 0;
     padding: 0;
 
     li:nth-child(even) {
-      // background-color: variables.$theme-bg-color-secondary;
+      background-color: var(--ngxb-color-background-secondary);
     }
   }
 }

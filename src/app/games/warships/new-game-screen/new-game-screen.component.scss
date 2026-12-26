@@ -37,6 +37,10 @@ h2 {
           background-color: var(--ngxb-color-background-hover);
         }
 
+        &:active:not(.checked) {
+          background-color: var(--ngxb-color-background-active);
+        }
+
         input[type=radio] {
           height: 0;
           margin: 0;

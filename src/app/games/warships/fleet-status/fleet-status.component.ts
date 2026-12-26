@@ -5,7 +5,10 @@ import { WarshipsGameState } from '../warships.models';
 @Component({
   selector: 'pbg-warships-fleet-status',
   styleUrl: './fleet-status.component.scss',
-  templateUrl: './fleet-status.component.html'
+  templateUrl: './fleet-status.component.html',
+  host: {
+    'class': 'block'
+  }
 })
 export class WarshipsFleetStatusComponent {
   protected readonly gameManager = inject(WarshipsManager);
