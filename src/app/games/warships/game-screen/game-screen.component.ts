@@ -54,10 +54,10 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
   private touchRotateWindowOpen = false;
 
   private get allPlayerShipsSunk(): boolean {
-    return this.playerGrid.ships().every(ship => ship.health === 0);
+    return this.playerGrid.ships().every(ship => ship.health() === 0);
   }
   private get allComputerShipsSunk(): boolean {
-    return this.computerGrid.ships().every(ship => ship.health === 0);
+    return this.computerGrid.ships().every(ship => ship.health() === 0);
   }
 
   protected readonly gameManager = inject(WarshipsManager);
@@ -184,7 +184,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
           r += i;
         }
 
-        this.playerGrid.sectors[r][c].state = WarshipsSectorState.empty;
+        this.playerGrid.sectors[r][c].state.set(WarshipsSectorState.empty);
         this.playerGrid.sectors[r][c].shipId = null;
       }
     }
@@ -219,7 +219,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
       // Mark sectors with placeholder
       occupiedSectors.forEach(s => {
-        this.playerGrid.sectors[s.row][s.col].state = WarshipsSectorState.placeholder;
+        this.playerGrid.sectors[s.row][s.col].state.set(WarshipsSectorState.placeholder);
       });
 
       // Move placeholder to snapped anchor
@@ -303,7 +303,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
     // Place ship in all occupied sectors
     occupiedSectors.forEach(s => {
-      this.playerGrid.sectors[s.row][s.col].state = WarshipsSectorState.ship;
+      this.playerGrid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
       this.playerGrid.sectors[s.row][s.col].shipId = id;
     });
 
@@ -389,7 +389,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
               r += i;
             }
 
-            this.playerGrid.sectors[r][c].state = WarshipsSectorState.empty;
+            this.playerGrid.sectors[r][c].state.set(WarshipsSectorState.empty);
             this.playerGrid.sectors[r][c].shipId = null;
           }
         }
@@ -429,7 +429,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
         // Mark sectors with placeholder
         occupiedSectors.forEach(s => {
-          this.playerGrid.sectors[s.row][s.col].state = WarshipsSectorState.placeholder;
+          this.playerGrid.sectors[s.row][s.col].state.set(WarshipsSectorState.placeholder);
         });
 
         // Move placeholder to snapped anchor
@@ -519,7 +519,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
       if (occupiedSectors.length > 0) {
         // Place ship in all occupied sectors
         occupiedSectors.forEach(s => {
-          this.playerGrid.sectors[s.row][s.col].state = WarshipsSectorState.ship;
+          this.playerGrid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
           this.playerGrid.sectors[s.row][s.col].shipId = this.touchDraggingShipId;
         });
 
@@ -591,7 +591,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
         r += i;
       }
 
-      this.playerGrid.sectors[r][c].state = WarshipsSectorState.empty;
+      this.playerGrid.sectors[r][c].state.set(WarshipsSectorState.empty);
       this.playerGrid.sectors[r][c].shipId = null;
     }
 
@@ -611,13 +611,13 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
           r += i;
         }
 
-        this.playerGrid.sectors[r][c].state = WarshipsSectorState.ship;
+        this.playerGrid.sectors[r][c].state.set(WarshipsSectorState.ship);
         this.playerGrid.sectors[r][c].shipId = ship!.id;
       }
     } else {
       // Update new sectors and ship data
       newSectors.forEach(s => {
-        this.playerGrid.sectors[s.row][s.col].state = WarshipsSectorState.ship;
+        this.playerGrid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
         this.playerGrid.sectors[s.row][s.col].shipId = ship!.id;
       });
       const snappedAnchor = newSectors[0];
@@ -633,21 +633,21 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
     this.gameManager.gameInstance!.turn.set(WarshipsTurn.player);
 
     const newsflashInputs = {
-      type: WarshipsNewsflashType.core,
+      type: WarshipsNewsflashType.primary,
       message: 'Let the battle begin!'
     };
-    const finishDeployment = () => {
-      this.logEvent(WarshipsEventType.state, newsflashInputs.message);
+    const finishDeployment = async () => {
+      await this.logEvent(WarshipsEventType.state, newsflashInputs.message);
       this.playerHasShot = true;
     };
 
     if (this.gameManager.gameSettings.playEffects) {
-      await this.newsflashService.show(WarshipsNewsflashComponent, newsflashInputs).finally(() => {
-        finishDeployment();
+      await this.newsflashService.show(WarshipsNewsflashComponent, newsflashInputs).finally(async () => {
+        await finishDeployment();
         this.changeDetectorRef.markForCheck();
       });
     } else {
-      finishDeployment();
+      await finishDeployment();
     }
 
     return Promise.resolve(void 0);
@@ -656,7 +656,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
   deployRandomly(grid: WarshipsGrid): void {
     // Reset sectors
     grid.sectors.forEach(row => row.forEach(sector => {
-      sector.state = WarshipsSectorState.empty;
+      sector.state.set(WarshipsSectorState.empty);
       sector.shipId = null;
     }));
 
@@ -676,7 +676,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
           // Mark sectors with ship
           occupiedSectors.forEach(s => {
-            grid.sectors[s.row][s.col].state = WarshipsSectorState.ship;
+            grid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
             grid.sectors[s.row][s.col].shipId = ship.id;
           });
         }
@@ -690,8 +690,8 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
 
     if (this.gameManager.gameInstance!.gameState() === WarshipsGameState.deploying
       || this.gameManager.gameInstance!.turn() === WarshipsTurn.computer
-      || hasFlag(sector.state, WarshipsSectorState.miss)
-      || hasFlag(sector.state, WarshipsSectorState.hit)
+      || hasFlag(sector.state(), WarshipsSectorState.miss)
+      || hasFlag(sector.state(), WarshipsSectorState.hit)
       || !this.playerHasShot
     ) {
       return;
@@ -746,19 +746,23 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
     // Reset sector states
     this.playerGrid.sectors.forEach(row => {
       row.forEach(sector => {
-        if (hasFlag(sector.state, WarshipsSectorState.placeholder)) {
-          sector.state = WarshipsSectorState.empty;
+        if (hasFlag(sector.state(), WarshipsSectorState.placeholder)) {
+          sector.state.set(WarshipsSectorState.empty);
         }
       });
     });
   }
 
-  private logEvent(type: WarshipsEventType, message: string): void {
-    this.gameManager.gameInstance!.eventLog.push(new WarshipsEvent(type, message));
+  private logEvent(type: WarshipsEventType, message: string): Promise<void> {
+    return new Promise<void>(resolve => {
+      this.gameManager.gameInstance!.eventLog().push(new WarshipsEvent(type, message));
+      this.changeDetectorRef.markForCheck();
 
-    // Short delay to allow event log template changes to propagate
-    timer(10).pipe(take(1)).subscribe(() => {
-      this.scrollEventLogs();
+      // Short delay to allow event log template changes to propagate
+      timer(10).pipe(take(1)).subscribe(() => {
+        this.scrollEventLogs();
+        resolve();
+      });
     });
   }
 
@@ -793,15 +797,15 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
     timer(1000).pipe(take(1)).subscribe(async () => {
       this.hideCrosshairs();
 
-      if (hasFlag(targetedSector.state, WarshipsSectorState.empty)) {
+      if (hasFlag(targetedSector.state(), WarshipsSectorState.empty)) {
         // Miss
-        this.logEvent(WarshipsEventType.miss, `${actor} fired at ${coords}`);
+        await this.logEvent(WarshipsEventType.miss, `${actor} fired at ${coords}`);
         if (this.gameManager.gameSettings.playEffects) {
           // TODO - add await back once effects return promises
           this.effectsService.triggerWaterRipple({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
         }
 
-        targetedSector.state = toggleFlag(targetedSector.state, WarshipsSectorState.miss);
+        targetedSector.state.set(toggleFlag(targetedSector.state(), WarshipsSectorState.miss));
 
         // Let player see miss marker for 1s, then continue to next turn
         timer(1000).pipe(take(1)).subscribe(() => {
@@ -813,27 +817,29 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
             this.gameManager.gameInstance!.turn.set(WarshipsTurn.player);
           }
         });
-      } else if (hasFlag(targetedSector.state, WarshipsSectorState.ship)) {
+      } else if (hasFlag(targetedSector.state(), WarshipsSectorState.ship)) {
         // Hit
-        this.logEvent(WarshipsEventType.hit, `${actor} fired at ${coords}`);
+        await this.logEvent(WarshipsEventType.hit, `${actor} fired at ${coords}`);
         if (this.gameManager.gameSettings.playEffects) {
           // TODO - add await back once effects return promises
           this.effectsService.triggerExplosion({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
         }
 
-        targetedSector.state = toggleFlag(targetedSector.state, WarshipsSectorState.hit);
+        targetedSector.state.set(toggleFlag(targetedSector.state(), WarshipsSectorState.hit));
 
         // Update ship health and check if it sank
         const ship = grid.ships().find(s => s.id === targetedSector.shipId);
-        ship!.health--;
-        if (ship!.health === 0) {
+        ship!.health.set(ship!.health() - 1);
+        if (ship!.health() === 0) {
           const newsflashInputs = {
-            type: WarshipsNewsflashType.shipSank,
+            type: this.gameManager.gameInstance!.turn() === WarshipsTurn.player
+              ? WarshipsNewsflashType.positive
+              : WarshipsNewsflashType.negative,
             message: `${ship!.name} sank!`
           };
           const logSink = () => this.logEvent(WarshipsEventType.sink, `${actor} sank ${victim} ${ship!.name}`);
           if (this.gameManager.gameSettings.playEffects) {
-            await this.newsflashService.show(WarshipsNewsflashComponent, newsflashInputs).finally(() => {
+            await this.newsflashService.show(WarshipsNewsflashComponent, newsflashInputs).then(() => {
               logSink();
             });
           } else {

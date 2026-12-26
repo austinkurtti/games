@@ -2,8 +2,9 @@ import { Component, input } from '@angular/core';
 import { WarshipsNewsflashDirective } from './newsflash.directive';
 
 export enum WarshipsNewsflashType {
-  core = 1,
-  shipSank = 2
+  primary = 1,
+  positive = 2,
+  negative = 3
 }
 
 @Component({

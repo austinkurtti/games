@@ -206,7 +206,7 @@
 
     &.player-turn {
       .sector:not(.targeted):hover {
-        // background-color: color.mix(variables.$color-warships-radar-green, transparent);
+        background-color: color-mix(in oklab, var(--ngxb-color-positive), transparent);
         cursor: crosshair;
       }
     }
@@ -314,7 +314,7 @@
         border: 1px solid transparent;
         box-sizing: border-box;
 
-        .fa-map-marker {
+        .sector-state-icon {
           font-size: calc(var(--ngxb-unit) * 1.25);
 
           @include ngxb.for-md-screens {
@@ -335,7 +335,7 @@
         }
       }
 
-      .fa-crosshairs {
+      #crosshairs {
         color: var(--ngxb-color-negative);
         font-size: calc(var(--ngxb-unit) * 1.5);
 

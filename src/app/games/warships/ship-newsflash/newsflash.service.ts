@@ -1,4 +1,4 @@
-import { ApplicationRef, createComponent, EnvironmentInjector, inject, Injectable, Injector, RendererFactory2, Type } from '@angular/core';
+import { ApplicationRef, ComponentRef, createComponent, EnvironmentInjector, inject, Injectable, Injector, RendererFactory2, Type } from '@angular/core';
 import { take, timer } from 'rxjs';
 import { WarshipsNewsflashDirective } from './newsflash.directive';
 
@@ -11,8 +11,8 @@ export class WarshipsNewsflashService {
   private readonly renderer = inject(RendererFactory2).createRenderer(null, null);
 
   private readonly flashDuration = 5; // seconds
-  private readonly instance: unknown;
 
+  private componentRef!: ComponentRef<WarshipsNewsflashDirective>;
   private flashing = false;
   private unlisteners = new Array<() => void>();
 
@@ -54,12 +54,13 @@ export class WarshipsNewsflashService {
         environmentInjector: this.appRef.injector,
         elementInjector: elementInjector
       };
-      // const componentRef = this.newsflashContainerEl.viewContainerRef.createComponent<T>(componentType, createOptions);
       const componentRef = createComponent(componentType, createOptions);
-      this.renderer.appendChild(this.newsflashContainerEl, componentRef.location.nativeElement);
-      // this.instance = componentRef.instance;
+      this.componentRef = componentRef;
 
-      if (this.instance) {
+      this.renderer.appendChild(this.newsflashContainerEl, componentRef.location.nativeElement);
+      this.appRef.attachView(componentRef.hostView);
+
+      if (this.componentRef.instance) {
         // Set component properties
         if (componentInputs) {
           Object.keys(componentInputs).forEach(inputKey => {
@@ -69,8 +70,13 @@ export class WarshipsNewsflashService {
         }
 
         // Style core newsflash elements
-        this.renderer.removeClass(this.newsflashContainerEl, 'd-none');
-        this.renderer.addClass(componentRef.location.nativeElement, 'newsflash-content');
+        this.renderer.removeClass(this.newsflashContainerEl, 'hidden!');
+        if (componentRef.instance.staticContentEl()) {
+          this.renderer.addClass(componentRef.instance.staticContentEl()?.nativeElement, 'newsflash-static-content');
+        }
+        if (componentRef.instance.movingContentEl()) {
+          this.renderer.addClass(componentRef.instance.movingContentEl()?.nativeElement, 'newsflash-moving-content');
+        }
 
         // Impose a tab lock on the newsflash so users can't do other things while it's happening
         this.unlisteners.push(this.renderer.listen(this.newsflashContainerEl, 'keydown', this.checkTabLock));
@@ -92,8 +98,11 @@ export class WarshipsNewsflashService {
       return;
     }
 
-    this.renderer.addClass(this.newsflashContainerEl, 'd-none');
-    // this.appNewsflashRef.viewContainerRef.clear();
+    this.renderer.addClass(this.newsflashContainerEl, 'hidden!');
+    // Destroy injected component
+    this.componentRef?.destroy();
+
+    // Unlisten and reset flashing state
     this.unlisteners.forEach(unlisten => unlisten());
     this.unlisteners = [];
     this.flashing = false;

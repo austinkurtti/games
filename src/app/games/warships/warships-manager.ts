@@ -18,7 +18,7 @@ export class WarshipsManager {
     for (const row of this.gameInstance!.playerGrid.sectors) {
       for (const sector of row) {
         const state = sector.state;
-        if (!hasFlag(state, WarshipsSectorState.miss) && !hasFlag(state, WarshipsSectorState.hit)) {
+        if (!hasFlag(state(), WarshipsSectorState.miss) && !hasFlag(state(), WarshipsSectorState.hit)) {
           untargetedSectors.push(sector);
         }
       }
@@ -60,9 +60,9 @@ export class WarshipsManager {
     for (let r = 0; r < this.gameInstance!.playerGrid.sectors.length; r++) {
       for (let c = 0; c < this.gameInstance!.playerGrid.sectors[r].length; c++) {
         const sector = this.gameInstance!.playerGrid.sectors[r][c];
-        if (hasFlag(sector.state, WarshipsSectorState.hit)) {
+        if (hasFlag(sector.state(), WarshipsSectorState.hit)) {
           const ship = this.gameInstance!.playerGrid.ships().find(s => s.id === sector.shipId);
-          if (ship && ship.health > 0) {
+          if (ship && ship.health() > 0) {
             weakenedHits.push({ row: r, col: c });
           }
         }
@@ -75,8 +75,8 @@ export class WarshipsManager {
       targetSectorCoords = adjacentSectorCoords[Math.floor(Math.random() * adjacentSectorCoords.length)];
     } else {
       let untargetedSectors = this.untargetedPlayerSectors;
-      const mostRecentEventIsSink = this.gameInstance!.eventLog[this.gameInstance!.eventLog.length - 1].type === WarshipsEventType.sink;
-      const hasFewerShips = this.gameInstance!.computerGrid.ships().filter(s => s.health === 0) > this.gameInstance!.playerGrid.ships().filter(s => s.health === 0);
+      const mostRecentEventIsSink = this.gameInstance!.eventLog()[this.gameInstance!.eventLog().length - 1].type === WarshipsEventType.sink;
+      const hasFewerShips = this.gameInstance!.computerGrid.ships().filter(s => s.health() === 0) > this.gameInstance!.playerGrid.ships().filter(s => s.health() === 0);
       const occupiedSectors: WarshipsCoords[] = [];
       let sorted: {
           sector: WarshipsSector;
@@ -114,7 +114,7 @@ export class WarshipsManager {
           // Fleet Admiral does not like falling behind
           if (hasFewerShips) {
             // ~80% desperation attempt to catch up when on last ship
-            if (this.gameInstance!.computerGrid.ships().filter(s => s.health === 0).length === 4 && RNGService.getRandomInteger(1, 10) < 8) {
+            if (this.gameInstance!.computerGrid.ships().filter(s => s.health() === 0).length === 4 && RNGService.getRandomInteger(1, 10) < 8) {
               untargetedSectors = this.filterOutUnoccupiedSectors(untargetedSectors);
               break;
             }
@@ -137,7 +137,7 @@ export class WarshipsManager {
           for (let r = 0; r < this.gameInstance!.playerGrid.sectors.length; r++) {
             for (let c = 0; c < this.gameInstance!.playerGrid.sectors[r].length; c++) {
               const sector = this.gameInstance!.playerGrid.sectors[r][c];
-              if (hasFlag(sector.state, WarshipsSectorState.ship) && !hasFlag(sector.state, WarshipsSectorState.hit)) {
+              if (hasFlag(sector.state(), WarshipsSectorState.ship) && !hasFlag(sector.state(), WarshipsSectorState.hit)) {
                 occupiedSectors.push({ row: r, col: c });
               }
             }
@@ -226,14 +226,14 @@ export class WarshipsManager {
           if (nr >= 0 && nr <= 9 && nc >= 0 && nc <= 9) {
             const candidateSector = this.gameInstance!.playerGrid.sectors[nr][nc];
             // Can't select previously targeted sectors or sectors already added to collection
-            if (!hasFlag(candidateSector.state, WarshipsSectorState.miss)
-              && !hasFlag(candidateSector.state, WarshipsSectorState.hit)
+            if (!hasFlag(candidateSector.state(), WarshipsSectorState.miss)
+              && !hasFlag(candidateSector.state(), WarshipsSectorState.hit)
               && !adjacentSectors.some(s => s.row === nr && s.col === nc)
             ) {
               const candidateSectorShip = this.gameInstance!.playerGrid.ships().find(s => s.id === candidateSector.shipId);
               if (this.gameInstance!.difficulty === WarshipsDifficulty.recruit
                 && candidateSectorShip
-                && candidateSectorShip.health === candidateSectorShip.length
+                && candidateSectorShip.health() === candidateSectorShip.length
               ) {
                 // Disallow Recruit from hitting more than one ship at a time
                 continue;
@@ -249,15 +249,15 @@ export class WarshipsManager {
   }
 
   private filterOutOccupiedSectors(untargetedSectors: WarshipsSector[]): WarshipsSector[] {
-    return untargetedSectors.filter(s => !hasFlag(s.state, WarshipsSectorState.ship));
+    return untargetedSectors.filter(s => !hasFlag(s.state(), WarshipsSectorState.ship));
   }
 
   private filterOutUnoccupiedSectors(untargetedSectors: WarshipsSector[]): WarshipsSector[] {
-    return untargetedSectors.filter(s => hasFlag(s.state, WarshipsSectorState.ship));
+    return untargetedSectors.filter(s => hasFlag(s.state(), WarshipsSectorState.ship));
   }
 
   private canAnyShipFitAt(row: number, col: number): boolean {
-    const remainingLengths = this.gameInstance!.playerGrid.ships().filter(s => s.health > 0).map(s => s.length);
+    const remainingLengths = this.gameInstance!.playerGrid.ships().filter(s => s.health() > 0).map(s => s.length);
 
     for (const length of remainingLengths) {
       // Check horizontal
@@ -271,7 +271,7 @@ export class WarshipsManager {
         fitsHorizontal = true;
         for (let j = 0; j < length; j++) {
           const sector = this.gameInstance!.playerGrid.sectors[row][c + j];
-          if (hasFlag(sector.state, WarshipsSectorState.miss) || hasFlag(sector.state, WarshipsSectorState.hit)) {
+          if (hasFlag(sector.state(), WarshipsSectorState.miss) || hasFlag(sector.state(), WarshipsSectorState.hit)) {
             fitsHorizontal = false;
             break;
           }
@@ -292,7 +292,7 @@ export class WarshipsManager {
         fitsVertical = true;
         for (let j = 0; j < length; j++) {
           const sector = this.gameInstance!.playerGrid.sectors[r + j][col];
-          if (hasFlag(sector.state, WarshipsSectorState.miss) || hasFlag(sector.state, WarshipsSectorState.hit)) {
+          if (hasFlag(sector.state(), WarshipsSectorState.miss) || hasFlag(sector.state(), WarshipsSectorState.hit)) {
             fitsVertical = false;
             break;
           }
@@ -315,7 +315,7 @@ export class WarshipsManager {
       return untargetedSectors;
     }
 
-    const remainingShips = this.gameInstance!.playerGrid.ships().filter(s => s.health > 0);
+    const remainingShips = this.gameInstance!.playerGrid.ships().filter(s => s.health() > 0);
     const sectorFits: { sector: WarshipsSector, fits: number }[] = untargetedSectors.map(sector => {
       let fits = 0;
       for (const ship of remainingShips) {
@@ -328,7 +328,7 @@ export class WarshipsManager {
           let canFit = true;
           for (let j = 0; j < ship.length; j++) {
             const s = this.gameInstance!.playerGrid.sectors[sector.coords.row][anchorCol + j];
-            if (hasFlag(s.state, WarshipsSectorState.miss) || hasFlag(s.state, WarshipsSectorState.hit)) {
+            if (hasFlag(s.state(), WarshipsSectorState.miss) || hasFlag(s.state(), WarshipsSectorState.hit)) {
               canFit = false;
               break;
             }
@@ -347,7 +347,7 @@ export class WarshipsManager {
           let canFit = true;
           for (let j = 0; j < ship.length; j++) {
             const s = this.gameInstance!.playerGrid.sectors[anchorRow + j][sector.coords.col];
-            if (hasFlag(s.state, WarshipsSectorState.miss) || hasFlag(s.state, WarshipsSectorState.hit)) {
+            if (hasFlag(s.state(), WarshipsSectorState.miss) || hasFlag(s.state(), WarshipsSectorState.hit)) {
               canFit = false;
               break;
             }

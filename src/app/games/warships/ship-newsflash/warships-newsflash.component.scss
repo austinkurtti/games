@@ -9,25 +9,36 @@
   box-sizing: border-box;
   height: v.$unit-6x;
 
-  // core
+  // primary
   &[data-type="1"] {
-    // background-color: color.mix(variables.$color-warships-radar-green, variables.$color-navy, $weight: 25%);
-    // border-bottom-color: variables.$color-warships-radar-green;
-    // border-top-color: variables.$color-warships-radar-green;
+    background-color: color-mix(in oklab, var(--ngxb-color-primary), var(--ngxb-color-background) 75%);
+    border-bottom-color: var(--ngxb-color-primary);
+    border-top-color: var(--ngxb-color-primary);
 
     #newsflash-message {
-      // color: variables.$color-warships-radar-green;
+      color: var(--ngxb-color-primary);
     }
   }
 
-  // shipSank
+  // positive
   &[data-type="2"] {
-    // background-color: color.mix(variables.$color-warships-radar-red, variables.$color-navy, $weight: 25%);
-    // border-bottom-color: variables.$color-warships-radar-red;
-    // border-top-color: variables.$color-warships-radar-red;
+    background-color: color-mix(in oklab, var(--ngxb-color-positive), var(--ngxb-color-background) 75%);
+    border-bottom-color: var(--ngxb-color-positive);
+    border-top-color: var(--ngxb-color-positive);
 
     #newsflash-message {
-      // color: variables.$color-warships-radar-red;
+      color: var(--ngxb-color-positive);
+    }
+  }
+
+  // negative
+  &[data-type="3"] {
+    background-color: color-mix(in oklab, var(--ngxb-color-negative), var(--ngxb-color-background) 75%);
+    border-bottom-color: var(--ngxb-color-negative);
+    border-top-color: var(--ngxb-color-negative);
+
+    #newsflash-message {
+      color: var(--ngxb-color-negative);
     }
   }
 
@@ -37,7 +48,7 @@
     height: 100%;
 
     #newsflash-message {
-      // font-family: variables.$industrial-font-family;
+      font-family: var(--ngxb-font-family-fancy);
       font-size: v.$unit-2x;
 
       @include ngxb.for-md-screens {

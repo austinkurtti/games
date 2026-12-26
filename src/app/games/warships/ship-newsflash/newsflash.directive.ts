@@ -4,8 +4,7 @@ import { WarshipsNewsflashService } from './newsflash.service';
 // TODO - refactor this
 @Directive({
   host: {
-    '[class.newsflash-static-content]': 'staticContentEl() !== undefined',
-    '[class.newsflash-moving-content]': 'movingContentEl() !== undefined'
+    'class': 'newsflash-content flex-1'
   }
 })
 export class WarshipsNewsflashDirective implements AfterViewInit {

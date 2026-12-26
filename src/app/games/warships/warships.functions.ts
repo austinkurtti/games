@@ -125,7 +125,7 @@ const tryPosition = (
       r += i;
     }
 
-    if (r > 9 || c > 9 || hasFlag(sectors[r][c].state, WarshipsSectorState.ship)) {
+    if (r > 9 || c > 9 || hasFlag(sectors[r][c].state(), WarshipsSectorState.ship)) {
       candidates = [];
       break;
     }

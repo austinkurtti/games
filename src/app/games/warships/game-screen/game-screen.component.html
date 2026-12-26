@@ -54,23 +54,23 @@
     </div>
 
     <!-- Event Log -->
-    <div class="ps-2">
+    <div class="ps-3">
       <button id="event-log-toggle" class="pe-2 my-2" (click)="showEventLog.set(!showEventLog())">
         <fa-icon [icon]="['fas', 'caret-down']" [rotate]="showEventLog() ? '0' : '270'" />
         <span class="section-header">Event log</span>
       </button>
     </div>
-    <div #scrollableEventLog class="sidebar-section share-height overflow-y-auto px-3 pb-3" style="flex: 1 1 20vh;">
+    <div #scrollableEventLog class="sidebar-section share-height overflow-y-auto px-4 pb-4" style="flex: 1 1 20vh;">
       @if (showEventLog()) {
       <ul id="event-log">
-        @for (event of gameManager.gameInstance!.eventLog; track event) {
-        <li>
+        @for (event of gameManager.gameInstance!.eventLog(); track event) {
+        <li class="flex gap-1">
           @switch (event.type) {
           @case (EventType.miss) {
-          <span class="me-1">[MISS]</span>
+          <span>[MISS]</span>
           }
           @case (EventType.hit) {
-          <span class="me-1">[HIT]</span>
+          <span>[HIT]</span>
           }
           }
           <span>{{event.message}}</span>
@@ -114,10 +114,10 @@
 
     @for (row of gridSectors(); track row; let r = $index) {
     @for (sector of row; track sector; let c = $index) {
-    @if (gameManager.gameInstance!.turn() === Turn.player || !hasFlag(sector.state, SectorState.ship)) {
+    @if (gameManager.gameInstance!.turn() === Turn.player || !hasFlag(sector.state(), SectorState.ship)) {
     <div class="sector"
-      [tabindex]="hasFlag(sector.state, SectorState.miss) || hasFlag(sector.state, SectorState.hit) ? -1 : 0"
-      [class.targeted]="hasFlag(sector.state, SectorState.miss) || hasFlag(sector.state, SectorState.hit)"
+      [tabindex]="hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit) ? -1 : 0"
+      [class.targeted]="hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit)"
       [attr.data-row]="r" [attr.data-col]="c" (dragenter)="sectorDragEnter($event)" (dragover)="sectorDragOver($event)"
       (dragleave)="sectorDragLeave($event)" (drop)="sectorDrop($event)" (click)="sectorClick(r, c)"
       (keydown.enter)="sectorClick(r, c)"
@@ -163,14 +163,14 @@
 
   <div id="grid-overlays-container">
     <div id="sector-overlays">
-      <fa-icon id="crosshairs" style="display: none" [icon]="['fas', 'crosshairs']" />
+      <fa-icon id="crosshairs" style="display: none" animation="spin" [icon]="['fas', 'crosshairs']" />
 
       @for (row of gridSectors(); track row; let r = $index) {
       @for (sector of row; track sector; let c = $index) {
-      <div class="sector-overlay d-flex align-items-center justify-content-center" [attr.data-row]="r"
+      <div class="sector-overlay flex items-center justify-center" [attr.data-row]="r"
         [attr.data-col]="c">
-        @if (hasFlag(sector.state, SectorState.miss) || hasFlag(sector.state, SectorState.hit)) {
-        <fa-icon [icon]="['fas', 'location-pin']" [class.miss]="hasFlag(sector.state, SectorState.miss)" [class.hit]="hasFlag(sector.state, SectorState.hit)" />
+        @if (hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit)) {
+        <fa-icon class="sector-state-icon" [icon]="['fas', 'location-pin']" [class.miss]="hasFlag(sector.state(), SectorState.miss)" [class.hit]="hasFlag(sector.state(), SectorState.hit)" />
         }
       </div>
       }
@@ -243,14 +243,14 @@
       <ng-template #menuContent>
         <div ngxbMenuContent>
           <ul id="event-log" class="overflow-y-auto" #scrollableEventLog>
-            @for (event of gameManager.gameInstance!.eventLog; track event) {
-            <li>
+            @for (event of gameManager.gameInstance!.eventLog(); track event) {
+            <li class="flex gap-1">
               @switch (event.type) {
               @case (EventType.miss) {
-              <span class="me-1">[MISS]</span>
+              <span>[MISS]</span>
               }
               @case (EventType.hit) {
-              <span class="me-1">[HIT]</span>
+              <span>[HIT]</span>
               }
               }
               <span>{{event.message}}</span>

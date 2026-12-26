@@ -45,8 +45,9 @@ export enum WarshipsEventType {
 }
 
 export class WarshipsSector {
+  readonly state = signal(WarshipsSectorState.empty);
+
   coords: WarshipsCoords;
-  state = WarshipsSectorState.empty;
   shipId: string | null = null;
 
   constructor(row: number, col: number) {
@@ -69,11 +70,11 @@ export class WarshipsGrid {
 export class WarshipsGameInstance {
   readonly gameState = signal(WarshipsGameState.deploying);
   readonly turn = signal<WarshipsTurn | null>(null);
+  readonly eventLog = signal<WarshipsEvent[]>([]);
 
   difficulty: WarshipsDifficulty | null = null;
   playerGrid = new WarshipsGrid();
   computerGrid = new WarshipsGrid();
-  eventLog: WarshipsEvent[] = [];
 }
 
 export class WarshipsGameSettings {
@@ -86,10 +87,11 @@ export enum WarshipsShipOrientation {
 }
 
 export class WarshipsShip {
+  readonly health = signal(0);
+
   id: string;
   name: string;
   length: number;
-  health: number;
   orientation = WarshipsShipOrientation.horizontal;
   deployed = false;
   anchorSector: WarshipsCoords | null = null;
@@ -98,7 +100,7 @@ export class WarshipsShip {
     this.id = name.replaceAll(' ', '-').toLowerCase();
     this.name = name;
     this.length = length;
-    this.health = length;
+    this.health.set(length);
   }
 }
 
