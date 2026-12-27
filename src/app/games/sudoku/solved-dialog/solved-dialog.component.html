@@ -1,4 +1,7 @@
-<div class="flex flex-col items-center gap-12 pbs-12 pbe-6 px-4">
+<div
+  ngxbEffectTrigger="fireworks-show"
+  triggerOn="reveal"
+  class="flex flex-col items-center gap-12 pbs-12 pbe-6 px-4">
   <fa-icon size="6x" class="color-positive" [icon]="['fas', 'check-circle']"></fa-icon>
   <h3 class="justify-center">{{gameManager.gameInstance!.hardcore ? 'Flawless!' : 'Solved'}}</h3>
   <div class="w-full flex gap-8 justify-center">

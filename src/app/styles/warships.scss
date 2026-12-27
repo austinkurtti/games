@@ -13,6 +13,8 @@ $color-warships-radar-yellow            : #ebde28;
   // ngx-burst re-defs
   --ngxb-font-family: monospace;
 
+  --ngxb-border-radius: 0;
+
   --ngxb-color-background: #192639; // navy
   --ngxb-color-background-hover: #{color.scale(#192639, $lightness: 15%)};
   --ngxb-color-background-active: #{color.scale(#192639, $lightness: 30%)};
@@ -50,7 +52,6 @@ $color-warships-radar-yellow            : #ebde28;
   --ngxb-color-radar-blue: #{$color-warships-radar-blue};
 
   .ngxb-button {
-    border-radius: 0;
     text-transform: uppercase;
 
     &.subtle {
@@ -60,10 +61,6 @@ $color-warships-radar-yellow            : #ebde28;
         color: var(--ngxb-color-primary);
       }
     }
-  }
-
-  .dialog-content {
-    border-radius: 0;
   }
 
   #pbg-newsflash-container {
