@@ -23,11 +23,6 @@
     }
   }
 
-  .fleet-header {
-    color: var(--ngxb-color-positive);
-    text-transform: uppercase;
-  }
-
   #grids {
     border-top: v.$unit-eighth solid var(--ngxb-color-positive);
     border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
@@ -35,8 +30,13 @@
     .container {
       background-color: var(--ngxb-color-positive);
 
-      .template-container {
+      .fleet-container {
         background-color: var(--ngxb-color-background);
+
+        .fleet-header {
+          color: var(--ngxb-color-positive);
+          text-transform: uppercase;
+        }
 
         // TODO - should probably componentize this
         .grid-container {
@@ -65,8 +65,8 @@
             grid-template-columns: repeat(10, 1fr);
             grid-template-rows: repeat(10, 1fr);
             margin: auto;
-            max-height: 100%;
-            max-width: 100%;
+            max-height: min(40cqw, 40cqh);
+            max-width: min(40cqw, 40cqh);
             position: relative;
 
             #grid-col-labels {
@@ -197,7 +197,7 @@
                 border: 1px solid transparent;
                 box-sizing: border-box;
 
-                .fa-map-marker {
+                fa-icon {
                   font-size: calc(var(--ngxb-unit) * .6);
 
                   &.miss {

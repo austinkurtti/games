@@ -5,7 +5,7 @@
         [class.victory]="gameManager.gameInstance!.gameState() === GameState.victory"
         [class.defeat]="gameManager.gameInstance!.gameState() === GameState.defeat"
       >
-        <span>{{gameManager.gameInstance!.gameState() === GameState.victory ? 'Victory' : 'Defeat'}}</span>
+        {{gameManager.gameInstance!.gameState() === GameState.victory ? 'Victory' : 'Defeat'}}
       </h2>
     </div>
   </div>
@@ -16,19 +16,8 @@
     </div>
   </div>
 
-  <div class="flex justify-center px-4">
-    <div class="container flex">
-      <div class="flex-1 flex justify-center">
-        <span class="fleet-header">Your fleet</span>
-      </div>
-      <div class="flex-1 flex justify-center">
-        <span class="fleet-header">Opponent fleet</span>
-      </div>
-    </div>
-  </div>
-
   <div id="grids" class="flex justify-center px-4">
-    <div class="container flex gap-[2px] px-[2px]">
+    <div class="container flex flex-col lg:flex-row gap-[2px] px-[2px]">
       <ng-template #gridContainer let-grid="grid">
         <div class="grid-container">
           <div class="grid">
@@ -87,10 +76,11 @@
                 [attr.data-col]="c"
               >
                 @if (hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit)) {
-                <i class="fas fa-map-marker"
+                <fa-icon
+                  [icon]="['fas', 'location-pin']"
                   [class.miss]="hasFlag(sector.state(), SectorState.miss)"
                   [class.hit]="hasFlag(sector.state(), SectorState.hit)"
-                ></i>
+                />
                 }
               </div>
               }
@@ -100,17 +90,23 @@
         </div>
       </ng-template>
 
-      <div class="template-container flex-1 flex p-8">
-        <ng-container
-          [ngTemplateOutlet]="gridContainer"
-          [ngTemplateOutletContext]="{ grid: gameManager.gameInstance!.playerGrid }"
-        ></ng-container>
+      <div class="fleet-container flex-1 flex flex-col gap-4 lg:gap-8 p-4 lg:p-8">
+        <span class="fleet-header">Your fleet</span>
+        <div class="flex-1">
+          <ng-container
+            [ngTemplateOutlet]="gridContainer"
+            [ngTemplateOutletContext]="{ grid: gameManager.gameInstance!.playerGrid }"
+          ></ng-container>
+        </div>
       </div>
-      <div class="template-container flex-1 flex p-8">
-        <ng-container
-          [ngTemplateOutlet]="gridContainer"
-          [ngTemplateOutletContext]="{ grid: gameManager.gameInstance!.computerGrid }"
-        ></ng-container>
+      <div class="fleet-container flex-1 flex flex-col gap-4 lg:gap-8 p-4 lg:p-8">
+        <span class="fleet-header">Opponent fleet</span>
+        <div class="flex-1">
+          <ng-container
+            [ngTemplateOutlet]="gridContainer"
+            [ngTemplateOutletContext]="{ grid: gameManager.gameInstance!.computerGrid }"
+          ></ng-container>
+        </div>
       </div>
     </div>
   </div>
