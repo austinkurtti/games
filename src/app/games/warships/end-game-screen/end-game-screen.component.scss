@@ -2,8 +2,8 @@
 @use 'variables' as v;
 
 :host {
-  display: block;
-  height: 100%;
+  // display: block;
+  // height: 100%;
 
   @media (orientation: landscape) {
     .grid-container {
@@ -11,191 +11,212 @@
     }
   }
 
-  h1 {
-    // font-family: variables.$industrial-font-family;
-    font-weight: normal;
+  h2 {
+    font-family: var(--ngxb-font-family-fancy);
 
     &.victory {
-      // color: variables.$color-warships-radar-green;
+      color: var(--ngxb-color-positive);
     }
 
     &.defeat {
-      // color: variables.$color-warships-radar-red;
+      color: var(--ngxb-color-negative);
     }
   }
 
-  // TODO - should probably componentize this
-  .grid-container {
-    flex-grow: 1;
-    height: auto;
-    margin: auto;
-    padding: v.$unit;
-    position: relative;
+  .fleet-header {
+    color: var(--ngxb-color-positive);
+    text-transform: uppercase;
+  }
 
-    @include ngxb.for-md-screens {
-      padding: calc(var(--ngxb-unit) * 1.5);
-    }
+  #grids {
+    border-top: v.$unit-eighth solid var(--ngxb-color-positive);
+    border-bottom: v.$unit-eighth solid var(--ngxb-color-positive);
 
-    @include ngxb.for-lg-screens {
-      padding: v.$unit-2x;
-    }
+    .container {
+      background-color: var(--ngxb-color-positive);
 
-    .grid {
-      aspect-ratio: 1 / 1;
-      // background: radial-gradient(variables.$color-blue, variables.$color-warships-radar-blue);
-      // border: 1px solid variables.$theme-font-color-normal;
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      grid-template-rows: repeat(10, 1fr);
-      margin: auto;
-      max-height: 100%;
-      max-width: 100%;
-      position: relative;
+      .template-container {
+        background-color: var(--ngxb-color-background);
 
-      #grid-col-labels {
-        // color: variables.$theme-font-color-normal;
-        display: grid;
-        grid-template-columns: repeat(10, 1fr);
-        height: v.$unit;
-        position: absolute;
-        top: calc(v.$unit * -1);
-        width: 100%;
-
-        @include ngxb.for-md-screens {
-          height: calc(var(--ngxb-unit) * 1.5);
-          top: calc(var(--ngxb-unit) * -1.5);
-        }
-
-        @include ngxb.for-lg-screens {
-          height: v.$unit-2x;
-          top: calc(v.$unit-2x * -1);
-        }
-
-        .grid-col-label {
-          align-self: center;
-          // font-family: variables.$industrial-font-family;
-          font-size: calc(var(--ngxb-unit) * .7);
-          line-height: calc(var(--ngxb-unit) * .7);
-          text-align: center;
+        // TODO - should probably componentize this
+        .grid-container {
+          flex-grow: 1;
+          height: auto;
+          margin: auto;
+          padding-top: v.$unit;
+          padding-left: v.$unit;
+          position: relative;
 
           @include ngxb.for-md-screens {
-            font-size: calc(var(--ngxb-unit) * .9);
-            line-height: calc(var(--ngxb-unit) * .9);
+            padding-top: calc(var(--ngxb-unit) * 1.5);
+            padding-left: calc(var(--ngxb-unit) * 1.5);
           }
 
           @include ngxb.for-lg-screens {
-            font-size: calc(var(--ngxb-unit) * 1.5);
-            line-height: calc(var(--ngxb-unit) * 1.5);
-          }
-        }
-      }
-
-      #grid-row-labels {
-        // color: variables.$theme-font-color-normal;
-        display: grid;
-        grid-template-rows: repeat(10, 1fr);
-        height: 100%;
-        left: calc(v.$unit * -1);
-        position: absolute;
-        width: v.$unit;
-
-        @include ngxb.for-md-screens {
-          left: calc(var(--ngxb-unit) * -1.5);
-          width: calc(var(--ngxb-unit) * 1.5);
-        }
-
-        @include ngxb.for-lg-screens {
-          left: calc(v.$unit-2x * -1);
-          width: v.$unit-2x;
-        }
-
-        .grid-row-label {
-          align-self: center;
-          // font-family: variables.$industrial-font-family;
-          font-size: calc(var(--ngxb-unit) * .7);
-          line-height: calc(var(--ngxb-unit) * .7);
-          text-align: center;
-
-          @include ngxb.for-md-screens {
-            font-size: calc(var(--ngxb-unit) * .9);
-            line-height: calc(var(--ngxb-unit) * .9);
+            padding-top: v.$unit-2x;
+            padding-left: v.$unit-2x;
           }
 
-          @include ngxb.for-lg-screens {
-            font-size: calc(var(--ngxb-unit) * 1.5);
-            line-height: calc(var(--ngxb-unit) * 1.5);
-          }
-        }
-      }
+          .grid {
+            aspect-ratio: 1 / 1;
+            background: radial-gradient(var(--ngxb-color-primary), var(--ngxb-color-radar-blue));
+            border: 1px solid var(--ngxb-color-font-primary);
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            margin: auto;
+            max-height: 100%;
+            max-width: 100%;
+            position: relative;
 
-      .sector {
-        aspect-ratio: 1 / 1;
-        // border: 1px solid variables.$theme-font-color-normal;
-        box-sizing: border-box;
-      }
+            #grid-col-labels {
+              display: grid;
+              grid-template-columns: repeat(10, 1fr);
+              height: v.$unit;
+              position: absolute;
+              top: calc(v.$unit * -1);
+              width: 100%;
 
-      .deployed-ship {
-        // border: 1px solid variables.$theme-font-color-normal;
+              @include ngxb.for-md-screens {
+                height: calc(var(--ngxb-unit) * 1.5);
+                top: calc(var(--ngxb-unit) * -1.5);
+              }
 
-        img {
-          // sepia filter to add color, rotate hue to make it green, then boost saturation
-          filter: sepia(100%) hue-rotate(90deg) saturate(300%);
-          height: 100%;
-          width: 100%;
-        }
-      }
-    }
+              @include ngxb.for-lg-screens {
+                height: v.$unit-2x;
+                top: calc(v.$unit-2x * -1);
+              }
 
-    #grid-overlays-container {
-      box-sizing: border-box;
-      height: 100%;
-      left: 0;
-      padding: v.$unit;
-      pointer-events: none;
-      position: absolute;
-      top: 0;
-      width: 100%;
+              .grid-col-label {
+                align-self: center;
+                font-family: var(--ngxb-font-family-fancy);
+                font-size: calc(var(--ngxb-unit) * .7);
+                line-height: calc(var(--ngxb-unit) * .7);
+                text-align: center;
 
-      @include ngxb.for-md-screens {
-        padding: calc(var(--ngxb-unit) * 1.5);
-      }
+                @include ngxb.for-md-screens {
+                  font-size: calc(var(--ngxb-unit) * .9);
+                  line-height: calc(var(--ngxb-unit) * .9);
+                }
 
-      @include ngxb.for-lg-screens {
-        padding: v.$unit-2x;
-      }
-
-      #sector-overlays {
-        aspect-ratio: 1 / 1;
-        border: 1px solid transparent;
-        display: grid;
-        grid-template-columns: repeat(10, 1fr);
-        grid-template-rows: repeat(10, 1fr);
-        margin: auto;
-        max-height: 100%;
-        max-width: 100%;
-
-        .sector-overlay {
-          aspect-ratio: 1 / 1;
-          border: 1px solid transparent;
-          box-sizing: border-box;
-
-          .fa-map-marker {
-            font-size: calc(var(--ngxb-unit) * .6);
-
-            &.miss {
-              // color: variables.$color-white;
+                @include ngxb.for-lg-screens {
+                  font-size: calc(var(--ngxb-unit) * 1.5);
+                  line-height: calc(var(--ngxb-unit) * 1.5);
+                }
+              }
             }
 
-            &.hit {
-              // color: variables.$color-warships-radar-red;
+            #grid-row-labels {
+              display: grid;
+              grid-template-rows: repeat(10, 1fr);
+              height: 100%;
+              left: calc(v.$unit * -1);
+              position: absolute;
+              width: v.$unit;
+
+              @include ngxb.for-md-screens {
+                left: calc(var(--ngxb-unit) * -1.5);
+                width: calc(var(--ngxb-unit) * 1.5);
+              }
+
+              @include ngxb.for-lg-screens {
+                left: calc(v.$unit-2x * -1);
+                width: v.$unit-2x;
+              }
+
+              .grid-row-label {
+                align-self: center;
+                font-family: var(--ngxb-font-family-fancy);
+                font-size: calc(var(--ngxb-unit) * .7);
+                line-height: calc(var(--ngxb-unit) * .7);
+                text-align: center;
+
+                @include ngxb.for-md-screens {
+                  font-size: calc(var(--ngxb-unit) * .9);
+                  line-height: calc(var(--ngxb-unit) * .9);
+                }
+
+                @include ngxb.for-lg-screens {
+                  font-size: calc(var(--ngxb-unit) * 1.5);
+                  line-height: calc(var(--ngxb-unit) * 1.5);
+                }
+              }
             }
+
+            .sector {
+              aspect-ratio: 1 / 1;
+              border: 1px solid var(--ngxb-color-font-primary);
+              box-sizing: border-box;
+            }
+
+            .deployed-ship {
+              border: 1px solid var(--ngxb-color-font-primary);
+
+              img {
+                // sepia filter to add color, rotate hue to make it green, then boost saturation
+                filter: sepia(100%) hue-rotate(90deg) saturate(300%);
+                height: 100%;
+                width: 100%;
+              }
+            }
+          }
+
+          #grid-overlays-container {
+            box-sizing: border-box;
+            height: 100%;
+            left: 0;
+            padding-top: v.$unit;
+            padding-left: v.$unit;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            width: 100%;
 
             @include ngxb.for-md-screens {
-              font-size: calc(var(--ngxb-unit) * .8);
+              padding-top: calc(var(--ngxb-unit) * 1.5);
+              padding-left: calc(var(--ngxb-unit) * 1.5);
             }
 
             @include ngxb.for-lg-screens {
-              font-size: v.$unit;
+              padding-top: v.$unit-2x;
+              padding-left: v.$unit-2x;
+            }
+
+            #sector-overlays {
+              aspect-ratio: 1 / 1;
+              border: 1px solid transparent;
+              display: grid;
+              grid-template-columns: repeat(10, 1fr);
+              grid-template-rows: repeat(10, 1fr);
+              margin: auto;
+              max-height: 100%;
+              max-width: 100%;
+
+              .sector-overlay {
+                aspect-ratio: 1 / 1;
+                border: 1px solid transparent;
+                box-sizing: border-box;
+
+                .fa-map-marker {
+                  font-size: calc(var(--ngxb-unit) * .6);
+
+                  &.miss {
+                    color: var(--ngxb-color-font-primary);
+                  }
+
+                  &.hit {
+                    color: var(--ngxb-color-negative);
+                  }
+
+                  @include ngxb.for-md-screens {
+                    font-size: calc(var(--ngxb-unit) * .8);
+                  }
+
+                  @include ngxb.for-lg-screens {
+                    font-size: v.$unit;
+                  }
+                }
+              }
             }
           }
         }
@@ -204,11 +225,9 @@
   }
 
   #actions {
-    // border-bottom: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-    // border-top: math.div(variables.$base-size, 8) solid variables.$color-warships-radar-green;
-
     button {
       font-size: calc(var(--ngxb-unit) * 1.25);
+      height: auto;
 
       @include ngxb.for-md-screens {
         font-size: calc(var(--ngxb-unit) * 1.5);

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, computed, ElementRef, inject, OnDestroy, OnInit, Renderer2, signal, viewChildren } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, ElementRef, HostListener, inject, OnDestroy, OnInit, Renderer2, signal, viewChildren } from '@angular/core';
 import { NgxbButtonDirective, NgxbButtonType } from '@austinkurtti/ngx-burst/button';
 import { NgxbDialogService, NgxbDialogSize } from '@austinkurtti/ngx-burst/dialog';
 import { NgxbEffectsService } from '@austinkurtti/ngx-burst/effects';
@@ -97,6 +97,11 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
   ShipOrientation = WarshipsShipOrientation;
   TooltipPosition = NgxbTooltipPosition;
   Turn = WarshipsTurn;
+
+  @HostListener('window:keydown.alt.q')
+  test() {
+    this.showEndGameScreen();
+  }
 
   ngOnInit(): void {
     this.playerGrid.sectors = new Array(10).fill([]);
