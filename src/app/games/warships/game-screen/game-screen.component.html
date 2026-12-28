@@ -20,7 +20,7 @@
     <div class="sidebar-section grow relative overflow-y-auto p-4">
       <div class="flex items-center justify-between mb-4">
         <span class="section-header">Deploy your fleet</span>
-        <button ngxbButton [type]="ButtonType.subtle" (click)="deployRandomly(playerGrid)">Randomize</button>
+        <button ngxbButton [type]="ButtonType.subtle" (click)="deployFleetRandomly(playerGrid)">Randomize</button>
       </div>
 
       @if (deployableShips().length === 0) {
@@ -30,10 +30,22 @@
       } @else if (deployableShips().length > 0) {
       <div class="flex flex-col">
         @for (ship of deployableShips(); track ship.id) {
-        <div class="deployable-ship relative flex" draggable="true" [attr.data-ship-id]="ship.id"
-          [attr.data-ship-length]="ship.length" [attr.data-ship-orientation]="ship.orientation"
-          (dragstart)="shipDragStart($event)" (dragend)="shipDragEnd($event)" (touchstart)="shipTouchStart($event)"
-          (touchmove)="shipTouchMove($event)" (touchend)="shipTouchEnd($event)" (touchcancel)="shipTouchEnd($event)">
+        <div
+          class="deployable-ship relative flex"
+          draggable="true"
+          tabindex="0"
+          [attr.data-ship-id]="ship.id"
+          [attr.data-ship-length]="ship.length"
+          [attr.data-ship-orientation]="ship.orientation"
+          (dragstart)="shipDragStart($event)"
+          (dragend)="shipDragEnd($event)"
+          (touchstart)="shipTouchStart($event)"
+          (touchmove)="shipTouchMove($event)"
+          (touchend)="shipTouchEnd($event)"
+          (touchcancel)="shipTouchEnd($event)"
+          (click)="deployShipRandomly(playerGrid, ship)"
+          (keydown.enter)="deployShipRandomly(playerGrid, ship)"
+        >
           <span class="ship-info ship-name absolute">{{ship.name}}</span>
           <span class="ship-info ship-length absolute">{{ship.length}} units</span>
           <img class="invertible" [src]="'warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
@@ -115,11 +127,15 @@
     @for (row of gridSectors(); track row; let r = $index) {
     @for (sector of row; track sector; let c = $index) {
     @if (gameManager.gameInstance!.turn() === Turn.player || !hasFlag(sector.state(), SectorState.ship)) {
-    <div class="sector"
+    <div
+      class="sector"
       [tabindex]="hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit) ? -1 : 0"
       [class.targeted]="hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit)"
-      [attr.data-row]="r" [attr.data-col]="c" (dragenter)="sectorDragEnter($event)" (dragover)="sectorDragOver($event)"
-      (dragleave)="sectorDragLeave($event)" (drop)="sectorDrop($event)" (click)="sectorClick(r, c)"
+      [attr.data-row]="r"
+      [attr.data-col]="c" (dragenter)="sectorDragEnter($event)" (dragover)="sectorDragOver($event)"
+      (dragleave)="sectorDragLeave($event)"
+      (drop)="sectorDrop($event)"
+      (click)="sectorClick(r, c)"
       (keydown.enter)="sectorClick(r, c)"
     ></div>
     }
@@ -131,7 +147,8 @@
     }
 
     @for (ship of deployedShips(); track ship.id) {
-    <div class="deployed-ship"
+    <div
+      class="deployed-ship"
       tabindex="0"
       [draggable]="gameManager.gameInstance!.gameState() === GameState.deploying"
       [attr.data-ship-id]="ship.id" [attr.data-ship-length]="ship.length"
@@ -150,7 +167,8 @@
       (touchcancel)="shipTouchEnd($event)"
     >
       <div class="ship-model h-full w-full relative">
-        <img class="absolute"
+        <img
+          class="absolute"
           [src]="'warships/' + ship.id + '-top-down' + (ship.orientation === ShipOrientation.vertical ? '-vertical' : '') + '.png'"
           [class.vertical]="ship.orientation === ShipOrientation.vertical"
           [attr.data-ship-id]="ship.id"
@@ -167,10 +185,18 @@
 
       @for (row of gridSectors(); track row; let r = $index) {
       @for (sector of row; track sector; let c = $index) {
-      <div class="sector-overlay flex items-center justify-center" [attr.data-row]="r"
-        [attr.data-col]="c">
+      <div
+        class="sector-overlay flex items-center justify-center"
+        [attr.data-row]="r"
+        [attr.data-col]="c"
+      >
         @if (hasFlag(sector.state(), SectorState.miss) || hasFlag(sector.state(), SectorState.hit)) {
-        <fa-icon class="sector-state-icon" [icon]="['fas', 'location-pin']" [class.miss]="hasFlag(sector.state(), SectorState.miss)" [class.hit]="hasFlag(sector.state(), SectorState.hit)" />
+        <fa-icon
+          class="sector-state-icon"
+          [icon]="['fas', 'location-pin']"
+          [class.miss]="hasFlag(sector.state(), SectorState.miss)"
+          [class.hit]="hasFlag(sector.state(), SectorState.hit)"
+        />
         }
       </div>
       }
@@ -184,25 +210,37 @@
   <div class="bottombar-section relative p-4">
     <div class="flex items-center justify-between mb-4">
       <span class="section-header">Deploy your fleet</span>
-      <button ngxbButton [type]="ButtonType.subtle" (click)="deployRandomly(playerGrid)">Randomize</button>
+      <button ngxbButton [type]="ButtonType.subtle" (click)="deployFleetRandomly(playerGrid)">Randomize</button>
     </div>
 
-    @if (deployableShips().length === 0) {
-    <div class="flex justify-center mt-4">
-      <button ngxbButton class="start-button" [type]="ButtonType.positive" [disabled]="deployableShips().length > 0" (click)="start()">Start</button>
-    </div>
-    }
+    <div class="flex gap-2">
+      @if (deployableShips().length === 0) {
+      <button ngxbButton class="start-button mx-auto" [type]="ButtonType.positive" [disabled]="deployableShips().length > 0" (click)="start()">Start</button>
+      }
 
-    @for (ship of deployableShips(); track ship.id) {
-    <div class="deployable-ship relative" draggable="true" [attr.data-ship-id]="ship.id"
-      [attr.data-ship-length]="ship.length" [attr.data-ship-orientation]="ship.orientation"
-      (dragstart)="shipDragStart($event)" (dragend)="shipDragEnd($event)" (touchstart)="shipTouchStart($event)"
-      (touchmove)="shipTouchMove($event)" (touchend)="shipTouchEnd($event)" (touchcancel)="shipTouchEnd($event)">
-      <span class="ship-info ship-name">{{ship.name}}</span>
-      <span class="ship-info ship-length">{{ship.length}} units</span>
-      <img class="invertible" [src]="'warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
+      @for (ship of deployableShips(); track ship.id) {
+      <div
+        class="deployable-ship flex-1 flex flex-col pt-1 px-1"
+        draggable="true"
+        tabindex="0"
+        [attr.data-ship-id]="ship.id"
+        [attr.data-ship-length]="ship.length"
+        [attr.data-ship-orientation]="ship.orientation"
+        (dragstart)="shipDragStart($event)"
+        (dragend)="shipDragEnd($event)"
+        (touchstart)="shipTouchStart($event)"
+        (touchmove)="shipTouchMove($event)"
+        (touchend)="shipTouchEnd($event)"
+        (touchcancel)="shipTouchEnd($event)"
+        (click)="deployShipRandomly(playerGrid, ship)"
+        (keydown.enter)="deployShipRandomly(playerGrid, ship)"
+      >
+        <span class="ship-info ship-name">{{ship.name}}</span>
+        <span class="ship-info ship-length">{{ship.length}} units</span>
+        <img class="invertible" [src]="'warships/' + ship.id + '.png'" [alt]="`${ship.id} image`" />
+      </div>
+      }
     </div>
-    }
   </div>
   } @else {
   <div id="bottombar-menus" class="bottombar-section flex gap-[2px]">

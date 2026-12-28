@@ -13,8 +13,9 @@ import { WarshipsNewsflashService } from '../ship-newsflash/newsflash.service';
 import { WarshipsNewsflashComponent, WarshipsNewsflashType } from '../ship-newsflash/warships-newsflash.component';
 import { WarshipsManager } from '../warships-manager';
 import { getCoordinates, tryShipDeploy } from '../warships.functions';
-import { WarshipsEvent, WarshipsEventType, WarshipsGameState, WarshipsGrid, WarshipsScreenState, WarshipsSector, WarshipsSectorState, WarshipsShipOrientation, WarshipsTurn } from '../warships.models';
+import { WarshipsEvent, WarshipsEventType, WarshipsGameState, WarshipsGrid, WarshipsScreenState, WarshipsSector, WarshipsSectorState, WarshipsShip, WarshipsShipOrientation, WarshipsTurn } from '../warships.models';
 
+// TODO - add some kind of help explaining touch/click controls
 @Component({
   selector: 'pbg-warships-game-screen',
   styleUrl: './game-screen.component.scss',
@@ -628,7 +629,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
   }
 
   async start(): Promise<void> {
-    this.deployRandomly(this.computerGrid);
+    this.deployFleetRandomly(this.computerGrid);
     this.gameManager.gameInstance!.gameState.set(WarshipsGameState.running);
     this.gameManager.gameInstance!.turn.set(WarshipsTurn.player);
 
@@ -653,35 +654,40 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
     return Promise.resolve(void 0);
   }
 
-  deployRandomly(grid: WarshipsGrid): void {
+  deployFleetRandomly(grid: WarshipsGrid): void {
     // Reset sectors
     grid.sectors.forEach(row => row.forEach(sector => {
       sector.state.set(WarshipsSectorState.empty);
       sector.shipId = null;
     }));
 
-    // Randomly deploy ships
     grid.ships().forEach(ship => {
-      ship.deployed = false;
-      while (!ship.deployed) {
-        const row = Math.floor(Math.random() * 10);
-        const col = Math.floor(Math.random() * 10);
-        ship.orientation = Math.floor(Math.random() * 2) + 1;
-        const occupiedSectors = tryShipDeploy(row, col, ship.length, ship.orientation, grid.sectors);
-
-        if (occupiedSectors.length > 0) {
-          const snappedAnchor = occupiedSectors[0];
-          ship.deployed = true;
-          ship.anchorSector = { row: snappedAnchor.row, col: snappedAnchor.col };
-
-          // Mark sectors with ship
-          occupiedSectors.forEach(s => {
-            grid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
-            grid.sectors[s.row][s.col].shipId = ship.id;
-          });
-        }
-      }
+      this.deployShipRandomly(grid, ship);
     });
+  }
+
+  deployShipRandomly(grid: WarshipsGrid, ship: WarshipsShip) {
+    ship.deployed = false;
+    while (!ship.deployed) {
+      const row = Math.floor(Math.random() * 10);
+      const col = Math.floor(Math.random() * 10);
+      ship.orientation = Math.floor(Math.random() * 2) + 1;
+      const occupiedSectors = tryShipDeploy(row, col, ship.length, ship.orientation, grid.sectors);
+
+      if (occupiedSectors.length > 0) {
+        const snappedAnchor = occupiedSectors[0];
+        ship.deployed = true;
+        ship.anchorSector = { row: snappedAnchor.row, col: snappedAnchor.col };
+
+        // Mark sectors with ship
+        occupiedSectors.forEach(s => {
+          grid.sectors[s.row][s.col].state.set(WarshipsSectorState.ship);
+          grid.sectors[s.row][s.col].shipId = ship.id;
+        });
+      }
+    }
+
+    // Update ships array with new data
     grid.ships.set([...grid.ships()]);
   }
 
