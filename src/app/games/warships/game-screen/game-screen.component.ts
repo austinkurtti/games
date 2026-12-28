@@ -801,8 +801,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
         // Miss
         await this.logEvent(WarshipsEventType.miss, `${actor} fired at ${coords}`);
         if (this.gameManager.gameSettings.playEffects) {
-          // TODO - add await back once effects return promises
-          this.effectsService.triggerWaterRipple({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
+          await this.effectsService.triggerWaterRipple({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
         }
 
         targetedSector.state.set(toggleFlag(targetedSector.state(), WarshipsSectorState.miss));
@@ -821,8 +820,7 @@ export class WarshipsGameScreenComponent implements OnInit, OnDestroy {
         // Hit
         await this.logEvent(WarshipsEventType.hit, `${actor} fired at ${coords}`);
         if (this.gameManager.gameSettings.playEffects) {
-          // TODO - add await back once effects return promises
-          this.effectsService.triggerExplosion({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
+          await this.effectsService.triggerExplosion({ x: sectorOverlayElBox.x + (sectorOverlayElBox.width / 2), y: sectorOverlayElBox.y + (sectorOverlayElBox.height / 2) });
         }
 
         targetedSector.state.set(toggleFlag(targetedSector.state(), WarshipsSectorState.hit));
