@@ -2,7 +2,6 @@ import { ApplicationRef, ComponentRef, createComponent, EnvironmentInjector, inj
 import { take, timer } from 'rxjs';
 import { WarshipsNewsflashDirective } from './newsflash.directive';
 
-// TODO - refactor this
 @Injectable({
   providedIn: 'root'
 })

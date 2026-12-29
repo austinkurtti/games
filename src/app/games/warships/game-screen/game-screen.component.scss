@@ -205,9 +205,11 @@
     position: relative;
 
     &.player-turn {
-      .sector:not(.targeted):hover {
+      .sector:not(.targeted):hover,
+      .sector:not(.targeted):focus-visible {
         background-color: color-mix(in oklab, var(--ngxb-color-positive), transparent);
         cursor: crosshair;
+        outline: 0;
       }
     }
 

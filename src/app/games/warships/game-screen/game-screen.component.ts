@@ -15,7 +15,9 @@ import { WarshipsManager } from '../warships-manager';
 import { getCoordinates, tryShipDeploy } from '../warships.functions';
 import { WarshipsEvent, WarshipsEventType, WarshipsGameState, WarshipsGrid, WarshipsScreenState, WarshipsSector, WarshipsSectorState, WarshipsShip, WarshipsShipOrientation, WarshipsTurn } from '../warships.models';
 
-// TODO - add toggle-able tour to explain game mechanics, panes, and controls
+// TODO
+// - add toggle-able tour to explain game mechanics, panes, and controls
+// - add better kbd support to grid (using arrow keys, remember last position between turns)
 @Component({
   selector: 'pbg-warships-game-screen',
   styleUrl: './game-screen.component.scss',

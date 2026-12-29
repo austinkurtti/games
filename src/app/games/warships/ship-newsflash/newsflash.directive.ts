@@ -1,7 +1,6 @@
 import { AfterViewInit, Directive, ElementRef, inject, viewChild } from '@angular/core';
 import { WarshipsNewsflashService } from './newsflash.service';
 
-// TODO - refactor this
 @Directive({
   host: {
     'class': 'newsflash-content flex-1'
