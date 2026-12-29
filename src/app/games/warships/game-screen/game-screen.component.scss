@@ -402,6 +402,7 @@
 
   [id^=ngxb-menu-host] {
     background-color: var(--ngxb-color-background);
+    cursor: pointer;
 
     span {
       font-size: v.$unit;
