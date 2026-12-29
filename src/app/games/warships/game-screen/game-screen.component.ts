@@ -15,7 +15,7 @@ import { WarshipsManager } from '../warships-manager';
 import { getCoordinates, tryShipDeploy } from '../warships.functions';
 import { WarshipsEvent, WarshipsEventType, WarshipsGameState, WarshipsGrid, WarshipsScreenState, WarshipsSector, WarshipsSectorState, WarshipsShip, WarshipsShipOrientation, WarshipsTurn } from '../warships.models';
 
-// TODO - add some kind of help explaining touch/click controls
+// TODO - add toggle-able tour to explain game mechanics, panes, and controls
 @Component({
   selector: 'pbg-warships-game-screen',
   styleUrl: './game-screen.component.scss',

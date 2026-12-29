@@ -1,8 +1,12 @@
 <div id="topbar" class="flex justify-between p-4">
   <button ngxbButton [type]="ButtonType.subtle" (click)="quit(true)">Quit</button>
   <div class="flex gap-4">
-    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showRulesDialog()">Rules</button>
-    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
+    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showHelpDialog()">
+      <fa-icon [icon]="['fas', 'circle-question']" />
+    </button>
+    <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">
+      <fa-icon [icon]="['fas', 'cog']" />
+    </button>
   </div>
 </div>
 
@@ -11,8 +15,12 @@
     <div class="sidebar-section flex justify-between p-4">
       <button ngxbButton [type]="ButtonType.subtle" (click)="quit(true)">Quit</button>
       <div class="flex gap-4">
-        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showRulesDialog()">Rules</button>
-        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">Settings</button>
+        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showHelpDialog()">
+          <fa-icon [icon]="['fas', 'circle-question']" />
+        </button>
+        <button ngxbButton [type]="ButtonType.subtle" (click)="gameManager.showSettingsDialog()">
+          <fa-icon [icon]="['fas', 'cog']" />
+        </button>
       </div>
     </div>
 
